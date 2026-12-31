@@ -1,0 +1,163 @@
+["hevc", "h264", "av1", "vp9", "mpeg2video"],
+            "codecs_audio": list(_AUDIO),
+            "containers": list(_CONTAINERS),
+            "hdr": True,
+            "hdr_details": _HDR,
+            "max_resolution": "2160p",
+            "audio_passthrough": _passthrough(),
+        },
+        "client_playback_context": {
+            "protocol_version": 3,
+            "form_factor": "tv",
+            "app_version": "1.4.0",
+            "device": {"manufacturer": "Ugoos", "model": "AM6B+", "platform": "coreelec", "os_version": "21"},
+            "output": {
+                "sink_type": "hdmi",
+                "current_sink": "hdmi",
+                "hdr_details": _HDR,
+                "audio_passthrough": _passthrough(),
+            },
+            "deliveries": {
+                "original_http": _delivery(True),
+                "progressive": off,
+                "hls": off,
+            },
+        },
+    }
+    if start_position and start_position > 5:
+        body["start_position"] = start_position
+    if audio_index is not None:
+        body["audio_track_index"] = int(audio_index)
+    if subtitle_index is not None:
+        body["subtitle_track_index"] = int(subtitle_index)
+    decision = request("POST", "/api/v2/playback/start", body)
+    plan = decision.get("playback_plan") or {}
+    delivery = plan.get("delivery") or ""
+    session_id = decision.get("session_id") or plan.get("session_id")
+    stream = plan.get("stream") or {}
+    url = _kodi_url(stream.get("url") or "", _media_headers(stream))
+    effective = str(plan.get("effective_media_file_id") or "")
+    bad = (not url) or delivery != "original_http" or decision.get("outcome") != "playable"
+    swapped = bool(effective) and effective != str(file_id)
+    if bad or swapped:
+        if session_id:
+            stop(session_id)
+        terminal = decision.get("terminal") or {}
+        if swapped:
+            reason = "the server switched to a different file"
+        else:
+            reason = terminal.get("message") or plan.get("decision_reason") or delivery or "the server declined the original file"
+        raise SiloError("Direct play only. %s" % reason)
+    recipe = plan.get("effective_recipe") or {}
+    return {
+        "url": url,
+        "session_id": session_id,
+        "delivery": delivery,
+        "mime": stream.get("mime_type") or "video/x-matroska",
+        "container": stream.get("container") or "mkv",
+        "installation_id": install,
+        "file_id": str(file_id),
+        "recipe": {
+            "video": recipe.get("video_codec") or "",
+            "audio": recipe.get("audio_codec") or "",
+            "layout": recipe.get("audio_layout") or "",
+            "range": recipe.get("dynamic_range") or "",
+            "height": recipe.get("height") or 0,
+        },
+    }
+
+
+def progress(session_id, position, paused, sequence):
+    install = _installation()
+    return request("POST", "/api/v2/playback/%s/progress" % session_id, {
+        "installation_id": install,
+        "sequence": max(1, int(sequence)),
+        "position": float(position),
+        "is_paused": bool(paused),
+    })
+
+
+def stop(session_id, position=0, paused=False, sequence=1):
+    if not session_id:
+        return
+    try:
+        request("DELETE", "/api/v2/playback/" + session_id, {
+            "installation_id": _installation(),
+            "stop_id": str(uuid.uuid4()),
+            "position": max(0.0, float(position or 0)),
+            "is_paused": bool(paused),
+            "sequence": max(1, int(sequence or 1)),
+        })
+    except SiloError:
+        pass
+
+
+def interactive_login():
+    dialog = xbmcgui.Dialog()
+    server = dialog.input("Silo server", defaultt=server_url(), type=xbmcgui.INPUT_ALPHANUM)
+    if not server:
+        return False
+    username = dialog.input("Username", defaultt=session().get("username") or "", type=xbmcgui.INPUT_ALPHANUM)
+    if not username:
+        return False
+    password = dialog.input("Password", type=xbmcgui.INPUT_PASSWORD)
+    if not password:
+        return False
+    try:
+        found = login(server, username, password)
+    except SiloError as err:
+        dialog.ok("Lumen", str(err))
+        return False
+    return interactive_profile(found)
+
+
+def interactive_profile(found=None):
+    dialog = xbmcgui.Dialog()
+    try:
+        found = found if found is not None else profiles()
+    except SiloError as err:
+        dialog.ok("Lumen", str(err))
+        return False
+    if not found:
+        dialog.ok("Lumen", "This account has no profiles.")
+        return False
+    labels = []
+    for profile in found:
+        label = profile.get("name") or "Profile"
+        if profile.get("has_pin"):
+            label += "  \u00b7  PIN"
+        if profile.get("is_child"):
+            label += "  \u00b7  Kids"
+        labels.append(label)
+    index = dialog.select("Who's watching?", labels)
+    if index < 0:
+        return False
+    profile = found[index]
+    pin = ""
+    if profile.get("has_pin"):
+        pin = dialog.input("PIN for %s" % profile.get("name"), type=xbmcgui.INPUT_NUMERIC)
+        if not pin:
+            return False
+    try:
+        choose_profile(profile, pin)
+    except SiloError as err:
+        dialog.ok("Lumen", str(err))
+        return False
+    return True
+
+
+def logout():
+    if not session().get("access"):
+        return
+    try:
+        request("POST", "/api/v2/auth/logout")
+    except SiloError:
+        pass
+
+
+def ensure_session():
+    if signed_in():
+        return True
+    if session().get("access"):
+        return interactive_profile()
+    return interactive_login()
