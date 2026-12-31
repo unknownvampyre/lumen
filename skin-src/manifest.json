@@ -1,0 +1,306 @@
+[
+  {
+    "path": "plugin.py",
+    "text": [
+      "plugin.py"
+    ]
+  },
+  {
+    "path": "script.py",
+    "text": [
+      "parts/script.py.00",
+      "parts/script.py.01",
+      "parts/script.py.02",
+      "parts/script.py.03",
+      "parts/script.py.04"
+    ]
+  },
+  {
+    "path": "icon.png",
+    "b64": [
+      "parts/icon.png.b64.00"
+    ]
+  },
+  {
+    "path": "addon.xml",
+    "text": [
+      "addon.xml"
+    ]
+  },
+  {
+    "path": "service.py",
+    "text": [
+      "parts/service.py.00",
+      "parts/service.py.01"
+    ]
+  },
+  {
+    "path": "xml/Includes.xml",
+    "text": [
+      "parts/xml/Includes.xml.00",
+      "parts/xml/Includes.xml.01",
+      "parts/xml/Includes.xml.02",
+      "parts/xml/Includes.xml.03"
+    ]
+  },
+  {
+    "path": "xml/Home.xml",
+    "text": [
+      "parts/xml/Home.xml.00",
+      "parts/xml/Home.xml.01"
+    ]
+  },
+  {
+    "path": "xml/VideoOSD.xml",
+    "text": [
+      "parts/xml/VideoOSD.xml.00",
+      "parts/xml/VideoOSD.xml.01"
+    ]
+  },
+  {
+    "path": "xml/Font.xml",
+    "text": [
+      "xml/Font.xml"
+    ]
+  },
+  {
+    "path": "xml/MusicOSD.xml",
+    "text": [
+      "xml/MusicOSD.xml"
+    ]
+  },
+  {
+    "path": "xml/MyMusicNav.xml",
+    "text": [
+      "xml/MyMusicNav.xml"
+    ]
+  },
+  {
+    "path": "xml/MyVideoNav.xml",
+    "text": [
+      "parts/xml/MyVideoNav.xml.00",
+      "parts/xml/MyVideoNav.xml.01"
+    ]
+  },
+  {
+    "path": "media/search.png",
+    "b64": [
+      "parts/media/search.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/hero-mask.png",
+    "b64": [
+      "parts/media/hero-mask.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/mask-land.png",
+    "b64": [
+      "parts/media/mask-land.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/scrim-top.png",
+    "b64": [
+      "parts/media/scrim-top.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/circle.png",
+    "b64": [
+      "parts/media/circle.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/mask-poster.png",
+    "b64": [
+      "parts/media/mask-poster.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/pill.png",
+    "b64": [
+      "parts/media/pill.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/white.png",
+    "b64": [
+      "parts/media/white.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/fade-right.png",
+    "b64": [
+      "parts/media/fade-right.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/check.png",
+    "b64": [
+      "parts/media/check.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/fade-up.png",
+    "b64": [
+      "parts/media/fade-up.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/pcm.png",
+    "b64": [
+      "parts/media/logos/pcm.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/flac.png",
+    "b64": [
+      "parts/media/logos/flac.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/dts-hd.png",
+    "b64": [
+      "parts/media/logos/dts-hd.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/mp3.png",
+    "b64": [
+      "parts/media/logos/mp3.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/dolby-vision.png",
+    "b64": [
+      "parts/media/logos/dolby-vision.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/dolby-atmos.png",
+    "b64": [
+      "parts/media/logos/dolby-atmos.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/imax.png",
+    "b64": [
+      "parts/media/logos/imax.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/res-4k.png",
+    "b64": [
+      "parts/media/logos/res-4k.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/dts-x.png",
+    "b64": [
+      "parts/media/logos/dts-x.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/res-sd.png",
+    "b64": [
+      "parts/media/logos/res-sd.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/res-hd.png",
+    "b64": [
+      "parts/media/logos/res-hd.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/hlg.png",
+    "b64": [
+      "parts/media/logos/hlg.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/dolby-digital.png",
+    "b64": [
+      "parts/media/logos/dolby-digital.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/hdr10plus.png",
+    "b64": [
+      "parts/media/logos/hdr10plus.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/opus.png",
+    "b64": [
+      "parts/media/logos/opus.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/dolby-digital-plus.png",
+    "b64": [
+      "parts/media/logos/dolby-digital-plus.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/dts.png",
+    "b64": [
+      "parts/media/logos/dts.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/aac.png",
+    "b64": [
+      "parts/media/logos/aac.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/hdr10.png",
+    "b64": [
+      "parts/media/logos/hdr10.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/logos/dolby-truehd.png",
+    "b64": [
+      "parts/media/logos/dolby-truehd.png.b64.00"
+    ]
+  },
+  {
+    "path": "resources/settings.xml",
+    "text": [
+      "resources/settings.xml"
+    ]
+  },
+  {
+    "path": "resources/__init__.py",
+    "text": [
+      "resources/__init__.py"
+    ]
+  },
+  {
+    "path": "resources/lib/__init__.py",
+    "text": [
+      "resources/lib/__init__.py"
+    ]
+  },
+  {
+    "path": "resources/lib/silo.py",
+    "text": [
+      "parts/resources/lib/silo.py.00",
+      "parts/resources/lib/silo.py.01",
+      "parts/resources/lib/silo.py.02",
+      "parts/resources/lib/silo.py.03",
+      "parts/resources/lib/silo.py.04",
+      "parts/resources/lib/silo.py.05"
+    ]
+  },
+  {
+    "path": "resources/keymaps/keymap.xml",
+    "text": [
+      "resources/keymaps/keymap.xml"
+    ]
+  }
+]
