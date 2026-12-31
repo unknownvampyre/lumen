@@ -1,0 +1,175 @@
+e = version.get("file_size") or 0
+    if size:
+        bits.append("%.1f GB" % (size / 1e9))
+    return "Version %s · %s" % (index + 1, " · ".join(bits) or version.get("file_name") or "File")
+
+
+_AUDIO = [
+    "aac", "mp3", "flac", "opus", "vorbis", "alac",
+    "pcm_s16le", "pcm_s24le", "pcm_s32le",
+    "ac3", "eac3", "eac3_joc", "truehd",
+    "dts", "dts_hd",
+]
+_LAYOUTS = [
+    "mono", "stereo", "2.1", "3.0", "quad", "quad(side)", "4.0", "5.0", "5.1",
+    "5.1(side)", "6.1", "7.0", "7.1", "7.1(wide)",
+    "8 channels (FL+FR+FC+LFE+SL+SR+TFL+TFR)",
+]
+_CONTAINERS = ["mkv", "matroska", "mp4", "m4v", "webm", "mov", "m2ts", "mpegts", "ts", "avi"]
+_VIDEO = ["hevc", "h265", "h264", "avc", "av1", "vp9", "mpeg2video", "mpeg4", "vc1"]
+_HDR = {
+    "hdr10": True,
+    "hdr10_plus": True,
+    "hlg": True,
+    "dolby_vision_profiles": [5, 7, 8],
+    "dolby_vision_profile_levels": [
+        {"profile": 5, "max_level": 9},
+        {"profile": 7, "max_level": 9},
+        {"profile": 8, "max_level": 9},
+    ],
+}
+
+
+def _passthrough():
+    entries = []
+    for codec in ("truehd", "eac3", "eac3_joc", "ac3", "dts", "dts_hd", "flac", "aac"):
+        entries.append({
+            "codec": codec,
+            "channel_counts": [1, 2, 3, 4, 6, 8],
+            "layouts": _LAYOUTS,
+        })
+    return {
+        "passthrough_codecs": ["truehd", "eac3", "eac3_joc", "ac3", "dts", "dts_hd", "flac"],
+        "spatializer_enabled": False,
+        "max_channels": 16,
+        "entries": entries,
+    }
+
+
+def _delivery(enabled):
+    native = []
+    if enabled:
+        for container, codecs in (
+            ("mkv", ["subrip", "srt", "ass", "webvtt", "hdmv_pgs_subtitle", "dvd_subtitle", "dvb_subtitle"]),
+            ("matroska", ["subrip", "srt", "ass", "webvtt", "hdmv_pgs_subtitle", "dvd_subtitle", "dvb_subtitle"]),
+            ("mp4", ["mov_text", "subrip", "srt"]),
+        ):
+            for identity in ("container_track_id", "ffmpeg_stream_index"):
+                native.append({
+                    "container": container,
+                    "codecs": codecs,
+                    "track_identity": identity,
+                    "ass_styling": True,
+                    "font_attachments": True,
+                })
+    return {
+        "enabled": enabled,
+        "supported_on_device": enabled,
+        "containers": list(_CONTAINERS),
+        "video_codecs": list(_VIDEO),
+        "audio_decode_codecs": list(_AUDIO),
+        "audio_passthrough_codecs": ["truehd", "eac3", "eac3_joc", "ac3", "dts", "dts_hd", "flac", "aac"],
+        "subtitles": {
+            "embedded_text": True,
+            "sidecar_text": True,
+            "ass_styling": True,
+            "embedded_bitmap": True,
+            "sidecar_bitmap": True,
+            "font_attachments": True,
+            "native_embedded": native,
+        },
+        "features": ["header_authenticated_media_v1", "explicit_codec_lists_v1"],
+        "auth_header_refresh": True,
+        "validated_claims": [
+            "client_selected_audio_track_v1",
+            "client_managed_dynamic_range_v1",
+        ] if enabled else [],
+        "transformations": [],
+        "hdr_details": _HDR,
+    }
+
+
+def _installation():
+    sess = session()
+    if sess.get("installation_id"):
+        return sess["installation_id"]
+    data = request("GET", "/api/v2/playback/capabilities")
+    install = data.get("installation_id")
+    if install:
+        sess["installation_id"] = install
+        save_session(sess)
+    return install
+
+
+def _absolute(url):
+    if not url:
+        return url
+    if url.startswith("http://") or url.startswith("https://"):
+        return url
+    base = (session().get("server") or server_url()).rstrip("/")
+    if url.startswith("/"):
+        return base + url
+    return base + "/" + url
+
+
+def _media_headers(stream):
+    headers = dict((stream or {}).get("headers") or {})
+    present = {str(key).lower() for key in headers}
+    sess = session()
+    token = sess.get("access")
+    if token and "authorization" not in present:
+        headers["Authorization"] = "Bearer " + token
+    profile = sess.get("profile")
+    if profile and "x-profile-id" not in present:
+        headers["X-Profile-Id"] = profile
+    proof = sess.get("profile_token")
+    if proof and "x-profile-token" not in present:
+        headers["X-Profile-Token"] = proof
+    if "user-agent" not in present:
+        headers["User-Agent"] = "Lumen/1.0 (CoreELEC 21; Ugoos AM6B+)"
+    if "x-silo-device-id" not in present:
+        headers["X-Silo-Device-Id"] = DEVICE_ID
+    return headers
+
+
+def _kodi_url(url, headers):
+    url = _absolute(url)
+    if not url:
+        return url
+    if not headers:
+        return url
+    parts = []
+    for key, value in headers.items():
+        parts.append("%s=%s" % (key, urllib.parse.quote(str(value), safe="")))
+    return url + "|" + "&".join(parts)
+
+
+def start_playback(file_id, start_position=0, audio_index=None, subtitle_index=None):
+    install = _installation()
+    if not install:
+        raise SiloError("The server did not accept this device for playback.")
+    off = _delivery(False)
+    body = {
+        "installation_id": install,
+        "protocol_version": 3,
+        "client_features": [
+            "playback_plan_v3",
+            "header_authenticated_media_v1",
+            "embedded_subtitles_v1",
+            "layout_aware_passthrough",
+            "client_video_transformations_v1",
+            "device_quirks_v1",
+        ],
+        "file_id": str(file_id),
+        "profile_id": session().get("profile"),
+        "playback_attempt_id": str(uuid.uuid4()),
+        "quality_preference": "auto",
+        "subtitle_fidelity_preference": "preserve",
+        "allow_alternate_versions": False,
+        "progress_persistence": "server",
+        "metered": False,
+        "client_capabilities": {
+            "video_evidence": "declared",
+            "audio_evidence": "exact",
+            "codecs_video": ["hevc", "h264", "av1", "vp9", "mpeg2video", "mpeg4", "vc1"],
+            "codecs_video_hardware": 
