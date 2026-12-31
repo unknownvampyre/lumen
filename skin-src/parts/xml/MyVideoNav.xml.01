@@ -1,7 +1,23 @@
-roll>false</scroll>
+<textcolor>FF111111</textcolor>
+          <scroll>false</scroll>
+          <label>$INFO[ListItem.Label]</label>
+        </control>
+        <control type="label">
+          <left>1220</left><top>16</top><width>480</width><height>36</height>
+          <font>font20</font><textcolor>FF111111</textcolor><align>right</align>
+          <scroll>false</scroll>
           <label>$VAR[SecondLine]</label>
         </control>
       </focusedlayout>
     </control>
+
+    <include content="TopBar">
+      <param name="down" value="40"/>
+      <param name="selhome" value="false"/>
+      <param name="selmovies" value="String.IsEqual(Container.PluginCategory,Movies)"/>
+      <param name="selseries" value="String.IsEqual(Container.PluginCategory,TV Shows)"/>
+      <param name="selforyou" value="String.IsEqual(Container.PluginCategory,For You)"/>
+      <param name="selcalendar" value="String.IsEqual(Container.PluginCategory,Calendar) | String.IsEqual(Container.PluginCategory,Following) | String.IsEqual(Container.PluginCategory,Trending)"/>
+    </include>
   </controls>
 </window>

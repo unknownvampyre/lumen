@@ -97,9 +97,9 @@ def run():
     player = Playback()
     if monitor.waitForAbort(3):
         return
-    if not silo.signed_in():
-        silo.ensure_session()
-    if silo.signed_in():
+    if not silo.ensure_session():
+        pass
+    elif silo.signed_in():
         script.publish()
     waited = 0
     while not monitor.abortRequested():

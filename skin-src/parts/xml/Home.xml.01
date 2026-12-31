@@ -1,38 +1,19 @@
-NumItems,0)</visible>
+t" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=5"/></include>
+      <include content="RowPoster"><param name="id" value="9007"/><param name="title" value="$INFO[Window(Home).Property(Row.7.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=6"/></include>
+      <include content="RowPoster"><param name="id" value="9008"/><param name="title" value="$INFO[Window(Home).Property(Row.8.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=7"/></include>
+      <include content="RowPoster"><param name="id" value="9009"/><param name="title" value="$INFO[Window(Home).Property(Row.9.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=8"/></include>
+      <include content="RowPoster"><param name="id" value="9010"/><param name="title" value="$INFO[Window(Home).Property(Row.10.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=9"/></include>
+      <include content="RowPoster"><param name="id" value="9011"/><param name="title" value="$INFO[Window(Home).Property(Row.11.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=10"/></include>
+      <include content="RowPoster"><param name="id" value="9012"/><param name="title" value="$INFO[Window(Home).Property(Row.12.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=11"/></include>
     </control>
 
-    <control type="label">
-      <left>88</left><top>68</top><width>180</width><height>48</height>
-      <font>font32</font><textcolor>FFEDEDED</textcolor>
-      <label>Silo</label>
-    </control>
-
-    <control type="button" id="8002">
-      <left>546</left><top>64</top><width>58</width><height>58</height>
-      <texturefocus colordiffuse="FF111111">search.png</texturefocus>
-      <texturenofocus colordiffuse="99EDEDED">search.png</texturenofocus>
-      <onclick>RunScript(skin.lumen,search)</onclick>
-      <onleft>8005</onleft>
-      <onright>8001</onright>
-      <ondown>6000</ondown>
-    </control>
-    <include content="NavButton"><param name="id" value="8001"/><param name="left" value="612"/><param name="width" value="120"/><param name="label" value="Home"/><param name="click" value="ActivateWindow(Home)"/><param name="leftid" value="8002"/><param name="rightid" value="8008"/></include>
-    <include content="NavButton"><param name="id" value="8008"/><param name="left" value="748"/><param name="width" value="160"/><param name="label" value="For You"/><param name="click" value="ActivateWindow(Videos,plugin://skin.lumen/?mode=foryou,return)"/><param name="leftid" value="8001"/><param name="rightid" value="8009"/></include>
-    <include content="NavButton"><param name="id" value="8009"/><param name="left" value="924"/><param name="width" value="180"/><param name="label" value="Calendar"/><param name="click" value="RunScript(skin.lumen,calendar)"/><param name="leftid" value="8008"/><param name="rightid" value="8005"/></include>
-    <control type="button" id="8005">
-      <left>1774</left><top>64</top><width>58</width><height>58</height>
-      <font>font26</font>
-      <align>center</align>
-      <aligny>center</aligny>
-      <label>$INFO[Window(Home).Property(Silo.Initial)]</label>
-      <textcolor>FFEDEDED</textcolor>
-      <focusedcolor>FF111111</focusedcolor>
-      <texturefocus colordiffuse="FFEDEDED">circle.png</texturefocus>
-      <texturenofocus colordiffuse="24FFFFFF">circle.png</texturenofocus>
-      <onclick>RunScript(skin.lumen,account)</onclick>
-      <onleft>8009</onleft>
-      <onright>8002</onright>
-      <ondown>6000</ondown>
-    </control>
+    <include content="TopBar">
+      <param name="down" value="6000"/>
+      <param name="selhome" value="true"/>
+      <param name="selmovies" value="false"/>
+      <param name="selseries" value="false"/>
+      <param name="selforyou" value="false"/>
+      <param name="selcalendar" value="false"/>
+    </include>
   </controls>
 </window>

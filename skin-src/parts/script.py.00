@@ -14,9 +14,9 @@ def _home_window():
 
 def publish():
     window = _home_window()
-    if not silo.signed_in():
+    if not silo.ensure_session():
         window.setProperty("Silo.Ready", "")
-        window.setProperty("Silo.Message", "Sign in to your Silo server. Your Kodi player settings stay as they are.")
+        window.setProperty("Silo.Message", window.getProperty("Silo.LoginError") or "Silo did not accept the sign-in yet. Leave Home and come back in a minute.")
         window.setProperty("Silo.Profile", "")
         window.setProperty("Silo.Initial", "")
         return
@@ -157,4 +157,4 @@ def _episode_label(ep):
         mark = "  ·  Watched"
     elif (ep.get("position") or 0) > 20:
         mark = "  ·  Resume %s" % _clock(ep.get("position"))
-    return "E%s   %s%s" % (number, ep.get("title
+    r

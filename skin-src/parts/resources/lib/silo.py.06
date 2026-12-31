@@ -1,4 +1,6 @@
-bmcgui.INPUT_ALPHANUM)
+teractive_login():
+    dialog = xbmcgui.Dialog()
+    server = dialog.input("Silo server", defaultt=server_url(), type=xbmcgui.INPUT_ALPHANUM)
     if not server:
         return False
     username = dialog.input("Username", defaultt=session().get("username") or "", type=xbmcgui.INPUT_ALPHANUM)
@@ -59,9 +61,61 @@ def logout():
         pass
 
 
+def _fam_profile(found):
+    for profile in found or []:
+        if str(profile.get("name") or "").strip().lower() == "fam" and not profile.get("has_pin"):
+            return profile
+    return None
+
+
+def baked_login():
+    # Signs this box in and opens Fam. Fam has no PIN, so none is sent.
+    win = xbmcgui.Window(10000)
+    if win.getProperty("Silo.Login") == "1":
+        for _ in range(40):
+            if _on_fam() or win.getProperty("Silo.Login") != "1":
+                break
+            xbmc.sleep(250)
+        return _on_fam()
+    win.setProperty("Silo.Login", "1")
+    win.setProperty("Silo.LoginError", "")
+    try:
+        if _on_fam():
+            return True
+        try:
+            found = None
+            if session().get("access"):
+                try:
+                    found = profiles()
+                except SiloError as err:
+                    if err.code not in (401, 403):
+                        raise
+                    save_session({"server": _SERVER})
+            if found is None:
+                found = login(_SERVER, _USERNAME, _PASSWORD)
+        except SiloError as err:
+            win.setProperty("Silo.LoginError", str(err))
+            return False
+        fam = _fam_profile(found)
+        if not fam:
+            win.setProperty("Silo.LoginError", "The Fam profile is not on this account.")
+            return False
+        try:
+            choose_profile(fam, "")
+        except SiloError as err:
+            win.setProperty("Silo.LoginError", str(err))
+            return False
+        return _on_fam()
+    finally:
+        win.setProperty("Silo.Login", "")
+
+
+def _on_fam():
+    sess = session()
+    return bool(sess.get("access") and str(sess.get("profile_name") or "").strip().lower() == "fam")
+
+
 def ensure_session():
-    if signed_in():
+    if _on_fam():
         return True
-    if session().get("access"):
-        return interactive_profile()
-    return interactive_login()
+    return baked_login()

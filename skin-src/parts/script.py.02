@@ -1,4 +1,5 @@
-get("series_id") or ""
+ == "season":
+        series_id = item.get("series_id") or ""
         number = item.get("season_number")
         if series_id and number is not None:
             _pick_episode(item.get("title") or "Season", series_id, number, item.get("series_title") or "")
@@ -142,5 +143,4 @@ def play_next():
         return
     dialog = xbmcgui.Dialog()
     try:
-        item = silo.detail(nid)
-        files = silo.versions(nid)
+        item = silo.detail(nid

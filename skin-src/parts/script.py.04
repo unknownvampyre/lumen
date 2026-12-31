@@ -1,4 +1,4 @@
-) or "Track")
+get("language") or stream.get("codec") or "Track")
     index = xbmcgui.Dialog().select(title, labels)
     if index < 0:
         return
@@ -65,6 +65,34 @@ def foryou():
     if not silo.ensure_session():
         return
     xbmc.executebuiltin("ActivateWindow(Videos,plugin://skin.lumen/?mode=foryou,return)")
+
+
+def open_named_library(name):
+    if not silo.ensure_session():
+        publish()
+        return
+    try:
+        found = silo.libraries()
+    except silo.SiloError as err:
+        xbmcgui.Dialog().ok("Lumen", str(err))
+        return
+    wanted = name.lower()
+    for lib in found:
+        lib_name = str(lib.get("name") or "")
+        media = str(lib.get("type") or "").lower()
+        if lib_name.lower() != wanted:
+            continue
+        if silo._hidden_text(media) or silo._hidden_text(lib_name):
+            continue
+        mapped = {"movies": "movie", "movie": "movie", "series": "series", "shows": "series", "tv": "series", "mixed": "movie"}.get(media, "movie")
+        import urllib.parse
+        xbmc.executebuiltin("ActivateWindow(Videos,plugin://skin.lumen/?mode=browse&type=%s&library=%s&name=%s,return)" % (
+            urllib.parse.quote(mapped),
+            urllib.parse.quote(str(lib.get("id") or "")),
+            urllib.parse.quote(lib_name or name),
+        ))
+        return
+    xbmcgui.Dialog().ok("Lumen", "This profile has no %s library." % name)
 
 
 def libraries():
@@ -142,6 +170,10 @@ def main():
         foryou()
     elif action == "libraries":
         libraries()
+    elif action == "movies":
+        open_named_library("Movies")
+    elif action == "series":
+        open_named_library("TV Shows")
     elif action == "calendar":
         calendar()
     elif action == "audio":
@@ -162,10 +194,4 @@ def main():
         remote(sys.argv[2] if len(sys.argv) > 2 else "")
     elif action == "signout":
         sign_out()
-    elif action == "refresh":
-        if silo.signed_in():
-            publish()
-
-
-if __name__ == "__main__":
-    main()
+    elif action == 

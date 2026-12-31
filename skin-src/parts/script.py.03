@@ -1,3 +1,5 @@
+)
+        files = silo.versions(nid)
     except silo.SiloError as err:
         dialog.ok("Lumen", str(err))
         return
@@ -164,4 +166,4 @@ def _stream_menu(getter, setter, field, title):
         return
     labels = []
     for stream in streams:
-        labels.append(stream.get(field) or stream.get("language") or stream.get("codec"
+        labels.append(stream.get(field) or stream.

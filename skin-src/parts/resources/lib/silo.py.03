@@ -1,4 +1,10 @@
-istory():
+(item if isinstance(item, dict) else {})
+            if mapped:
+                found.append(mapped)
+    return found
+
+
+def history():
     return _cards_at("/api/v2/history?limit=60&" + artwork_query())
 
 
@@ -164,8 +170,4 @@ def presentation(version, audio_index=None):
         elif "eac3" in codec:
             bits.append("Dolby Digital Plus Atmos")
         else:
-            bits.append("Dolby Atmos")
-    elif "truehd" in codec:
-        logos.append("logos/dolby-truehd.png")
-        bits.append("Dolby TrueHD")
-    
+            bits.append("Dolby A

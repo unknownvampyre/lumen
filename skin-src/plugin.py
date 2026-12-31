@@ -79,7 +79,7 @@ def run(argv):
         xbmcplugin.endOfDirectory(handle, succeeded=False)
         return
     if mode == "signin":
-        xbmc.executebuiltin("RunScript(skin.lumen,profiles)")
+        xbmc.executebuiltin("RunScript(skin.lumen,refresh)")
         xbmcplugin.endOfDirectory(handle, succeeded=False)
         return
     xbmcplugin.setContent(handle, "videos")

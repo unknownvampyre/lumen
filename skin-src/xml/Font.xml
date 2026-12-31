@@ -12,6 +12,7 @@
     <font><name>font32</name><filename>Inter-SemiBold.ttf</filename><size>32</size></font>
     <font><name>font36</name><filename>Inter-SemiBold.ttf</filename><size>36</size></font>
     <font><name>font40</name><filename>Inter-SemiBold.ttf</filename><size>40</size></font>
+    <font><name>font72</name><filename>Inter-Bold.ttf</filename><size>72</size></font>
     <font><name>font84</name><filename>Inter-Bold.ttf</filename><size>64</size></font>
   </fontset>
 </fonts>

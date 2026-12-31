@@ -5,11 +5,10 @@
       <left>0</left><top>0</top><width>1920</width><height>1080</height>
       <texture colordiffuse="FF000000">white.png</texture>
     </control>
-    <control type="label">
-      <left>0</left><top>480</top><width>1920</width><height>80</height>
-      <font>font40</font><textcolor>FFEDEDED</textcolor>
-      <align>center</align><aligny>center</aligny>
-      <label>Silo</label>
+    <control type="image">
+      <left>760</left><top>490</top><width>400</width><height>100</height>
+      <aspectratio align="center" aligny="center">keep</aspectratio>
+      <texture>silo-wordmark.png</texture>
     </control>
   </controls>
 </window>

@@ -1,0 +1,52 @@
+     <onleft>$PARAM[leftid]</onleft>
+      <onright>$PARAM[rightid]</onright>
+      <ondown>$PARAM[down]</ondown>
+    </control>
+  </include>
+
+  <include name="TopBar">
+    <control type="group">
+      <animation effect="fade" start="100" end="70" time="200" condition="!Control.HasFocus(8001) + !Control.HasFocus(8002) + !Control.HasFocus(8005) + !Control.HasFocus(8008) + !Control.HasFocus(8009) + !Control.HasFocus(8010) + !Control.HasFocus(8011)">Conditional</animation>
+      <control type="image">
+        <left>88</left><top>63</top><width>96</width><height>50</height>
+        <aspectratio align="left" aligny="center">keep</aspectratio>
+        <texture>silo-wordmark.png</texture>
+      </control>
+      <control type="button" id="8002">
+        <left>523</left><top>60</top><width>58</width><height>58</height>
+        <texturefocus colordiffuse="FFFFFFFF">circle.png</texturefocus>
+        <texturenofocus colordiffuse="9EFFFFFF">search.png</texturenofocus>
+        <onclick>RunScript(skin.lumen,search)</onclick>
+        <onleft>8005</onleft>
+        <onright>8001</onright>
+        <ondown>$PARAM[down]</ondown>
+      </control>
+      <control type="image">
+        <left>535</left><top>72</top><width>34</width><height>34</height>
+        <aspectratio>keep</aspectratio>
+        <texture colordiffuse="FF111111">search.png</texture>
+        <visible>Control.HasFocus(8002)</visible>
+      </control>
+      <include content="NavButton"><param name="id" value="8001"/><param name="left" value="589"/><param name="width" value="124"/><param name="label" value="Home"/><param name="click" value="ActivateWindow(Home)"/><param name="leftid" value="8002"/><param name="rightid" value="8010"/><param name="down" value="$PARAM[down]"/><param name="selected" value="$PARAM[selhome]"/></include>
+      <include content="NavButton"><param name="id" value="8010"/><param name="left" value="721"/><param name="width" value="156"/><param name="label" value="Movies"/><param name="click" value="RunScript(skin.lumen,movies)"/><param name="leftid" value="8001"/><param name="rightid" value="8011"/><param name="down" value="$PARAM[down]"/><param name="selected" value="$PARAM[selmovies]"/></include>
+      <include content="NavButton"><param name="id" value="8011"/><param name="left" value="885"/><param name="width" value="148"/><param name="label" value="Series"/><param name="click" value="RunScript(skin.lumen,series)"/><param name="leftid" value="8010"/><param name="rightid" value="8008"/><param name="down" value="$PARAM[down]"/><param name="selected" value="$PARAM[selseries]"/></include>
+      <include content="NavButton"><param name="id" value="8008"/><param name="left" value="1041"/><param name="width" value="164"/><param name="label" value="For You"/><param name="click" value="ActivateWindow(Videos,plugin://skin.lumen/?mode=foryou,return)"/><param name="leftid" value="8011"/><param name="rightid" value="8009"/><param name="down" value="$PARAM[down]"/><param name="selected" value="$PARAM[selforyou]"/></include>
+      <include content="NavButton"><param name="id" value="8009"/><param name="left" value="1213"/><param name="width" value="184"/><param name="label" value="Calendar"/><param name="click" value="RunScript(skin.lumen,calendar)"/><param name="leftid" value="8008"/><param name="rightid" value="8005"/><param name="down" value="$PARAM[down]"/><param name="selected" value="$PARAM[selcalendar]"/></include>
+      <control type="button" id="8005">
+        <left>1774</left><top>60</top><width>58</width><height>58</height>
+        <font>font26</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window(Home).Property(Silo.Initial)]</label>
+        <textcolor>FFEDEDED</textcolor>
+        <focusedcolor>FF111111</focusedcolor>
+        <texturefocus colordiffuse="FFEDEDED">circle.png</texturefocus>
+        <texturenofocus colordiffuse="2EFFFFFF">circle.png</texturenofocus>
+        <onclick>RunScript(skin.lumen,account)</onclick>
+        <onleft>8009</onleft>
+        <onright>8002</onright>
+        <ondown>$PARAM[down]</ondown>
+      </control>
+    </control>
+  </include>
+</includes>

@@ -1,4 +1,11 @@
-       "skip_total": True,
+
+        return []
+    body = {
+        "type": kind,
+        "limit": 80,
+        "sort": "title",
+        "order": "asc",
+        "skip_total": True,
     }
     if library_id:
         body["library_id"] = str(library_id)
@@ -169,10 +176,4 @@ def calendar_items(filt="all"):
                 item["series_title"] = item.get("title") or ""
                 item["title"] = item.get("episode_title")
                 item["type"] = "episode"
-            mapped = card(item if isinstance(item, dict) else {})
-            if mapped:
-                found.append(mapped)
-    return found
-
-
-def h
+            mapped = card

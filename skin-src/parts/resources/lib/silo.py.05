@@ -1,4 +1,7 @@
- url.startswith("/"):
+ url.startswith("https://"):
+        return url
+    base = (session().get("server") or server_url()).rstrip("/")
+    if url.startswith("/"):
         return base + url
     return base + "/" + url
 
@@ -74,7 +77,7 @@ def start_playback(file_id, start_position=0, audio_index=None, subtitle_index=N
         "client_playback_context": {
             "protocol_version": 3,
             "form_factor": "tv",
-            "app_version": "1.5.7",
+            "app_version": "1.5.8",
             "device": {"manufacturer": "Ugoos", "model": "AM6B+", "platform": "coreelec", "os_version": "21"},
             "output": {
                 "sink_type": "hdmi",
@@ -157,6 +160,4 @@ def stop(session_id, position=0, paused=False, sequence=1):
         pass
 
 
-def interactive_login():
-    dialog = xbmcgui.Dialog()
-    server = dialog.input("Silo server", defaultt=server_url(), type=x
+def in

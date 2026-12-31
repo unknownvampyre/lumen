@@ -1,4 +1,5 @@
-"
+        sess["profile_name"] = profile.get("name") or "Profile"
+        sess["profile_token"] = proof.get("profile_token") or ""
         sess["profile_token_expires"] = proof.get("expires_at")
         save_session(sess)
     return sess
@@ -150,10 +151,3 @@ def search(query):
 def browse(kind, library_id=""):
     kind = {"movies": "movie", "shows": "series", "audiobooks": "audiobook", "music": "audiobook"}.get(kind, kind)
     if _hidden_text(kind):
-        return []
-    body = {
-        "type": kind,
-        "limit": 80,
-        "sort": "title",
-        "order": "asc",
- 

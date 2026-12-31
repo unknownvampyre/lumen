@@ -1,4 +1,4 @@
-") or "Episode", mark)
+eturn "E%s   %s%s" % (number, ep.get("title") or "Episode", mark)
 
 
 def _focus_episode(eps):
@@ -178,5 +178,4 @@ def open_item(content_id):
     if kind == "series":
         _open_series(item)
         return
-    if kind == "season":
-        series_id = item.
+    if kind

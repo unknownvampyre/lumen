@@ -54,7 +54,8 @@
       "parts/script.py.01",
       "parts/script.py.02",
       "parts/script.py.03",
-      "parts/script.py.04"
+      "parts/script.py.04",
+      "parts/script.py.05"
     ]
   },
   {
@@ -157,7 +158,8 @@
       "parts/xml/Includes.xml.00",
       "parts/xml/Includes.xml.01",
       "parts/xml/Includes.xml.02",
-      "parts/xml/Includes.xml.03"
+      "parts/xml/Includes.xml.03",
+      "parts/xml/Includes.xml.04"
     ]
   },
   {
@@ -388,6 +390,24 @@
     "path": "media/logos/dolby-truehd.png",
     "b64": [
       "parts/media/logos/dolby-truehd.png.b64.00"
+    ]
+  },
+  {
+    "path": "media/silo-wordmark.png",
+    "b64": [
+      "parts/media/silo-wordmark.png.b64.00",
+      "parts/media/silo-wordmark.png.b64.01",
+      "parts/media/silo-wordmark.png.b64.02",
+      "parts/media/silo-wordmark.png.b64.03",
+      "parts/media/silo-wordmark.png.b64.04",
+      "parts/media/silo-wordmark.png.b64.05",
+      "parts/media/silo-wordmark.png.b64.06",
+      "parts/media/silo-wordmark.png.b64.07",
+      "parts/media/silo-wordmark.png.b64.08",
+      "parts/media/silo-wordmark.png.b64.09",
+      "parts/media/silo-wordmark.png.b64.10",
+      "parts/media/silo-wordmark.png.b64.11",
+      "parts/media/silo-wordmark.png.b64.12"
     ]
   }
 ]

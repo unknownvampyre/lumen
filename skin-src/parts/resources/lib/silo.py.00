@@ -15,6 +15,9 @@ import xbmcvfs
 
 ADDON = xbmcaddon.Addon()
 DEVICE_ID = "lumen-am6bplus"
+_SERVER = "https://silo.ompremium.cc"
+_USERNAME = "armaangames6"
+_PASSWORD = "SQ9ZZg3JAyAeqf"
 
 
 def data_path():
@@ -77,7 +80,7 @@ def _headers(sess, extra=None):
         "X-Silo-Device-Platform": "coreelec",
         "X-Silo-Client": "lumen",
         "X-Silo-Client-Family": "tv",
-        "X-Silo-Client-Version": "1.5.7",
+        "X-Silo-Client-Version": "1.5.8",
     }
     token = sess.get("access")
     if token:
@@ -150,7 +153,7 @@ def login(server, username, password):
             data = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as err:
         if err.code in (401, 403):
-            raise SiloError("That username or password was refused.")
+            raise SiloError("Silo refused the sign-in. Wait a minute, then leave Home and come back.")
         raise SiloError("Sign-in failed (%s)." % err.code)
     save_session({
         "server": origin,
@@ -185,5 +188,3 @@ def choose_profile(profile, pin=""):
             raise SiloError("That PIN was refused.")
         sess = session()
         sess["profile"] = profile["id"]
-        sess["profile_name"] = profile.get("name") or "Profile"
-        sess["profile_token"] = proof.get("profile_token") or "
