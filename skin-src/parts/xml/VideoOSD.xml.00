@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">700</defaultcontrol>
+  <onload>Dialog.Close(fullscreeninfo)</onload>
+  <controls>
+    <control type="image">
+      <left>0</left><top>560</top><width>1920</width><height>520</height>
+      <texture>fade-up.png</texture>
+    </control>
+    <control type="label">
+      <left>160</left><top>700</top><width>1400</width><height>28</height>
+      <font>font20</font><textcolor>A6EDEDED</textcolor>
+      <label>$INFO[VideoPlayer.TVShowTitle]$INFO[VideoPlayer.Season,  ·  S,]$INFO[VideoPlayer.Episode, E,]</label>
+    </control>
+    <control type="label">
+      <left>160</left><top>732</top><width>1500</width><height>48</height>
+      <font>font36</font><textcolor>FFEDEDED</textcolor>
+      <label>$INFO[Player.Title]</label>
+    </control>
+    <control type="group">
+      <left>160</left><top>786</top><width>1200</width><height>36</height>
+      <control type="image">
+        <left>0</left><top>2</top><width>96</width><height>28</height>
+        <aspectratio>keep</aspectratio>
+        <texture>$INFO[Window(Home).Property(Play.Logo1)]</texture>
+        <visible>!String.IsEmpty(Window(Home).Property(Play.Logo1))</visible>
+      </control>
+      <control type="image">
+        <left>108</left><top>2</top><width>96</width><height>28</height>
+        <aspectratio>keep</aspectratio>
+        <texture>$INFO[Window(Home).Property(Play.Logo2)]</texture>
+        <visible>!String.IsEmpty(Window(Home).Property(Play.Logo2))</visible>
+      </control>
+      <control type="image">
+        <left>216</left><top>2</top><width>96</width><height>28</height>
+        <aspectratio>keep</aspectratio>
+        <texture>$INFO[Window(Home).Property(Play.Logo3)]</texture>
+        <visible>!String.IsEmpty(Window(Home).Property(Play.Logo3))</visible>
+      </control>
+      <control type="image">
+        <left>324</left><top>2</top><width>96</width><height>28</height>
+        <aspectratio>keep</aspectratio>
+        <texture>$INFO[Window(Home).Property(Play.Logo4)]</texture>
+        <visible>!String.IsEmpty(Window(Home).Property(Play.Logo4))</visible>
+      </control>
+      <control type="image">
+        <left>432</left><top>2</top><width>96</width><height>28</height>
+        <aspectratio>keep</aspectratio>
+        <texture>$INFO[Window(Home).Property(Play.Logo5)]</texture>
+        <visible>!String.IsEmpty(Window(Home).Property(Play.Logo5))</visible>
+      </control>
+    </control>
+    <control type="label">
+      <left>560</left><top>786</top><width>1100</width><height>32</height>
+      <font>font20</font><textcolor>C8EDEDED</textcolor>
+      <label>$INFO[Window(Home).Property(Play.Line)]</label>
+    </control>
+    <control type="button" id="705">
+      <left>160</left><top>640</top><width>320</width><height>66</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <label>$INFO[Window(Home).Property(Skip.Label)]</label>
+      <visible>!String.IsEmpty(Window(Home).Property(Skip.Label))</visible>
+      <textcolor>FF111111</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="FFEDEDED">pill.png</texturenofocus>
+      <onclick>RunScript(skin.lumen,skip)</onclick>
+      <onleft>700</onleft><onright>706</onright><ondown>401</ondown>
+    </control>
+    <control type="button" id="706">
+      <left>500</left><top>640</top><width>280</width><height>66</height>
+      <font>font24</font><align>center</align><aligny>center</aligny>
+      <label>Keep watching</label>
+      <visible>!String.IsEmpty(Window(Home).Property(UpNext.Label)) + String.IsEmpty(Window(Home).Property(UpNext.Hold))</visible>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onclick>RunScript(skin.lumen,hold)</onclick>
+      <onleft>705</onleft><onright>703</onright><ondown>401</ondown>
+    </control>
+    <control type="slider" id="401">
+      <left>160</left><top>830</top><width>1600</width><height>16</height>
+      <info>Player.Progress</info>
+      <action>seek</action>
+      <texturesliderbar colordiffuse="3DFFFFFF">white.png</texturesliderbar>
+      <texturesliderbarfocus colordiffuse="59FFFFFF">white.png</texturesliderbarfocus>
+      <textureslidernib colordiffuse="FFEDEDED">circle.png</textureslidernib>
+      <textureslidernibfocus colordiffuse="FFFFFFFF">circle.png</textureslidernibfocus>
+      <onup condition="!String.IsEmpty(Window(Home).Property(Skip.Label))">705</onup>
+      <onup>700</onup>
+      <ondown>700</ondown>
+    </control>
+    <control type="label">
+      <left>160</left><top>854</top><width>300</width><height>32</height>
+      <font>font24b</font><textcolor>FFEDEDED</textcolor>
+      <label>$INFO[Player.Time]</label>
+    </control>
+    <control type="label">
+      <left>1460</left><top>854</top><width>300</width><height>32</height>
+      <font>font24b</font><textcolor>FFEDEDED</textcolor><align>right</align>
+      <label>$INFO[Player.Duration]</label>
+    </control>
+    <control type="button" id="700">
+      <left>160</left><top>910</top><width>180</width><height>66</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <label>$INFO[Player.PlayPause]</label>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onclick>PlayerControl(Play)</onclick>
+      <onleft>704</onleft><onright>701</onright><onup>401</onup>
+    </control>
+    <control type="button" id="701">
+      <left>356</left><top>910</top><width>200</width><height>66</height>
+      <font>font24</font><align>center</align><aligny>center</aligny>
+      <l
