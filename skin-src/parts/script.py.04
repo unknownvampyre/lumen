@@ -1,0 +1,136 @@
+et:
+        return
+    xbmc.Player().seekTime(float(target))
+    window.setProperty("Skip.Label", "")
+    window.setProperty("Skip.Target", "")
+
+
+def profiles():
+    if silo.session().get("access"):
+        ok = silo.interactive_profile()
+    else:
+        ok = silo.interactive_login()
+    if ok:
+        publish()
+
+
+def account():
+    name = silo.session().get("profile_name") or "Profile"
+    choice = xbmcgui.Dialog().select(name, ["Libraries", "Watchlist", "Favorites", "History", "Box sets", "Switch Profile", "Sign Out"])
+    if choice < 0:
+        return
+    if choice == 0:
+        libraries()
+        return
+    if choice == 5:
+        profiles()
+        return
+    if choice == 6:
+        sign_out()
+        return
+    if choice == 4:
+        sets()
+        return
+    if not silo.ensure_session():
+        return
+    mode = ("watchlist", "favorites", "history")[choice - 1]
+    xbmc.executebuiltin("ActivateWindow(Videos,plugin://skin.lumen/?mode=%s,return)" % mode)
+
+
+def foryou():
+    if not silo.ensure_session():
+        return
+    xbmc.executebuiltin("ActivateWindow(Videos,plugin://skin.lumen/?mode=foryou,return)")
+
+
+def libraries():
+    if not silo.ensure_session():
+        return
+    try:
+        found = silo.libraries()
+    except silo.SiloError as err:
+        xbmcgui.Dialog().ok("Lumen", str(err))
+        return
+    labels = []
+    actions = []
+    for lib in found:
+        if lib.get("enabled") is False:
+            continue
+        labels.append(lib.get("name") or lib.get("type") or "Library")
+        actions.append(lib.get("type") or "movie")
+    if not labels:
+        xbmcgui.Dialog().ok("Libraries", "This profile has no libraries.")
+        return
+    pick = xbmcgui.Dialog().select("Libraries", labels)
+    if pick < 0:
+        return
+    media = actions[pick]
+    mapped = {"movies": "movie", "movie": "movie", "series": "series", "shows": "series", "tv": "series", "mixed": "movie", "audiobooks": "audiobook", "audiobook": "audiobook", "music": "audiobook", "podcasts": "audiobook"}.get(str(media).lower(), "movie")
+    xbmc.executebuiltin("ActivateWindow(Videos,plugin://skin.lumen/?mode=browse&type=%s,return)" % mapped)
+
+
+def calendar():
+    if not silo.ensure_session():
+        return
+    choice = xbmcgui.Dialog().select("Calendar", ["Following", "Trending", "All"])
+    if choice < 0:
+        return
+    filt = ("following", "trending", "all")[choice]
+    xbmc.executebuiltin("ActivateWindow(Videos,plugin://skin.lumen/?mode=calendar&filter=%s,return)" % filt)
+
+
+def sign_out():
+    try:
+        silo.logout()
+    except Exception:
+        pass
+    silo.save_session({})
+    silo.save_json("home.json", {})
+    publish()
+    silo.notify("Signed out of Silo")
+
+
+def main():
+    action = sys.argv[1] if len(sys.argv) > 1 else "home"
+    if action == "home":
+        if silo.signed_in():
+            publish()
+        else:
+            publish()
+    elif action == "open":
+        open_item(sys.argv[2] if len(sys.argv) > 2 else "")
+    elif action == "search":
+        search()
+    elif action == "profiles":
+        profiles()
+    elif action == "account":
+        account()
+    elif action == "foryou":
+        foryou()
+    elif action == "libraries":
+        libraries()
+    elif action == "calendar":
+        calendar()
+    elif action == "audio":
+        audio_menu()
+    elif action == "subs":
+        subtitle_menu()
+    elif action == "skip":
+        skip()
+    elif action == "hold":
+        hold()
+    elif action == "sets":
+        sets()
+    elif action == "next":
+        play_next()
+    elif action == "remote":
+        remote(sys.argv[2] if len(sys.argv) > 2 else "")
+    elif action == "signout":
+        sign_out()
+    elif action == "refresh":
+        if silo.signed_in():
+            publish()
+
+
+if __name__ == "__main__":
+    main()
