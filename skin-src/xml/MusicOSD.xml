@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">700</defaultcontrol>
+  <controls>
+    <control type="image">
+      <left>0</left><top>640</top><width>1920</width><height>440</height>
+      <texture>fade-up.png</texture>
+    </control>
+    <control type="label">
+      <left>160</left><top>760</top><width>1400</width><height>28</height>
+      <font>font20</font><textcolor>A6EDEDED</textcolor>
+      <label>$INFO[MusicPlayer.Artist]</label>
+    </control>
+    <control type="label">
+      <left>160</left><top>796</top><width>1400</width><height>48</height>
+      <font>font36</font><textcolor>FFEDEDED</textcolor>
+      <label>$INFO[MusicPlayer.Title]</label>
+    </control>
+    <control type="slider" id="401">
+      <left>160</left><top>870</top><width>1600</width><height>16</height>
+      <info>Player.Progress</info>
+      <action>seek</action>
+      <texturesliderbar colordiffuse="3DFFFFFF">white.png</texturesliderbar>
+      <texturesliderbarfocus colordiffuse="59FFFFFF">white.png</texturesliderbarfocus>
+      <textureslidernib colordiffuse="FFEDEDED">circle.png</textureslidernib>
+      <textureslidernibfocus colordiffuse="FFFFFFFF">circle.png</textureslidernibfocus>
+      <ondown>700</ondown>
+    </control>
+    <control type="button" id="700">
+      <left>160</left><top>920</top><width>180</width><height>66</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <label>$INFO[Player.PlayPause]</label>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onclick>PlayerControl(Play)</onclick>
+      <onright>701</onright><onup>401</onup>
+    </control>
+    <control type="button" id="701">
+      <left>356</left><top>920</top><width>140</width><height>66</height>
+      <font>font24</font><align>center</align><aligny>center</aligny>
+      <label>Next</label>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onclick>PlayerControl(Next)</onclick>
+      <onleft>700</onleft><onright>702</onright><onup>401</onup>
+    </control>
+    <control type="button" id="702">
+      <left>512</left><top>920</top><width>140</width><height>66</height>
+      <font>font24</font><align>center</align><aligny>center</aligny>
+      <label>Stop</label>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onclick>PlayerControl(Stop)</onclick>
+      <onleft>701</onleft><onright>700</onright><onup>401</onup>
+    </control>
+  </controls>
+</window>
