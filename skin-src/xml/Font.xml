@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fonts>
+  <fontset id="Default" unicode="true">
+    <font><name>font12</name><filename>Inter-Regular.ttf</filename><size>16</size></font>
+    <font><name>font13</name><filename>Inter-Regular.ttf</filename><size>20</size></font>
+    <font><name>font20</name><filename>Inter-Medium.ttf</filename><size>20</size></font>
+    <font><name>font22</name><filename>Inter-Regular.ttf</filename><size>22</size></font>
+    <font><name>font24</name><filename>Inter-Medium.ttf</filename><size>24</size></font>
+    <font><name>font24b</name><filename>Inter-SemiBold.ttf</filename><size>24</size></font>
+    <font><name>font26</name><filename>Inter-SemiBold.ttf</filename><size>26</size></font>
+    <font><name>font28</name><filename>Inter-SemiBold.ttf</filename><size>28</size></font>
+    <font><name>font32</name><filename>Inter-SemiBold.ttf</filename><size>32</size></font>
+    <font><name>font36</name><filename>Inter-SemiBold.ttf</filename><size>36</size></font>
+    <font><name>font40</name><filename>Inter-SemiBold.ttf</filename><size>40</size></font>
+    <font><name>font84</name><filename>Inter-Bold.ttf</filename><size>64</size></font>
+  </fontset>
+</fonts>
