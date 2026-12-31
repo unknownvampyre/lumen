@@ -1,0 +1,193 @@
+# Silo native client for CoreELEC. Talks only to /api/v2. Never writes Kodi's
+# player, library, or passthrough settings. Tokens live in this addon's data.
+import json
+import os
+import time
+import uuid
+import urllib.error
+import urllib.parse
+import urllib.request
+
+import xbmc
+import xbmcaddon
+import xbmcgui
+import xbmcvfs
+
+ADDON = xbmcaddon.Addon()
+DEVICE_ID = "lumen-am6bplus"
+
+
+def data_path():
+    path = xbmcvfs.translatePath(ADDON.getAddonInfo("profile"))
+    if not os.path.isdir(path):
+        os.makedirs(path)
+    return path
+
+
+def _file(name):
+    return os.path.join(data_path(), name)
+
+
+def load_json(name, default):
+    try:
+        with open(_file(name), "r", encoding="utf-8") as handle:
+            return json.load(handle)
+    except Exception:
+        return default
+
+
+def save_json(name, payload):
+    path = _file(name)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as handle:
+        json.dump(payload, handle)
+    os.replace(tmp, path)
+
+
+def session():
+    return load_json("session.json", {})
+
+
+def save_session(payload):
+    save_json("session.json", payload)
+
+
+def notify(message, title="Lumen"):
+    xbmcgui.Dialog().notification(title, message, xbmcgui.NOTIFICATION_INFO, 4500)
+
+
+def server_url():
+    saved = session().get("server") or ADDON.getSetting("server") or "https://silo.ompremium.cc"
+    return saved.rstrip("/")
+
+
+class SiloError(Exception):
+    pass
+
+
+def _headers(sess, extra=None):
+    headers = {
+        "content-type": "application/json",
+        "accept": "application/json",
+        "user-agent": "Lumen/1.0 (CoreELEC 21; Ugoos AM6B+)",
+        "X-Silo-Device-Id": DEVICE_ID,
+        "X-Silo-Device-Name": "Lumen on CoreELEC",
+        "X-Silo-Device-Platform": "coreelec",
+        "X-Silo-Client": "lumen",
+        "X-Silo-Client-Family": "tv",
+        "X-Silo-Client-Version": "1.5.1",
+    }
+    token = sess.get("access")
+    if token:
+        headers["authorization"] = "Bearer " + token
+    if sess.get("profile"):
+        headers["X-Profile-Id"] = sess["profile"]
+    if sess.get("profile_token"):
+        headers["X-Profile-Token"] = sess["profile_token"]
+    if extra:
+        headers.update(extra)
+    return headers
+
+
+def request(method, path, body=None, retry=True):
+    sess = session()
+    base = (sess.get("server") or server_url()).rstrip("/")
+    data = None if body is None else json.dumps(body).encode("utf-8")
+    req = urllib.request.Request(base + path, data=data, headers=_headers(sess), method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=40) as response:
+            raw = response.read()
+            if not raw:
+                return {}
+            return json.loads(raw.decode("utf-8"))
+    except urllib.error.HTTPError as err:
+        detail = err.read().decode("utf-8", "replace")
+        if err.code == 401 and retry and sess.get("refresh") and path != "/api/v2/auth/refresh":
+            if refresh():
+                return request(method, path, body, retry=False)
+        message = detail
+        try:
+            parsed = json.loads(detail)
+            errors = parsed.get("errors") or []
+            message = (errors[0].get("detail") if errors else None) or parsed.get("message") or parsed.get("detail") or detail
+        except Exception:
+            message = detail[:240]
+        raise SiloError(str(message or err.code))
+
+
+def refresh():
+    sess = session()
+    token = sess.get("refresh")
+    if not token:
+        return False
+    try:
+        data = request("POST", "/api/v2/auth/refresh", {"refresh_token": token}, retry=False)
+    except SiloError:
+        return False
+    sess["access"] = data.get("access_token") or sess.get("access")
+    if data.get("refresh_token"):
+        sess["refresh"] = data["refresh_token"]
+    sess["expires_at"] = time.time() + int(data.get("expires_in") or 3600)
+    save_session(sess)
+    return True
+
+
+def login(server, username, password):
+    origin = server.strip().rstrip("/")
+    if not origin.startswith("http://") and not origin.startswith("https://"):
+        origin = "https://" + origin
+    body = json.dumps({"username": username.strip(), "password": password}).encode("utf-8")
+    req = urllib.request.Request(
+        origin + "/api/v2/auth/login",
+        data=body,
+        headers=_headers({"server": origin}),
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=40) as response:
+            data = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as err:
+        if err.code in (401, 403):
+            raise SiloError("That username or password was refused.")
+        raise SiloError("Sign-in failed (%s)." % err.code)
+    save_session({
+        "server": origin,
+        "access": data["access_token"],
+        "refresh": data.get("refresh_token"),
+        "expires_at": time.time() + int(data.get("expires_in") or 3600),
+        "username": username.strip(),
+    })
+    ADDON.setSetting("server", origin)
+    return profiles()
+
+
+def profiles():
+    data = request("GET", "/api/v2/profiles")
+    return data.get("items") or []
+
+
+def choose_profile(profile, pin=""):
+    sess = session()
+    sess["profile"] = profile["id"]
+    sess["profile_name"] = profile.get("name") or "Profile"
+    sess["profile_token"] = ""
+    sess.pop("profile_token_expires", None)
+    save_session(sess)
+    if profile.get("has_pin"):
+        if not pin:
+            raise SiloError("This profile needs a PIN.")
+        proof = request("POST", "/api/v2/profiles/%s/verify-pin" % profile["id"], {"pin": pin})
+        if not proof.get("valid"):
+            sess["profile"] = ""
+            save_session(sess)
+            raise SiloError("That PIN was refused.")
+        sess = session()
+        sess["profile"] = profile["id"]
+        sess["profile_name"] = profile.get("name") or "Profile"
+        sess["profile_token"] = proof.get("profile_token") or ""
+        sess["profile_token_expires"] = proof.get("expires_at")
+        save_session(sess)
+    return sess
+
+
+def sign
