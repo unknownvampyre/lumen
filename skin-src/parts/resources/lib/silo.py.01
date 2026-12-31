@@ -1,0 +1,156 @@
+ed_in():
+    sess = session()
+    return bool(sess.get("access") and sess.get("profile"))
+
+
+def artwork_query():
+    return "poster_width=480&backdrop_width=1280&logo_width=640&still_width=640"
+
+
+def home():
+    layout = request("GET", "/api/v2/home/layout?include_items=4&item_limit=18&" + artwork_query())
+    sections = layout.get("sections") or []
+    included = {str(row.get("id")): row for row in (layout.get("included_sections") or [])}
+    rows = []
+    for section in sections[:12]:
+        sid = str(section.get("id"))
+        full = included.get(sid)
+        if not full or not full.get("items"):
+            try:
+                full = request("GET", "/api/v2/home/sections/%s/items?item_limit=18&%s" % (sid, artwork_query()))
+            except SiloError:
+                full = {"items": []}
+        items = [card(item) for item in (full.get("items") or [])]
+        items = [item for item in items if item]
+        if not items:
+            continue
+        kind = (section.get("section_type") or "") + " " + (section.get("title") or "")
+        episodes = sum(1 for item in items if item.get("type") == "episode")
+        rows.append({
+            "id": sid,
+            "title": section.get("title") or "Library",
+            "land": episodes * 2 >= len(items) or any(word in kind.lower() for word in ("continue", "next", "progress", "episode")),
+            "items": items,
+        })
+    save_json("home.json", {"rows": rows, "at": time.time(), "profile": session().get("profile_name")})
+    return rows
+
+
+def card(item):
+    if not isinstance(item, dict):
+        return None
+    content_id = item.get("content_id") or ""
+    if not content_id:
+        return None
+    user = item.get("user_data") if isinstance(item.get("user_data"), dict) else {}
+    state = item.get("user_state") if isinstance(item.get("user_state"), dict) else {}
+    duration = item.get("duration_seconds") or user.get("duration_seconds") or ((item.get("runtime") or 0) * 60)
+    position = item.get("position_seconds")
+    if not position:
+        position = user.get("position_seconds") or 0
+    overlay = item.get("overlay_summary") or {}
+    badges = " · ".join(part for part in (
+        overlay.get("resolution"),
+        overlay.get("hdr"),
+        overlay.get("audio"),
+        overlay.get("audio_channels"),
+    ) if part)
+    score = item.get("rating_tmdb") or item.get("rating_imdb") or 0
+    try:
+        score = float(score or 0)
+    except (TypeError, ValueError):
+        score = 0
+    still = item.get("still_url") or ""
+    kind = item.get("type") or "movie"
+    poster = item.get("poster_url") or item.get("series_poster_url") or item.get("season_poster_url") or ""
+    fanart = item.get("backdrop_url") or item.get("series_backdrop_url") or ""
+    if kind == "episode":
+        # The TV app uses the episode still, not the series poster, on continue and episode rows.
+        poster = still or poster
+        fanart = still or fanart
+    meta_bits = []
+    if score:
+        meta_bits.append("%.1f" % score)
+    if item.get("series_title") and kind == "episode":
+        meta_bits.append(item["series_title"])
+    if item.get("season_number") is not None and item.get("episode_number") is not None:
+        meta_bits.append("S%s E%s" % (item["season_number"], item["episode_number"]))
+    if item.get("year"):
+        meta_bits.append(str(item["year"]))
+    if item.get("content_rating"):
+        meta_bits.append(item["content_rating"])
+    genres = item.get("genres") or []
+    if genres:
+        meta_bits.append(genres[0])
+    return {
+        "id": content_id,
+        "play_id": item.get("play_content_id") or content_id,
+        "type": kind,
+        "title": item.get("title") or "Untitled",
+        "series": item.get("series_title") or "",
+        "series_id": item.get("series_id") or "",
+        "season": item.get("season_number"),
+        "episode": item.get("episode_number"),
+        "episode_end": item.get("episode_number_end"),
+        "year": item.get("year") or 0,
+        "plot": item.get("overview") or "",
+        "poster": poster,
+        "still": still,
+        "fanart": fanart,
+        "logo": item.get("logo_url") or "",
+        "position": position,
+        "duration": duration,
+        "played": bool(state.get("played") or user.get("played")),
+        "favorite": bool(state.get("is_favorite")),
+        "watchlist": bool(state.get("in_watchlist")),
+        "progress_at": item.get("progress_updated_at") or "",
+        "last_file_id": user.get("last_file_id") or "",
+        "badges": badges,
+        "meta": "  ·  ".join(meta_bits),
+        "genres": genres,
+        "rating": item.get("content_rating") or "",
+        "score": score,
+    }
+
+
+def search(query):
+    data = request("POST", "/api/v2/catalog/query", {"q": query, "limit": 40, "skip_total": True})
+    return [item for item in (card(row) for row in (data.get("items") or [])) if item]
+
+
+def browse(kind):
+    kind = {"movies": "movie", "shows": "series", "audiobooks": "audiobook", "music": "audiobook"}.get(kind, kind)
+    data = request("POST", "/api/v2/catalog/query", {
+        "type": kind,
+        "limit": 80,
+        "sort": "title",
+        "order": "asc",
+        "skip_total": True,
+    })
+    return [item for item in (card(row) for row in (data.get("items") or [])) if item]
+
+
+def libraries():
+    data = request("GET", "/api/v2/libraries")
+    return data.get("items") or []
+
+
+def detail(content_id):
+    return request("GET", "/api/v2/catalog/items/%s?%s" % (urllib.parse.quote(content_id), artwork_query()))
+
+
+def seasons(series_id):
+    data = request("GET", "/api/v2/catalog/series/%s/seasons?poster_width=480" % urllib.parse.quote(series_id))
+    return data.get("items") or []
+
+
+def episodes(series_id, number):
+    data = request(
+        "GET",
+        "/api/v2/catalog/series/%s/seasons/%s/episodes?still_width=640&poster_width=480" % (
+            urllib.parse.quote(str(series_id)),
+            int(number),
+        ),
+    )
+    found = []
+    for raw in data.get("
