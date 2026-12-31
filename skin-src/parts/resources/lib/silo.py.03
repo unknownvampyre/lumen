@@ -1,4 +1,30 @@
-rllib.parse.quote(str(content_id))
+turn bool(data.get("is_member"))
+
+
+def set_member(kind, content_id, on):
+    path = "/api/v2/%s/%s" % (kind, urllib.parse.quote(str(content_id)))
+    request("PUT" if on else "DELETE", path)
+
+
+def item_progress(content_id):
+    cursor = ""
+    wanted = str(content_id)
+    for _ in range(3):
+        path = "/api/v2/progress?status=in_progress&limit=200"
+        if cursor:
+            path += "&cursor=" + urllib.parse.quote(cursor)
+        data = request("GET", path)
+        for row in data.get("items") or []:
+            if str(row.get("media_item_id")) == wanted:
+                return row
+        cursor = ((data.get("page") or {}).get("next_cursor")) or ""
+        if not cursor:
+            break
+    return {}
+
+
+def hide_continue(content_id, updated_at=""):
+    quoted = urllib.parse.quote(str(content_id))
     if updated_at:
         request("PUT", "/api/v2/home/dismissals/continue_watching/" + quoted, {"progress_updated_at": updated_at})
         return
@@ -133,28 +159,4 @@ def presentation(version, audio_index=None):
             logos.append("logos/dts-x.png")
             bits.append("DTS:X")
         elif any(token in described for token in ("dts-hd", "dtshd", "dts hd", "master audio", "xll")) or channels >= 7:
-            logos.append("logos/dts-hd.png")
-            bits.append("DTS-HD MA")
-        else:
-            logos.append("logos/dts.png")
-            bits.append("DTS")
-    elif "flac" in codec:
-        logos.append("logos/flac.png")
-        bits.append("FLAC")
-    elif "aac" in codec:
-        logos.append("logos/aac.png")
-        bits.append("AAC")
-    elif "opus" in codec:
-        logos.append("logos/opus.png")
-        bits.append("Opus")
-    elif "mp3" in codec or "mp2" in codec:
-        logos.append("logos/mp3.png")
-        bits.append("MP3")
-    elif "pcm" in codec:
-        logos.append("logos/pcm.png")
-        bits.append("PCM")
-    if channels:
-        bits.append("%s.%s" % (channels - 1, 1) if channels > 2 else "%s ch" % channels)
-    if res:
-        bits.append(res)
-    return logos[:5], " 
+            logos.append("l

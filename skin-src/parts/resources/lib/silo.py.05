@@ -1,4 +1,28 @@
-)
+rofile-Token"] = proof
+    if "user-agent" not in present:
+        headers["User-Agent"] = "Lumen/1.0 (CoreELEC 21; Ugoos AM6B+)"
+    if "x-silo-device-id" not in present:
+        headers["X-Silo-Device-Id"] = DEVICE_ID
+    return headers
+
+
+def _kodi_url(url, headers):
+    url = _absolute(url)
+    if not url:
+        return url
+    if not headers:
+        return url
+    parts = []
+    for key, value in headers.items():
+        parts.append("%s=%s" % (key, urllib.parse.quote(str(value), safe="")))
+    return url + "|" + "&".join(parts)
+
+
+def start_playback(file_id, start_position=0, audio_index=None, subtitle_index=None):
+    install = _installation()
+    if not install:
+        raise SiloError("The server did not accept this device for playback.")
+    off = _delivery(False)
     body = {
         "installation_id": install,
         "protocol_version": 3,
@@ -33,7 +57,7 @@
         "client_playback_context": {
             "protocol_version": 3,
             "form_factor": "tv",
-            "app_version": "1.5.3",
+            "app_version": "1.5.4",
             "device": {"manufacturer": "Ugoos", "model": "AM6B+", "platform": "coreelec", "os_version": "21"},
             "output": {
                 "sink_type": "hdmi",
@@ -138,27 +162,4 @@ def interactive_login():
 def interactive_profile(found=None):
     dialog = xbmcgui.Dialog()
     try:
-        found = found if found is not None else profiles()
-    except SiloError as err:
-        dialog.ok("Lumen", str(err))
-        return False
-    if not found:
-        dialog.ok("Lumen", "This account has no profiles.")
-        return False
-    labels = []
-    for profile in found:
-        label = profile.get("name") or "Profile"
-        if profile.get("has_pin"):
-            label += "  ·  PIN"
-        if profile.get("is_child"):
-            label += "  ·  Kids"
-        labels.append(label)
-    index = dialog.select("Who's watching?", labels)
-    if index < 0:
-        return False
-    profile = found[index]
-    pin = ""
-    if profile.get("has_pin"):
-        pin = dialog.input("PIN for %s" % profile.get("name"), type=xbmcgui.INPUT_NUMERIC)
-        if not pin:
-            return Fal
+        found 

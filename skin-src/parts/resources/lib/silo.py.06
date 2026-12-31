@@ -1,4 +1,27 @@
-se
+= found if found is not None else profiles()
+    except SiloError as err:
+        dialog.ok("Lumen", str(err))
+        return False
+    if not found:
+        dialog.ok("Lumen", "This account has no profiles.")
+        return False
+    labels = []
+    for profile in found:
+        label = profile.get("name") or "Profile"
+        if profile.get("has_pin"):
+            label += "  ·  PIN"
+        if profile.get("is_child"):
+            label += "  ·  Kids"
+        labels.append(label)
+    index = dialog.select("Who's watching?", labels)
+    if index < 0:
+        return False
+    profile = found[index]
+    pin = ""
+    if profile.get("has_pin"):
+        pin = dialog.input("PIN for %s" % profile.get("name"), type=xbmcgui.INPUT_NUMERIC)
+        if not pin:
+            return False
     try:
         choose_profile(profile, pin)
     except SiloError as err:

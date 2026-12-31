@@ -2,7 +2,8 @@
 
 
 def libraries():
-    data = request("GET", "/api/v2/libraries")
+    # The admin list is forbidden for a normal account. The profile menu uses the libraries that account can see.
+    data = request("GET", "/api/v2/user/libraries")
     return data.get("items") or []
 
 
@@ -111,20 +112,27 @@ def favorites():
 
 
 def recommendations():
+    # Discover rejects the artwork query, and For You lives on its own route.
     try:
-        data = request("GET", "/api/v2/recommendations/discover?" + artwork_query())
+        data = request("GET", "/api/v2/recommendations/for-you/rows?limit=24")
     except SiloError:
-        return []
-    rows = data.get("rows") or data.get("sections") or []
-    if not rows and data.get("items"):
-        rows = [{"items": data.get("items")}]
+        data = {}
+    rows = data.get("items") or data.get("rows") or data.get("sections") or []
+    if not rows:
+        try:
+            main = request("GET", "/api/v2/recommendations/for-you/main?limit=40")
+        except SiloError:
+            return []
+        rows = [main] if isinstance(main, dict) and main.get("items") else []
     found = []
+    seen = set()
     for row in rows:
         if not isinstance(row, dict):
             continue
         for raw in row.get("items") or row.get("cards") or []:
             mapped = card(raw if isinstance(raw, dict) else {})
-            if mapped:
+            if mapped and mapped.get("id") not in seen:
+                seen.add(mapped["id"])
                 found.append(mapped)
     return found
 
@@ -139,18 +147,23 @@ def calendar_items(filt="all"):
         data = request("GET", "/api/v2/calendar?start=%s&end=%s&filter=%s" % (start.isoformat(), end.isoformat(), choice))
     except SiloError:
         return []
-    days = data.get("days") or data.get("items") or []
+    days = data.get("events") or data.get("days") or data.get("items") or []
     found = []
     for day in days:
         if not isinstance(day, dict):
             continue
-        events = day.get("events") or day.get("items") or []
-        if not events and (day.get("title") or day.get("name") or day.get("id")):
+        events = day.get("items") or day.get("events") or []
+        if not events and (day.get("content_id") or day.get("title") or day.get("name")):
             events = [day]
         for raw in events:
             if not isinstance(raw, dict):
                 continue
             item = raw.get("item") or raw.get("media") or raw.get("media_item") or raw
+            if isinstance(item, dict) and item.get("episode_title") and not item.get("series_title"):
+                item = dict(item)
+                item["series_title"] = item.get("title") or ""
+                item["title"] = item.get("episode_title")
+                item["type"] = "episode"
             mapped = card(item if isinstance(item, dict) else {})
             if mapped:
                 found.append(mapped)
@@ -163,30 +176,4 @@ def history():
 
 def member(kind, content_id):
     data = request("GET", "/api/v2/%s/%s/membership" % (kind, urllib.parse.quote(str(content_id))))
-    return bool(data.get("is_member"))
-
-
-def set_member(kind, content_id, on):
-    path = "/api/v2/%s/%s" % (kind, urllib.parse.quote(str(content_id)))
-    request("PUT" if on else "DELETE", path)
-
-
-def item_progress(content_id):
-    cursor = ""
-    wanted = str(content_id)
-    for _ in range(3):
-        path = "/api/v2/progress?status=in_progress&limit=200"
-        if cursor:
-            path += "&cursor=" + urllib.parse.quote(cursor)
-        data = request("GET", path)
-        for row in data.get("items") or []:
-            if str(row.get("media_item_id")) == wanted:
-                return row
-        cursor = ((data.get("page") or {}).get("next_cursor")) or ""
-        if not cursor:
-            break
-    return {}
-
-
-def hide_continue(content_id, updated_at=""):
-    quoted = u
+    re

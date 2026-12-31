@@ -1,4 +1,28 @@
-  ·   ".join(bits)
+ogos/dts-hd.png")
+            bits.append("DTS-HD MA")
+        else:
+            logos.append("logos/dts.png")
+            bits.append("DTS")
+    elif "flac" in codec:
+        logos.append("logos/flac.png")
+        bits.append("FLAC")
+    elif "aac" in codec:
+        logos.append("logos/aac.png")
+        bits.append("AAC")
+    elif "opus" in codec:
+        logos.append("logos/opus.png")
+        bits.append("Opus")
+    elif "mp3" in codec or "mp2" in codec:
+        logos.append("logos/mp3.png")
+        bits.append("MP3")
+    elif "pcm" in codec:
+        logos.append("logos/pcm.png")
+        bits.append("PCM")
+    if channels:
+        bits.append("%s.%s" % (channels - 1, 1) if channels > 2 else "%s ch" % channels)
+    if res:
+        bits.append(res)
+    return logos[:5], "   ·   ".join(bits)
 
 
 def version_label(version, index):
@@ -152,28 +176,4 @@ def _media_headers(stream):
         headers["X-Profile-Id"] = profile
     proof = sess.get("profile_token")
     if proof and "x-profile-token" not in present:
-        headers["X-Profile-Token"] = proof
-    if "user-agent" not in present:
-        headers["User-Agent"] = "Lumen/1.0 (CoreELEC 21; Ugoos AM6B+)"
-    if "x-silo-device-id" not in present:
-        headers["X-Silo-Device-Id"] = DEVICE_ID
-    return headers
-
-
-def _kodi_url(url, headers):
-    url = _absolute(url)
-    if not url:
-        return url
-    if not headers:
-        return url
-    parts = []
-    for key, value in headers.items():
-        parts.append("%s=%s" % (key, urllib.parse.quote(str(value), safe="")))
-    return url + "|" + "&".join(parts)
-
-
-def start_playback(file_id, start_position=0, audio_index=None, subtitle_index=None):
-    install = _installation()
-    if not install:
-        raise SiloError("The server did not accept this device for playback.")
-    off = _delivery(False
+        headers["X-P
