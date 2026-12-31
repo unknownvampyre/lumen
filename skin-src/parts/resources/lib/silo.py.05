@@ -1,4 +1,16 @@
-rofile-Token"] = proof
+):
+    headers = dict((stream or {}).get("headers") or {})
+    present = {str(key).lower() for key in headers}
+    sess = session()
+    token = sess.get("access")
+    if token and "authorization" not in present:
+        headers["Authorization"] = "Bearer " + token
+    profile = sess.get("profile")
+    if profile and "x-profile-id" not in present:
+        headers["X-Profile-Id"] = profile
+    proof = sess.get("profile_token")
+    if proof and "x-profile-token" not in present:
+        headers["X-Profile-Token"] = proof
     if "user-agent" not in present:
         headers["User-Agent"] = "Lumen/1.0 (CoreELEC 21; Ugoos AM6B+)"
     if "x-silo-device-id" not in present:
@@ -57,7 +69,7 @@ def start_playback(file_id, start_position=0, audio_index=None, subtitle_index=N
         "client_playback_context": {
             "protocol_version": 3,
             "form_factor": "tv",
-            "app_version": "1.5.4",
+            "app_version": "1.5.5",
             "device": {"manufacturer": "Ugoos", "model": "AM6B+", "platform": "coreelec", "os_version": "21"},
             "output": {
                 "sink_type": "hdmi",
@@ -145,21 +157,4 @@ def interactive_login():
     server = dialog.input("Silo server", defaultt=server_url(), type=xbmcgui.INPUT_ALPHANUM)
     if not server:
         return False
-    username = dialog.input("Username", defaultt=session().get("username") or "", type=xbmcgui.INPUT_ALPHANUM)
-    if not username:
-        return False
-    password = dialog.input("Password", type=xbmcgui.INPUT_PASSWORD)
-    if not password:
-        return False
-    try:
-        found = login(server, username, password)
-    except SiloError as err:
-        dialog.ok("Lumen", str(err))
-        return False
-    return interactive_profile(found)
-
-
-def interactive_profile(found=None):
-    dialog = xbmcgui.Dialog()
-    try:
-        found 
+    username = dialog.input("Username", 

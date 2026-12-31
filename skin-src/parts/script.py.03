@@ -1,4 +1,10 @@
-
+_id") or state.get("series_id") or ""
+    if entry.get("season") is None:
+        entry["season"] = item.get("season_number")
+    if entry.get("episode") is None:
+        entry["episode"] = item.get("episode_number")
+    try:
+        saved = silo.item_progress(nid)
     except silo.SiloError:
         saved = {}
     if saved:
@@ -162,12 +168,3 @@ def sets():
     if not query:
         return
     if not silo.ensure_session():
-        return
-    import urllib.parse
-    xbmc.executebuiltin("ActivateWindow(Videos,plugin://skin.lumen/?mode=sets&q=%s,return)" % urllib.parse.quote(query))
-
-
-def skip():
-    window = _home_window()
-    target = window.getProperty("Skip.Target")
-    if not targ

@@ -1,4 +1,13 @@
-et:
+
+        return
+    import urllib.parse
+    xbmc.executebuiltin("ActivateWindow(Videos,plugin://skin.lumen/?mode=sets&q=%s,return)" % urllib.parse.quote(query))
+
+
+def skip():
+    window = _home_window()
+    target = window.getProperty("Skip.Target")
+    if not target:
         return
     xbmc.Player().seekTime(float(target))
     window.setProperty("Skip.Label", "")

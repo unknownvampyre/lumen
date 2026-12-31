@@ -88,7 +88,13 @@ def _play(entry, file_id, start_at, audio_index=None, subtitle_index=None, versi
         "file_id": str(file_id),
         "item_id": entry.get("id"),
         "title": entry.get("title"),
+        "series": entry.get("series") or "",
         "series_id": entry.get("series_id") or "",
+        "type": entry.get("type") or "",
+        "plot": entry.get("plot") or "",
+        "duration": entry.get("duration") or 0,
+        "fanart": entry.get("fanart") or "",
+        "poster": entry.get("poster") or "",
         "season": entry.get("season"),
         "episode": entry.get("episode"),
         "markers": marks,
@@ -153,14 +159,4 @@ def _episode_label(ep):
     return "E%s   %s%s" % (number, ep.get("title") or "Episode", mark)
 
 
-def _focus_episode(eps):
-    for index, ep in enumerate(eps):
-        if (ep.get("position") or 0) > 20 and not ep.get("played"):
-            return index
-    for index, ep in enumerate(eps):
-        if not ep.get("played"):
-            return index
-    return 0
-
-
-def _pick_version(di
+def _focus_episode(e

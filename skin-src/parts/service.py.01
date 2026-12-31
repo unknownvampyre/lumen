@@ -1,5 +1,74 @@
+intro"), ("recap", "Skip recap"), ("credits", "Skip credits")):
+            span = self.marks.get(name)
+            if not span:
+                continue
+            start, end = span
+            if start - 1 <= now <= end - 2:
+                label = ends
+                target = str(end)
+                break
+        state = silo.load_json("playback.json", {})
+        duration = 0
+        try:
+            duration = self.getTotalTime()
+        except Exception:
+            duration = 0
+        base = ""
+        credits = self.marks.get("credits") or [0, 0]
+        in_credits = credits[1] > credits[0] and credits[0] - 1 <= now <= credits[1] + 2
+        near_end = duration > 60 and now >= duration - 45
+        if state.get("next_id") and (in_credits or near_end) and label != "Skip intro" and label != "Skip recap":
+            base = "Next"
+            if state.get("next_label"):
+                base = "Next  %s" % state.get("next_label")
+            base = " ".join(base.split())
+            if label == "Skip credits":
+                label = ""
+                target = ""
+        hold = window.getProperty("UpNext.Hold") == "1"
+        if base and not hold:
+            self.up_ticks += 1
+            left = max(0, 15 - self.up_ticks)
+            window.setProperty("UpNext.Seconds", str(left))
+            up = "%s   ·   %ss" % (base, left)
+            if left <= 0:
+                self.up_ticks = 0
+                script.play_next()
+                return
+        else:
+            self.up_ticks = 0
+            window.setProperty("UpNext.Seconds", "")
+            up = "" if hold and not base else base
+        if label != self.skip_armed:
+            self.skip_armed = label
+            window.setProperty("Skip.Label", label)
+            window.setProperty("Skip.Target", target if label else "")
+            if label:
+                xbmc.executebuiltin("ActivateWindow(videoosd)")
+                xbmc.executebuiltin("SetFocus(705)")
+        showing = bool(up)
+        was = bool(self.up_armed)
+        self.up_armed = up
+        window.setProperty("UpNext.Label", up)
+        window.setProperty("UpNext.Id", state.get("next_id") or "" if up else "")
+        if showing and not was:
+            xbmc.executebuiltin("ActivateWindow(videoosd)")
+            xbmc.executebuiltin("SetFocus(706)" if not hold else "SetFocus(703)")
+
+
+def run():
+    monitor = xbmc.Monitor()
+    player = Playback()
+    if monitor.waitForAbort(3):
+        return
+    if not silo.signed_in():
+        silo.ensure_session()
+    if silo.signed_in():
+        script.publish()
+    waited = 0
     while not monitor.abortRequested():
-        delay = 1 if player.session_id else 8
+        pending = bool(silo.load_json("playback.json", {}).get("session_id"))
+        delay = 1 if player.session_id or pending else 8
         if monitor.waitForAbort(delay):
             break
         player.tick()

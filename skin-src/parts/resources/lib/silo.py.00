@@ -62,7 +62,9 @@ def server_url():
 
 
 class SiloError(Exception):
-    pass
+    def __init__(self, message="", code=0):
+        super(SiloError, self).__init__(message)
+        self.code = code
 
 
 def _headers(sess, extra=None):
@@ -75,7 +77,7 @@ def _headers(sess, extra=None):
         "X-Silo-Device-Platform": "coreelec",
         "X-Silo-Client": "lumen",
         "X-Silo-Client-Family": "tv",
-        "X-Silo-Client-Version": "1.5.4",
+        "X-Silo-Client-Version": "1.5.5",
     }
     token = sess.get("access")
     if token:
@@ -112,7 +114,7 @@ def request(method, path, body=None, retry=True):
             message = (errors[0].get("detail") if errors else None) or parsed.get("message") or parsed.get("detail") or detail
         except Exception:
             message = detail[:240]
-        raise SiloError(str(message or err.code))
+        raise SiloError(str(message or err.code), err.code)
 
 
 def refresh():
@@ -184,10 +186,4 @@ def choose_profile(profile, pin=""):
         sess = session()
         sess["profile"] = profile["id"]
         sess["profile_name"] = profile.get("name") or "Profile"
-        sess["profile_token"] = proof.get("profile_token") or ""
-        sess["profile_token_expires"] = proof.get("expires_at")
-        save_session(sess)
-    return sess
-
-
-def sign
+        sess["profile_token"] = proof.get("profile_token") or "

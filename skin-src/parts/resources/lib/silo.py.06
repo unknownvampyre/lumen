@@ -1,4 +1,21 @@
-= found if found is not None else profiles()
+defaultt=session().get("username") or "", type=xbmcgui.INPUT_ALPHANUM)
+    if not username:
+        return False
+    password = dialog.input("Password", type=xbmcgui.INPUT_PASSWORD)
+    if not password:
+        return False
+    try:
+        found = login(server, username, password)
+    except SiloError as err:
+        dialog.ok("Lumen", str(err))
+        return False
+    return interactive_profile(found)
+
+
+def interactive_profile(found=None):
+    dialog = xbmcgui.Dialog()
+    try:
+        found = found if found is not None else profiles()
     except SiloError as err:
         dialog.ok("Lumen", str(err))
         return False

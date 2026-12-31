@@ -60,10 +60,16 @@ class Playback(xbmc.Player):
             except Exception:
                 position = self.last_time
         try:
-            silo.progress(self.session_id, position, paused, self.sequence)
+            result = silo.progress(self.session_id, position, paused, self.sequence)
             self.sequence += 1
-        except silo.SiloError:
-            pass
+            outcome = (result or {}).get("outcome") or ""
+            if outcome and outcome not in ("applied", "replayed"):
+                xbmc.log("Lumen progress %s" % outcome, xbmc.LOGINFO)
+        except silo.SiloError as err:
+            # 404/410 means the server already dropped the play. Open it again
+            # at the same moment instead of letting a hard file die in the buffer.
+            if getattr(err, "code", 0) in (404, 410) and self.isPlaying():
+                self._reopen()
 
     def _finish(self):
         sid = self.session_id
@@ -87,8 +93,59 @@ class Playback(xbmc.Player):
         if not sid or state.get("session_id") == sid:
             silo.save_json("playback.json", {})
 
+    def _reopen(self):
+        if getattr(self, "_reopening", False):
+            return
+        self._reopening = True
+        try:
+            state = silo.load_json("playback.json", {})
+            file_id = state.get("file_id")
+            if not file_id:
+                return
+            entry = {
+                "id": state.get("item_id") or "",
+                "title": state.get("title") or "",
+                "series": state.get("series") or "",
+                "series_id": state.get("series_id") or "",
+                "season": state.get("season"),
+                "episode": state.get("episode"),
+                "type": state.get("type") or "",
+                "plot": state.get("plot") or "",
+                "duration": state.get("duration") or 0,
+                "fanart": state.get("fanart") or "",
+                "poster": state.get("poster") or "",
+            }
+            script._play(entry, file_id, self.last_time or 0)
+        except Exception:
+            pass
+        finally:
+            self._reopening = False
+
     def tick(self):
-        if not self.session_id or not self.isPlaying():
+        state = silo.load_json("playback.json", {})
+        pending = state.get("session_id") or ""
+        # Kodi can spend minutes opening a Dolby Vision / TrueHD file before
+        # the first frame. The server drops a silent session after 45 seconds,
+        # so keep telling it this play is still opening.
+        if not self.session_id:
+            if not pending:
+                self.report_ticks = 0
+                return
+            self.report_ticks = getattr(self, "report_ticks", 0) + 1
+            if self.report_ticks > 240:
+                silo.stop(pending, 0, False, max(1, self.sequence))
+                if silo.load_json("playback.json", {}).get("session_id") == pending:
+                    silo.save_json("playback.json", {})
+                self.report_ticks = 0
+                return
+            if self.report_ticks % 10 == 1:
+                try:
+                    silo.progress(pending, 0, True, max(1, self.sequence))
+                    self.sequence += 1
+                except silo.SiloError:
+                    pass
+            return
+        if not self.isPlaying():
             return
         paused = xbmc.getCondVisibility("Player.Paused")
         try:
@@ -102,69 +159,4 @@ class Playback(xbmc.Player):
         window = xbmcgui.Window(10000)
         label = ""
         target = ""
-        for name, ends in (("intro", "Skip intro"), ("recap", "Skip recap"), ("credits", "Skip credits")):
-            span = self.marks.get(name)
-            if not span:
-                continue
-            start, end = span
-            if start - 1 <= now <= end - 2:
-                label = ends
-                target = str(end)
-                break
-        state = silo.load_json("playback.json", {})
-        duration = 0
-        try:
-            duration = self.getTotalTime()
-        except Exception:
-            duration = 0
-        base = ""
-        credits = self.marks.get("credits") or [0, 0]
-        in_credits = credits[1] > credits[0] and credits[0] - 1 <= now <= credits[1] + 2
-        near_end = duration > 60 and now >= duration - 45
-        if state.get("next_id") and (in_credits or near_end) and label != "Skip intro" and label != "Skip recap":
-            base = "Next  %s  %s" % (state.get("next_label") or "", state.get("next_title") or "")
-            base = " ".join(base.split())
-            if label == "Skip credits":
-                label = ""
-                target = ""
-        hold = window.getProperty("UpNext.Hold") == "1"
-        if base and not hold:
-            self.up_ticks += 1
-            left = max(0, 15 - self.up_ticks)
-            window.setProperty("UpNext.Seconds", str(left))
-            up = "%s   ·   %ss" % (base, left)
-            if left <= 0:
-                self.up_ticks = 0
-                script.play_next()
-                return
-        else:
-            self.up_ticks = 0
-            window.setProperty("UpNext.Seconds", "")
-            up = "" if hold and not base else base
-        if label != self.skip_armed:
-            self.skip_armed = label
-            window.setProperty("Skip.Label", label)
-            window.setProperty("Skip.Target", target if label else "")
-            if label:
-                xbmc.executebuiltin("ActivateWindow(videoosd)")
-                xbmc.executebuiltin("SetFocus(705)")
-        showing = bool(up)
-        was = bool(self.up_armed)
-        self.up_armed = up
-        window.setProperty("UpNext.Label", up)
-        window.setProperty("UpNext.Id", state.get("next_id") or "" if up else "")
-        if showing and not was:
-            xbmc.executebuiltin("ActivateWindow(videoosd)")
-            xbmc.executebuiltin("SetFocus(706)" if not hold else "SetFocus(703)")
-
-
-def run():
-    monitor = xbmc.Monitor()
-    player = Playback()
-    if monitor.waitForAbort(3):
-        return
-    if not silo.signed_in():
-        silo.ensure_session()
-    if silo.signed_in():
-        script.publish()
-    waited = 0
+        for name, ends in (("intro", "Skip 

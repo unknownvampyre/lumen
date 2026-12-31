@@ -1,4 +1,10 @@
-ed_in():
+"
+        sess["profile_token_expires"] = proof.get("expires_at")
+        save_session(sess)
+    return sess
+
+
+def signed_in():
     sess = session()
     return bool(sess.get("access") and sess.get("profile"))
 
@@ -149,7 +155,4 @@ def browse(kind):
         "type": kind,
         "limit": 80,
         "sort": "title",
-        "order": "asc",
-        "skip_total": True,
-    })
-    return [item for item in (card(row) for row in (data.get(
+ 

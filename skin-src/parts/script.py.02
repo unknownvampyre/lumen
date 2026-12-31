@@ -1,4 +1,9 @@
-ode") is None and item.get("episode_number") is not None:
+tle", "position": 0}
+    if not entry.get("series_id"):
+        entry["series_id"] = item.get("series_id") or ""
+    if entry.get("season") is None and item.get("season_number") is not None:
+        entry["season"] = item.get("season_number")
+    if entry.get("episode") is None and item.get("episode_number") is not None:
         entry["episode"] = item.get("episode_number")
     try:
         saved = silo.item_progress(content_id)
@@ -141,10 +146,4 @@ def play_next():
         dialog.ok("Lumen", "The next episode has no file.")
         return
     entry = silo.card(item) or {"id": nid, "title": item.get("title") or "Next", "type": "episode"}
-    entry["series_id"] = entry.get("series_id") or item.get("series_id") or state.get("series_id") or ""
-    if entry.get("season") is None:
-        entry["season"] = item.get("season_number")
-    if entry.get("episode") is None:
-        entry["episode"] = item.get("episode_number")
-    try:
-        saved = silo.item_progress(nid)
+    entry["series_id"] = entry.get("series_id") or item.get("series

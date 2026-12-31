@@ -1,4 +1,6 @@
-turn bool(data.get("is_member"))
+content_id):
+    data = request("GET", "/api/v2/%s/%s/membership" % (kind, urllib.parse.quote(str(content_id))))
+    return bool(data.get("is_member"))
 
 
 def set_member(kind, content_id, on):
@@ -88,6 +90,20 @@ def box_items(library_id, box_id):
     return data.get("title") or "Box set", items
 
 
+def _term(text, token):
+    start = 0
+    while True:
+        at = text.find(token, start)
+        if at < 0:
+            return False
+        after = at + len(token)
+        before_ok = at == 0 or not text[at - 1].isalnum()
+        after_ok = after >= len(text) or not text[after].isalnum()
+        if before_ok and after_ok:
+            return True
+        start = at + 1
+
+
 def presentation(version, audio_index=None):
     video = (version.get("video_tracks") or [{}])[0]
     tracks = version.get("audio_tracks") or []
@@ -150,13 +166,4 @@ def presentation(version, audio_index=None):
         bits.append("Dolby TrueHD")
     elif "eac3" in codec:
         logos.append("logos/dolby-digital-plus.png")
-        bits.append("Dolby Digital Plus")
-    elif "ac3" in codec or codec == "ac-3":
-        logos.append("logos/dolby-digital.png")
-        bits.append("Dolby Digital")
-    elif "dts" in codec or "dts" in described:
-        if any(token in described for token in ("dts:x", "dts-x", "dts x")):
-            logos.append("logos/dts-x.png")
-            bits.append("DTS:X")
-        elif any(token in described for token in ("dts-hd", "dtshd", "dts hd", "master audio", "xll")) or channels >= 7:
-            logos.append("l
+        bits.append("Dolb

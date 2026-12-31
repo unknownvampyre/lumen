@@ -1,4 +1,13 @@
-ogos/dts-hd.png")
+y Digital Plus")
+    elif "ac3" in codec or codec == "ac-3":
+        logos.append("logos/dolby-digital.png")
+        bits.append("Dolby Digital")
+    elif "dts" in codec or "dts" in described:
+        if any(_term(described, token) for token in ("dts:x", "dts-x", "dts x")):
+            logos.append("logos/dts-x.png")
+            bits.append("DTS:X")
+        elif any(token in described for token in ("dts-hd", "dtshd", "dts hd", "master audio", "xll")) or channels >= 7:
+            logos.append("logos/dts-hd.png")
             bits.append("DTS-HD MA")
         else:
             logos.append("logos/dts.png")
@@ -164,16 +173,4 @@ def _absolute(url):
     return base + "/" + url
 
 
-def _media_headers(stream):
-    headers = dict((stream or {}).get("headers") or {})
-    present = {str(key).lower() for key in headers}
-    sess = session()
-    token = sess.get("access")
-    if token and "authorization" not in present:
-        headers["Authorization"] = "Bearer " + token
-    profile = sess.get("profile")
-    if profile and "x-profile-id" not in present:
-        headers["X-Profile-Id"] = profile
-    proof = sess.get("profile_token")
-    if proof and "x-profile-token" not in present:
-        headers["X-P
+def _media_headers(stream

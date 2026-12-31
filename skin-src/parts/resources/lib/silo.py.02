@@ -1,4 +1,7 @@
-"items") or [])) if item]
+       "order": "asc",
+        "skip_total": True,
+    })
+    return [item for item in (card(row) for row in (data.get("items") or [])) if item]
 
 
 def libraries():
@@ -174,6 +177,4 @@ def history():
     return _cards_at("/api/v2/history?limit=60&" + artwork_query())
 
 
-def member(kind, content_id):
-    data = request("GET", "/api/v2/%s/%s/membership" % (kind, urllib.parse.quote(str(content_id))))
-    re
+def member(kind, 
