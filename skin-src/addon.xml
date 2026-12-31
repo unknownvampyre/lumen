@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="skin.lumen" version="1.5.1" name="Lumen" provider-name="Lumen">
+  <requires>
+    <import addon="xbmc.gui" version="5.17.0"/>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.gui.skin" effectslowdown="1">
+    <res width="1920" height="1080" aspect="16:9" default="true" folder="xml"/>
+  </extension>
+  <extension point="xbmc.python.pluginsource" library="plugin.py">
+    <provides>video</provides>
+  </extension>
+  <extension point="xbmc.python.script" library="script.py"/>
+  <extension point="xbmc.service" library="service.py" start="startup"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Silo client for CoreELEC 21</summary>
+    <description lang="en_GB">Lumen signs in to a Silo server, keeps the home rows live for the profile you pick, and direct-plays the original file. It does not change CoreELEC audio, video, or passthrough settings. Switch back to Estuary any time.</description>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
+  </extension>
+</addon>
