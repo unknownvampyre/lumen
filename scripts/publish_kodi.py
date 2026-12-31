@@ -87,20 +87,35 @@ def main():
 
 
 def write_install_page(version, repo_zip, skin_zip):
-    """HTML index Kodi can browse. Link text must match the href or Kodi hides the file."""
+    """HTML index Kodi can browse. Link text must match the href or Kodi hides the file.
+
+    skin.lumen.zip and repository.lumen.zip never change names. Kodi on the box
+    fails a github.com/raw link because that address bounces once, and it fails
+    the previous version the moment that file is deleted.
+    """
     docs = ROOT / "docs"
     docs.mkdir(parents=True, exist_ok=True)
     (docs / ".nojekyll").write_text("")
+    previous = None
+    for path in sorted(docs.glob("skin.lumen-*.zip")):
+        if path.name != f"skin.lumen-{version}.zip":
+            previous = (path.name, path.read_bytes())
     for old in docs.glob("*.zip"):
         old.unlink()
-    repo_name = "repository.lumen-1.0.0.zip"
-    skin_name = f"skin.lumen-{version}.zip"
-    (docs / repo_name).write_bytes(Path(repo_zip).read_bytes())
-    (docs / skin_name).write_bytes(Path(skin_zip).read_bytes())
+    repo_raw = Path(repo_zip).read_bytes()
+    skin_raw = Path(skin_zip).read_bytes()
+    files = [
+        ("repository.lumen.zip", repo_raw),
+        ("skin.lumen.zip", skin_raw),
+        ("repository.lumen-1.0.0.zip", repo_raw),
+        (f"skin.lumen-{version}.zip", skin_raw),
+    ]
+    if previous:
+        files.append(previous)
     lines = []
-    for name in (repo_name, skin_name):
-        size = (docs / name).stat().st_size
-        lines.append(f'<a href="{name}">{name}</a>  {size}')
+    for name, raw in files:
+        (docs / name).write_bytes(raw)
+        lines.append(f'<a href="{name}">{name}</a>  {len(raw)}')
     page = (
         "<html>\n<head><title>Index of /lumen/</title></head>\n<body>\n"
         "<h1>Index of /lumen/</h1>\n<pre>\n"
