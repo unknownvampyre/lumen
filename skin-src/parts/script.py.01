@@ -1,4 +1,4 @@
- "Episode", mark)
+") or "Episode", mark)
 
 
 def _focus_episode(eps):
@@ -143,10 +143,20 @@ def _open_box(token):
 
 
 def _track_label(track, kind):
-    codec = str(track.get("codec") or "").upper() or kind
-    lang = track.get("language") or track.get("title") or "und"
-    extra = track.get("channels") or track.get("title") or ""
-    return "%s  ·  %s  ·  %s" % (lang, codec, extra)
+    codec = str(track.get("codec") or "").upper()
+    lang = str(track.get("language") or "")
+    title = str(track.get("title") or "")
+    channels = track.get("channels") or ""
+    bits = []
+    if lang and lang.lower() not in ("und", "unknown"):
+        bits.append(lang)
+    if title and title.lower() not in (lang.lower(), codec.lower()):
+        bits.append(title)
+    if codec:
+        bits.append(codec)
+    if channels and str(channels) not in bits:
+        bits.append(str(channels))
+    return "  ·  ".join(bits) or kind
 
 
 def open_item(content_id):
@@ -169,9 +179,4 @@ def open_item(content_id):
         _open_series(item)
         return
     if kind == "season":
-        series_id = item.get("series_id") or ""
-        number = item.get("season_number")
-        if series_id and number is not None:
-            _pick_episode(item.get("title") or "Season", series_id, number, item.get("series_title") or "")
-            return
-    entry = silo.card(item) or {"id": content_id, "play_id": conte
+        series_id = item.

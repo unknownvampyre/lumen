@@ -1,4 +1,9 @@
-nt_id, "title": item.get("title") or "Title", "position": 0}
+get("series_id") or ""
+        number = item.get("season_number")
+        if series_id and number is not None:
+            _pick_episode(item.get("title") or "Season", series_id, number, item.get("series_title") or "")
+            return
+    entry = silo.card(item) or {"id": content_id, "play_id": content_id, "title": item.get("title") or "Title", "position": 0}
     if not entry.get("series_id"):
         entry["series_id"] = item.get("series_id") or ""
     if entry.get("season") is None and item.get("season_number") is not None:
@@ -139,11 +144,3 @@ def play_next():
     try:
         item = silo.detail(nid)
         files = silo.versions(nid)
-    except silo.SiloError as err:
-        dialog.ok("Lumen", str(err))
-        return
-    if not files:
-        dialog.ok("Lumen", "The next episode has no file.")
-        return
-    entry = silo.card(item) or {"id": nid, "title": item.get("title") or "Next", "type": "episode"}
-    entry["series_id"] = en

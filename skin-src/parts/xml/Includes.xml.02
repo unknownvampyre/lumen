@@ -1,4 +1,7 @@
-<align>center</align>
+trol>
+          <control type="label">
+            <left>0</left><top>304</top><width>176</width><height>24</height>
+            <font>font13</font><textcolor>52EDEDED</textcolor><align>center</align>
             <scroll>false</scroll>
             <label>$VAR[SecondLine]</label>
           </control>
@@ -37,7 +40,7 @@
               <label>$INFO[ListItem.Label]</label>
             </control>
             <control type="label">
-              <left>0</left><top>304</top><width>176</width><height>22</height>
+              <left>0</left><top>304</top><width>176</width><height>24</height>
               <font>font13</font><textcolor>EBEDEDED</textcolor><align>center</align>
               <scroll>false</scroll>
               <label>$VAR[SecondLine]</label>
@@ -110,6 +113,4 @@
             </control>
             <control type="progress">
               <left>12</left><top>184</top><width>336</width><height>4</height>
-              <info>ListItem.PercentPlayed</info>
-              <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
-              <texturebg colordiffuse="8C000000">white.png</texture
+              <

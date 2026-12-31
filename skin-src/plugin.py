@@ -90,7 +90,16 @@ def run(argv):
         xbmcplugin.addDirectoryItem(handle, "plugin://skin.lumen/?mode=signin", li, isFolder=False)
         xbmcplugin.endOfDirectory(handle)
         return
-    titles = {"history": "History", "watchlist": "Watchlist", "favorites": "Favorites"}
+    titles = {
+        "history": "History",
+        "watchlist": "Watchlist",
+        "favorites": "Favorites",
+        "foryou": "For You",
+        "sets": "Box sets",
+        "search": params.get("q") or "Search",
+        "calendar": {"following": "Following", "trending": "Trending", "all": "Calendar"}.get(params.get("filter") or "all", "Calendar"),
+        "browse": params.get("name") or "Library",
+    }
     if mode in titles:
         xbmcplugin.setPluginCategory(handle, titles[mode])
     try:
@@ -102,7 +111,7 @@ def run(argv):
             for entry in row.get("items") or []:
                 _add(handle, entry)
         elif mode == "browse":
-            for entry in silo.browse(params.get("type") or "movie"):
+            for entry in silo.browse(params.get("type") or "movie", params.get("library") or ""):
                 _add(handle, entry)
         elif mode == "search":
             query = params.get("q") or ""

@@ -147,12 +147,13 @@ def search(query):
     return [item for item in (card(row) for row in (data.get("items") or [])) if item and not _hidden_text(item.get("type"))]
 
 
-def browse(kind):
+def browse(kind, library_id=""):
     kind = {"movies": "movie", "shows": "series", "audiobooks": "audiobook", "music": "audiobook"}.get(kind, kind)
     if _hidden_text(kind):
         return []
-    data = request("POST", "/api/v2/catalog/query", {
+    body = {
         "type": kind,
         "limit": 80,
         "sort": "title",
+        "order": "asc",
  

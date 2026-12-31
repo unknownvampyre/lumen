@@ -1,4 +1,7 @@
-defaultt=session().get("username") or "", type=xbmcgui.INPUT_ALPHANUM)
+bmcgui.INPUT_ALPHANUM)
+    if not server:
+        return False
+    username = dialog.input("Username", defaultt=session().get("username") or "", type=xbmcgui.INPUT_ALPHANUM)
     if not username:
         return False
     password = dialog.input("Password", type=xbmcgui.INPUT_PASSWORD)

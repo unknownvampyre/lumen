@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">300</defaultcontrol>
+  <controls>
+    <control type="image">
+      <left>0</left><top>0</top><width>1920</width><height>1080</height>
+      <texture colordiffuse="D0000000">white.png</texture>
+    </control>
+    <control type="image">
+      <left>120</left><top>40</top><width>1680</width><height>1000</height>
+      <texture colordiffuse="FF121212">white.png</texture>
+    </control>
+    <control type="label" id="311">
+      <left>180</left><top>64</top><width>1560</width><height>52</height>
+      <font>font32</font><textcolor>FFEDEDED</textcolor>
+      <align>center</align><aligny>center</aligny>
+      <scroll>true</scroll>
+    </control>
+    <control type="image">
+      <left>180</left><top>132</top><width>1560</width><height>72</height>
+      <texture border="20" colordiffuse="12FFFFFF">pill.png</texture>
+    </control>
+    <control type="edit" id="312">
+      <left>200</left><top>132</top><width>1520</width><height>72</height>
+      <font>font28</font><textcolor>FFEDEDED</textcolor>
+      <align>center</align><aligny>center</aligny>
+    </control>
+    <control type="label" id="313">
+      <left>180</left><top>216</top><width>1560</width><height>32</height>
+      <font>font20</font><textcolor>99EDEDED</textcolor>
+      <align>center</align>
+    </control>
+    <control type="label" id="314">
+      <left>180</left><top>252</top><width>1560</width><height>32</height>
+      <font>font20</font><textcolor>73EDEDED</textcolor>
+      <align>center</align>
+      <visible>Control.IsVisible(313)</visible>
+    </control>
+    <control type="panel" id="9010">
+      <left>180</left><top>214</top><width>1200</width><height>72</height>
+      <orientation>horizontal</orientation>
+      <visible>!Control.IsVisible(313) + Integer.IsGreater(Container(9010).NumItems,0)</visible>
+      <onleft>9010</onleft><onright>9010</onright>
+      <ondown>105</ondown><onup>312</onup>
+      <itemlayout width="400" height="72">
+        <control type="label">
+          <left>16</left><top>16</top><width>368</width><height>40</height>
+          <font>font20</font><textcolor>99EDEDED</textcolor>
+          <scroll>false</scroll>
+          <label>$INFO[ListItem.Label]</label>
+        </control>
+      </itemlayout>
+      <focusedlayout width="400" height="72">
+        <control type="image">
+          <left>4</left><top>8</top><width>392</width><height>56</height>
+          <texture border="20" colordiffuse="FFEDEDED">pill.png</texture>
+        </control>
+        <control type="label">
+          <left>16</left><top>16</top><width>368</width><height>40</height>
+          <font>font20</font><textcolor>FF111111</textcolor>
+          <scroll>true</scroll>
+          <label>$INFO[ListItem.Label]</label>
+        </control>
+      </focusedlayout>
+    </control>
+    <control type="group" id="78500">
+    <control type="button" id="100">
+      <left>180</left><top>300</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup condition="!Integer.IsGreater(Container(9010).NumItems,0)">304</onup>
+      <onup condition="Integer.IsGreater(Container(9010).NumItems,0)">9010</onup>
+      <ondown>120</ondown>
+      <onleft>112</onleft>
+      <onright>101</onright>
+    </control>
+    <control type="button" id="101">
+      <left>272</left><top>300</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup condition="!Integer.IsGreater(Container(9010).NumItems,0)">303</onup>
+      <onup condition="Integer.IsGreater(Container(9010).NumItems,0)">9010</onup>
+      <ondown>121</ondown>
+      <onleft>100</onleft>
+      <onright>102</onright>
+    </control>
+    <control type="button" id="102">
+      <left>364</left><top>300</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup condition="!Integer.IsGreater(Container(9010).NumItems,0)">302</onup>
+      <onup condition="Integer.IsGreater(Container(9010).NumItems,0)">9010</onup>
+      <ondown>122</ondown>
+      <onleft>101</onleft>
+      <onright>103</onright>
+    </control>
+    <control type="button" id="103">
+      <left>456</left><top>300</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup condition="!Integer.IsGreater(Container(9010).NumItems,0)">32</onup>
+      <onup condition="Integer.IsGreater(Container(9010).NumItems,0)">9010</onup>
+      <ondown>123</ondown>
+      <onleft>102</onleft>
+      <onright>104</onright>
+    </control>
+    <control type="button" id="104">
+      <left>548</left><top>300</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">

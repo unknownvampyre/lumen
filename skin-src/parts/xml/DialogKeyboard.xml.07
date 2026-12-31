@@ -1,0 +1,7 @@
+F111111</focusedcolor>
+        <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+        <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      </control>
+    </control>
+  </controls>
+</window>

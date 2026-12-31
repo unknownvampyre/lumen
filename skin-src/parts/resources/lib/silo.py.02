@@ -1,6 +1,8 @@
-       "order": "asc",
-        "skip_total": True,
-    })
+       "skip_total": True,
+    }
+    if library_id:
+        body["library_id"] = str(library_id)
+    data = request("POST", "/api/v2/catalog/query", body)
     return [item for item in (card(row) for row in (data.get("items") or [])) if item]
 
 
@@ -173,8 +175,4 @@ def calendar_items(filt="all"):
     return found
 
 
-def history():
-    return _cards_at("/api/v2/history?limit=60&" + artwork_query())
-
-
-def member(kind, 
+def h

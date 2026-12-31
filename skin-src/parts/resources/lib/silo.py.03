@@ -1,4 +1,8 @@
-content_id):
+istory():
+    return _cards_at("/api/v2/history?limit=60&" + artwork_query())
+
+
+def member(kind, content_id):
     data = request("GET", "/api/v2/%s/%s/membership" % (kind, urllib.parse.quote(str(content_id))))
     return bool(data.get("is_member"))
 
@@ -164,6 +168,4 @@ def presentation(version, audio_index=None):
     elif "truehd" in codec:
         logos.append("logos/dolby-truehd.png")
         bits.append("Dolby TrueHD")
-    elif "eac3" in codec:
-        logos.append("logos/dolby-digital-plus.png")
-        bits.append("Dolb
+    

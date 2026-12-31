@@ -1,4 +1,6 @@
-bg>
+info>ListItem.PercentPlayed</info>
+              <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+              <texturebg colordiffuse="8C000000">white.png</texturebg>
               <lefttexture></lefttexture>
               <midtexture colordiffuse="FFEDEDED">white.png</midtexture>
               <righttexture></righttexture>

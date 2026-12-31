@@ -1,4 +1,6 @@
-y Digital Plus")
+elif "eac3" in codec:
+        logos.append("logos/dolby-digital-plus.png")
+        bits.append("Dolby Digital Plus")
     elif "ac3" in codec or codec == "ac-3":
         logos.append("logos/dolby-digital.png")
         bits.append("Dolby Digital")
@@ -168,9 +170,4 @@ def _absolute(url):
     if url.startswith("http://") or url.startswith("https://"):
         return url
     base = (session().get("server") or server_url()).rstrip("/")
-    if url.startswith("/"):
-        return base + url
-    return base + "/" + url
-
-
-def _media_headers(stream
+    if

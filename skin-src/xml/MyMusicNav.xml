@@ -76,13 +76,15 @@
       <onup>40</onup>
       <itemlayout width="1760" height="72">
         <control type="label">
-          <left>16</left><top>16</top><width>1100</width><height>36</height>
+          <left>16</left><top>16</top><width>900</width><height>36</height>
           <font>font24</font><textcolor>99EDEDED</textcolor>
+          <scroll>false</scroll>
           <label>$INFO[ListItem.Label]</label>
         </control>
         <control type="label">
-          <left>1140</left><top>16</top><width>580</width><height>36</height>
+          <left>1100</left><top>16</top><width>620</width><height>36</height>
           <font>font20</font><textcolor>73EDEDED</textcolor><align>right</align>
+          <scroll>false</scroll>
           <label>$INFO[ListItem.Artist]</label>
         </control>
       </itemlayout>
@@ -92,13 +94,15 @@
           <texture border="20" colordiffuse="FFEDEDED">pill.png</texture>
         </control>
         <control type="label">
-          <left>24</left><top>16</top><width>1100</width><height>36</height>
+          <left>24</left><top>16</top><width>900</width><height>36</height>
           <font>font24b</font><textcolor>FF111111</textcolor>
+          <scroll>false</scroll>
           <label>$INFO[ListItem.Label]</label>
         </control>
         <control type="label">
-          <left>1140</left><top>16</top><width>580</width><height>36</height>
+          <left>1100</left><top>16</top><width>620</width><height>36</height>
           <font>font20</font><textcolor>FF111111</textcolor><align>right</align>
+          <scroll>false</scroll>
           <label>$INFO[ListItem.Artist]</label>
         </control>
       </focusedlayout>

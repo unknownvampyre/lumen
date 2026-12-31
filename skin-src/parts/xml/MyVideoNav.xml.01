@@ -1,4 +1,4 @@
-t</align>
+roll>false</scroll>
           <label>$VAR[SecondLine]</label>
         </control>
       </focusedlayout>

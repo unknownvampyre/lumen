@@ -1,4 +1,11 @@
-try.get("series_id") or item.get("series_id") or state.get("series_id") or ""
+    except silo.SiloError as err:
+        dialog.ok("Lumen", str(err))
+        return
+    if not files:
+        dialog.ok("Lumen", "The next episode has no file.")
+        return
+    entry = silo.card(item) or {"id": nid, "title": item.get("title") or "Next", "type": "episode"}
+    entry["series_id"] = entry.get("series_id") or item.get("series_id") or state.get("series_id") or ""
     if entry.get("season") is None:
         entry["season"] = item.get("season_number")
     if entry.get("episode") is None:
@@ -157,16 +164,4 @@ def _stream_menu(getter, setter, field, title):
         return
     labels = []
     for stream in streams:
-        labels.append(stream.get(field) or stream.get("language") or stream.get("codec") or "Track")
-    index = xbmcgui.Dialog().select(title, labels)
-    if index < 0:
-        return
-    xbmc.executeJSONRPC('{"jsonrpc":"2.0","id":1,"method":"%s","params":{"playerid":1,"stream":%d}}' % (setter, index))
-
-
-def hold():
-    _home_window().setProperty("UpNext.Hold", "1")
-
-
-def sets():
-    query
+        labels.append(stream.get(field) or stream.get("language") or stream.get("codec"

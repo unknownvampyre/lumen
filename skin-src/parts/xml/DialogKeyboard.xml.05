@@ -1,0 +1,114 @@
+ng</texturenofocus>
+      <onup>147</onup>
+      <ondown>305</ondown>
+      <onleft>166</onleft>
+      <onright>168</onright>
+    </control>
+    <control type="button" id="168">
+      <left>916</left><top>546</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup>148</onup>
+      <ondown>306</ondown>
+      <onleft>167</onleft>
+      <onright>169</onright>
+    </control>
+    <control type="button" id="169">
+      <left>1008</left><top>546</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup>149</onup>
+      <ondown>8</ondown>
+      <onleft>168</onleft>
+      <onright>170</onright>
+    </control>
+    <control type="button" id="170">
+      <left>1100</left><top>546</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup>150</onup>
+      <ondown>110</ondown>
+      <onleft>169</onleft>
+      <onright>171</onright>
+    </control>
+    <control type="button" id="171">
+      <left>1192</left><top>546</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup>151</onup>
+      <ondown>111</ondown>
+      <onleft>170</onleft>
+      <onright>172</onright>
+    </control>
+    <control type="button" id="172">
+      <left>1284</left><top>546</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup>152</onup>
+      <ondown>112</ondown>
+      <onleft>171</onleft>
+      <onright>300</onright>
+    </control>
+    <control type="radiobutton" id="304">
+      <left>180</left><top>628</top><width>84</width><height>72</height>
+      <label>#+=</label>
+      <font>font20</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <selectedcolor>FF111111</selectedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <textureradioonfocus border="20" colordiffuse="66EDEDED">pill.png</textureradioonfocus>
+      <textureradioonnofocus border="20" colordiffuse="66EDEDED">pill.png</textureradioonnofocus>
+      <textureradioofffocus /><textureradiooffnofocus />
+      <radioposx>0</radioposx><radioposy>0</radioposy>
+      <radiowidth>84</radiowidth><radioheight>72</radioheight>
+      <onup>160</onup><ondown>100</ondown>
+      <onleft>8</onleft><onright>303</onright>
+    </control>
+    <control type="radiobutton" id="303">
+      <left>272</left><top>628</top><width>84</width><height>72</height>
+      <label>Caps</label>
+      <font>font20</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <selectedcolor>FF111111</selectedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <textureradioonfocus border="20" colordiffuse="66EDEDED">pill.png</textureradioonfocus>
+      <textureradioonnofocus border="20" colordiffuse="66EDEDED">pill.png</textureradioonnofocus>
+      <textureradioofffocus /><textureradiooffnofocus />
+      <radioposx>0</radioposx><radioposy>0</radioposy>
+      <radiowidth>84</radiowidth><radioheight>72</radioheight>
+      <onup>161</onup><ondown>101</ondown>
+      <onleft>304</onleft><onright>302</onright>
+    </control>
+    <control type="radiobutton" id="302">
+      <left>364</left><top>628</top><width>84</width><height>72</height>
+      <label>Shift</label>
+      <font>font20</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <selectedcolor>FF111111</selectedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <textureradioonfocus border="20" colordiffuse="66EDEDED">pill.png</textureradioonfocus>
+      <textureradioonnofocus border="20" colordiffuse="66EDEDED">pill.png</textureradioonnofocus>
+      <textureradioofffocus /><textureradiooffnofocus />
+      <radioposx>0</radioposx><radioposy>0</radioposy>
+      <radiowidth>84</radiowidth><radioheight>72</radioheight>
+      <onup>162</onup><ondown>102</ondown>
+      <onleft>303</onleft><onright>32</onright>
+    </control>
+    <control type="radiobutton" id="32">
+      <left>456</left><top>628</top><width>636</width><height>72</height>
+      <label>Space</label>
+      <font>font20</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textco

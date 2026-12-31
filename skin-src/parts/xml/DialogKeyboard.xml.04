@@ -1,0 +1,122 @@
+nofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup>129</onup>
+      <ondown>169</ondown>
+      <onleft>148</onleft>
+      <onright>150</onright>
+    </control>
+    <control type="button" id="150">
+      <left>1100</left><top>464</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup>130</onup>
+      <ondown>170</ondown>
+      <onleft>149</onleft>
+      <onright>151</onright>
+    </control>
+    <control type="button" id="151">
+      <left>1192</left><top>464</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup>131</onup>
+      <ondown>171</ondown>
+      <onleft>150</onleft>
+      <onright>152</onright>
+    </control>
+    <control type="button" id="152">
+      <left>1284</left><top>464</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup>132</onup>
+      <ondown>172</ondown>
+      <onleft>151</onleft>
+      <onright>300</onright>
+    </control>
+    <control type="button" id="160">
+      <left>180</left><top>546</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup>140</onup>
+      <ondown>304</ondown>
+      <onleft>172</onleft>
+      <onright>161</onright>
+    </control>
+    <control type="button" id="161">
+      <left>272</left><top>546</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup>141</onup>
+      <ondown>303</ondown>
+      <onleft>160</onleft>
+      <onright>162</onright>
+    </control>
+    <control type="button" id="162">
+      <left>364</left><top>546</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup>142</onup>
+      <ondown>302</ondown>
+      <onleft>161</onleft>
+      <onright>163</onright>
+    </control>
+    <control type="button" id="163">
+      <left>456</left><top>546</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup>143</onup>
+      <ondown>32</ondown>
+      <onleft>162</onleft>
+      <onright>164</onright>
+    </control>
+    <control type="button" id="164">
+      <left>548</left><top>546</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup>144</onup>
+      <ondown>32</ondown>
+      <onleft>163</onleft>
+      <onright>165</onright>
+    </control>
+    <control type="button" id="165">
+      <left>640</left><top>546</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup>145</onup>
+      <ondown>32</ondown>
+      <onleft>164</onleft>
+      <onright>166</onright>
+    </control>
+    <control type="button" id="166">
+      <left>732</left><top>546</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onup>146</onup>
+      <ondown>32</ondown>
+      <onleft>165</onleft>
+      <onright>167</onright>
+    </control>
+    <control type="button" id="167">
+      <left>824</left><top>546</top><width>84</width><height>72</height>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.p

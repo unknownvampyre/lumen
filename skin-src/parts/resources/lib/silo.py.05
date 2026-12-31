@@ -1,4 +1,9 @@
-):
+ url.startswith("/"):
+        return base + url
+    return base + "/" + url
+
+
+def _media_headers(stream):
     headers = dict((stream or {}).get("headers") or {})
     present = {str(key).lower() for key in headers}
     sess = session()
@@ -69,7 +74,7 @@ def start_playback(file_id, start_position=0, audio_index=None, subtitle_index=N
         "client_playback_context": {
             "protocol_version": 3,
             "form_factor": "tv",
-            "app_version": "1.5.6",
+            "app_version": "1.5.7",
             "device": {"manufacturer": "Ugoos", "model": "AM6B+", "platform": "coreelec", "os_version": "21"},
             "output": {
                 "sink_type": "hdmi",
@@ -154,7 +159,4 @@ def stop(session_id, position=0, paused=False, sequence=1):
 
 def interactive_login():
     dialog = xbmcgui.Dialog()
-    server = dialog.input("Silo server", defaultt=server_url(), type=xbmcgui.INPUT_ALPHANUM)
-    if not server:
-        return False
-    username = dialog.input("Username", 
+    server = dialog.input("Silo server", defaultt=server_url(), type=x

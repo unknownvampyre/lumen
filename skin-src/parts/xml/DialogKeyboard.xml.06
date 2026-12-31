@@ -1,0 +1,104 @@
+lor><focusedcolor>FF111111</focusedcolor>
+      <selectedcolor>FF111111</selectedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <textureradioonfocus border="20" colordiffuse="66EDEDED">pill.png</textureradioonfocus>
+      <textureradioonnofocus border="20" colordiffuse="66EDEDED">pill.png</textureradioonnofocus>
+      <textureradioofffocus /><textureradiooffnofocus />
+      <radioposx>0</radioposx><radioposy>0</radioposy>
+      <radiowidth>636</radiowidth><radioheight>72</radioheight>
+      <onup>164</onup><ondown>104</ondown>
+      <onleft>302</onleft><onright>305</onright>
+    </control>
+    <control type="radiobutton" id="305">
+      <left>1100</left><top>628</top><width>84</width><height>72</height>
+      <label>Prev</label>
+      <font>font20</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <selectedcolor>FF111111</selectedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <textureradioonfocus border="20" colordiffuse="66EDEDED">pill.png</textureradioonfocus>
+      <textureradioonnofocus border="20" colordiffuse="66EDEDED">pill.png</textureradioonnofocus>
+      <textureradioofffocus /><textureradiooffnofocus />
+      <radioposx>0</radioposx><radioposy>0</radioposy>
+      <radiowidth>84</radiowidth><radioheight>72</radioheight>
+      <onup>167</onup><ondown>107</ondown>
+      <onleft>32</onleft><onright>306</onright>
+    </control>
+    <control type="radiobutton" id="306">
+      <left>1192</left><top>628</top><width>84</width><height>72</height>
+      <label>Next</label>
+      <font>font20</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <selectedcolor>FF111111</selectedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <textureradioonfocus border="20" colordiffuse="66EDEDED">pill.png</textureradioonfocus>
+      <textureradioonnofocus border="20" colordiffuse="66EDEDED">pill.png</textureradioonnofocus>
+      <textureradioofffocus /><textureradiooffnofocus />
+      <radioposx>0</radioposx><radioposy>0</radioposy>
+      <radiowidth>84</radiowidth><radioheight>72</radioheight>
+      <onup>168</onup><ondown>108</ondown>
+      <onleft>305</onleft><onright>8</onright>
+    </control>
+    <control type="radiobutton" id="8">
+      <left>1284</left><top>628</top><width>84</width><height>72</height>
+      <label>Del</label>
+      <font>font20</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <selectedcolor>FF111111</selectedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <textureradioonfocus border="20" colordiffuse="66EDEDED">pill.png</textureradioonfocus>
+      <textureradioonnofocus border="20" colordiffuse="66EDEDED">pill.png</textureradioonnofocus>
+      <textureradioofffocus /><textureradiooffnofocus />
+      <radioposx>0</radioposx><radioposy>0</radioposy>
+      <radiowidth>84</radiowidth><radioheight>72</radioheight>
+      <onup>169</onup><ondown>109</ondown>
+      <onleft>306</onleft><onright>300</onright>
+    </control>
+    </control>
+    <control type="grouplist" id="95200">
+      <left>1416</left><top>300</top><width>300</width><height>430</height>
+      <orientation>vertical</orientation>
+      <itemgap>16</itemgap>
+      <onleft>112</onleft>
+      <onright>100</onright>
+      <control type="button" id="300">
+        <width>300</width><height>72</height>
+        <label>Done</label>
+        <font>font24b</font><align>center</align><aligny>center</aligny>
+        <textcolor>FF111111</textcolor><focusedcolor>FF111111</focusedcolor>
+        <texturefocus border="20" colordiffuse="FFFFFFFF">pill.png</texturefocus>
+        <texturenofocus border="20" colordiffuse="CCEDEDED">pill.png</texturenofocus>
+      </control>
+      <control type="button" id="301">
+        <width>300</width><height>72</height>
+        <label>Cancel</label>
+        <font>font24</font><align>center</align><aligny>center</aligny>
+        <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+        <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+        <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      </control>
+      <control type="button" id="310">
+        <width>300</width><height>72</height>
+        <font>font24</font><align>center</align><aligny>center</aligny>
+        <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+        <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+        <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+        <visible>!String.IsEmpty(Control.GetLabel(310))</visible>
+      </control>
+      <control type="button" id="309">
+        <width>300</width><height>72</height>
+        <font>font24</font><align>center</align><aligny>center</aligny>
+        <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+        <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+        <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+        <visible>!String.IsEmpty(Control.GetLabel(309))</visible>
+      </control>
+      <control type="button" id="307">
+        <width>300</width><height>72</height>
+        <label>Clear</label>
+        <font>font24</font><align>center</align><aligny>center</aligny>
+        <textcolor>FFEDEDED</textcolor><focusedcolor>F

@@ -1,0 +1,52 @@
+p>632</top><width>160</width><height>88</height>
+      <label>Prev</label>
+      <font>font32</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <textureradioonfocus /><textureradioonnofocus />
+      <textureradioofffocus /><textureradiooffnofocus />
+      <radiowidth>0</radiowidth><radioheight>0</radioheight>
+      <onleft>23</onleft><onright>10</onright><onup>17</onup><ondown>11</ondown>
+    </control>
+    <control type="button" id="10">
+      <left>870</left><top>632</top><width>160</width><height>88</height>
+      <label>0</label>
+      <font>font32</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onleft>20</onleft><onright>22</onright><onup>18</onup><ondown>12</ondown>
+    </control>
+    <control type="radiobutton" id="22">
+      <left>1050</left><top>632</top><width>160</width><height>88</height>
+      <label>Next</label>
+      <font>font32</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <textureradioonfocus /><textureradioonnofocus />
+      <textureradioofffocus /><textureradiooffnofocus />
+      <radiowidth>0</radiowidth><radioheight>0</radioheight>
+      <onleft>10</onleft><onright>23</onright><onup>19</onup><ondown>13</ondown>
+    </control>
+    <control type="button" id="23">
+      <left>690</left><top>752</top><width>250</width><height>80</height>
+      <label>Delete</label>
+      <font>font24</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onleft>13</onleft><onright>21</onright><onup>20</onup><ondown>11</ondown>
+    </control>
+    <control type="button" id="21">
+      <left>960</left><top>752</top><width>250</width><height>80</height>
+      <label>Done</label>
+      <font>font24b</font><align>center</align><aligny>center</aligny>
+      <textcolor>FF111111</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="FFEDEDED">pill.png</texturenofocus>
+      <onleft>23</onleft><onright>19</onright><onup>22</onup><ondown>17</ondown>
+    </control>
+  </controls>
+</window>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <zorder>3</zorder>
+  <controls>
+    <control type="group">
+      <left>1240</left><top>148</top><width>600</width><height>132</height>
+      <animation effect="slide" start="640,0" end="0,0" time="240" tween="quadratic" easing="out">WindowOpen</animation>
+      <animation effect="slide" start="0,0" end="640,0" time="180" tween="quadratic" easing="in">WindowClose</animation>
+      <control type="image">
+        <left>0</left><top>0</top><width>600</width><height>132</height>
+        <texture colordiffuse="F0121212">white.png</texture>
+      </control>
+      <control type="image" id="400">
+        <left>18</left><top>22</top><width>88</width><height>88</height>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="fadelabel" id="401">
+        <left>124</left><top>22</top><width>452</width><height>36</height>
+        <font>font24b</font><textcolor>FFEDEDED</textcolor>
+        <aligny>center</aligny>
+        <scrollout>false</scrollout>
+        <pauseatend>2000</pauseatend>
+      </control>
+      <control type="fadelabel" id="402">
+        <left>124</left><top>64</top><width>452</width><height>48</height>
+        <font>font20</font><textcolor>C8EDEDED</textcolor>
+        <scrollout>false</scrollout>
+        <pauseatend>2000</pauseatend>
+      </control>
+    </control>
+  </controls>
+</window>

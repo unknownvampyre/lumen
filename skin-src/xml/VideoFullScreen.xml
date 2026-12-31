@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol></defaultcontrol>
+  <controls>
+    <control type="group" id="0">
+      <control type="image">
+        <left>48</left><top>36</top><width>900</width><height>40</height>
+        <texture colordiffuse="C0000000">white.png</texture>
+        <visible>!String.IsEmpty(Control.GetLabel(10))</visible>
+      </control>
+      <control type="label" id="10">
+        <left>64</left><top>36</top><width>868</width><height>40</height>
+        <font>font24</font><textcolor>FFEDEDED</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+      </control>
+      <control type="image">
+        <left>48</left><top>84</top><width>900</width><height>40</height>
+        <texture colordiffuse="C0000000">white.png</texture>
+        <visible>!String.IsEmpty(Control.GetLabel(11))</visible>
+      </control>
+      <control type="label" id="11">
+        <left>64</left><top>84</top><width>868</width><height>40</height>
+        <font>font24</font><textcolor>FFEDEDED</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+      </control>
+      <control type="image">
+        <left>48</left><top>132</top><width>900</width><height>40</height>
+        <texture colordiffuse="C0000000">white.png</texture>
+        <visible>!String.IsEmpty(Control.GetLabel(12))</visible>
+      </control>
+      <control type="label" id="12">
+        <left>64</left><top>132</top><width>868</width><height>40</height>
+        <font>font24</font><textcolor>FFEDEDED</textcolor>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+      </control>
+    </control>
+    <control type="group" id="1">
+      <visible>Player.Caching + Integer.IsGreater(Player.CacheLevel,0)</visible>
+      <left>760</left><top>470</top><width>400</width><height>140</height>
+      <control type="image">
+        <left>0</left><top>0</top><width>400</width><height>140</height>
+        <texture border="20" colordiffuse="F0121212">pill.png</texture>
+      </control>
+      <control type="label">
+        <left>0</left><top>24</top><width>400</width><height>36</height>
+        <font>font20</font><textcolor>99EDEDED</textcolor><align>center</align>
+        <label>Buffering</label>
+      </control>
+      <control type="label" id="1">
+        <left>0</left><top>64</top><width>400</width><height>48</height>
+        <font>font36</font><textcolor>FFEDEDED</textcolor><align>center</align>
+        <label>$INFO[Player.CacheLevel]%</label>
+      </control>
+    </control>
+  </controls>
+</window>

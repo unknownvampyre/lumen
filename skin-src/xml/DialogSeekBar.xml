@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <visible>Window.IsActive(fullscreenvideo) | Window.IsActive(visualisation)</visible>
+  <controls>
+    <control type="group">
+      <left>160</left><top>900</top><width>1600</width><height>120</height>
+      <visible>!Window.IsVisible(videoosd) + !Window.IsVisible(musicosd)</visible>
+      <visible>Player.Seeking | Player.HasPerformedSeek(3) | Player.Forwarding | Player.Rewinding | Player.Paused | Player.ShowTime | !String.IsEmpty(Player.SeekNumeric)</visible>
+      <control type="image">
+        <left>0</left><top>0</top><width>1600</width><height>120</height>
+        <texture colordiffuse="C0000000">white.png</texture>
+      </control>
+      <control type="label">
+        <left>24</left><top>16</top><width>280</width><height>36</height>
+        <font>font24b</font><textcolor>FFEDEDED</textcolor>
+        <label>$INFO[Player.Time]</label>
+      </control>
+      <control type="label">
+        <left>360</left><top>16</top><width>880</width><height>36</height>
+        <font>font24</font><textcolor>FFEDEDED</textcolor><align>center</align>
+        <label>$VAR[SeekTimeLabel]</label>
+      </control>
+      <control type="label">
+        <left>1296</left><top>16</top><width>280</width><height>36</height>
+        <font>font24b</font><textcolor>FFEDEDED</textcolor><align>right</align>
+        <label>$INFO[Player.Duration]</label>
+      </control>
+      <control type="slider" id="401">
+        <left>24</left><top>68</top><width>1552</width><height>18</height>
+        <info>Player.Progress</info>
+        <action>seek</action>
+        <texturesliderbar colordiffuse="3DFFFFFF">white.png</texturesliderbar>
+        <texturesliderbarfocus colordiffuse="59FFFFFF">white.png</texturesliderbarfocus>
+        <textureslidernib colordiffuse="FFEDEDED">circle.png</textureslidernib>
+        <textureslidernibfocus colordiffuse="FFFFFFFF">circle.png</textureslidernibfocus>
+      </control>
+    </control>
+  </controls>
+</window>

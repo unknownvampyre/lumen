@@ -1,4 +1,16 @@
- = xbmcgui.Dialog().input("Box sets", type=xbmcgui.INPUT_ALPHANUM)
+) or "Track")
+    index = xbmcgui.Dialog().select(title, labels)
+    if index < 0:
+        return
+    xbmc.executeJSONRPC('{"jsonrpc":"2.0","id":1,"method":"%s","params":{"playerid":1,"stream":%d}}' % (setter, index))
+
+
+def hold():
+    _home_window().setProperty("UpNext.Hold", "1")
+
+
+def sets():
+    query = xbmcgui.Dialog().input("Box sets", type=xbmcgui.INPUT_ALPHANUM)
     if not query:
         return
     if not silo.ensure_session():
@@ -72,17 +84,22 @@ def libraries():
             continue
         if lib.get("enabled") is False:
             continue
+        mapped = {"movies": "movie", "movie": "movie", "series": "series", "shows": "series", "tv": "series", "mixed": "movie"}.get(media, "movie")
         labels.append(lib.get("name") or lib.get("type") or "Library")
-        actions.append(lib.get("type") or "movie")
+        actions.append((lib.get("id") or "", mapped, lib.get("name") or "Library"))
     if not labels:
         xbmcgui.Dialog().ok("Libraries", "This profile has no libraries.")
         return
     pick = xbmcgui.Dialog().select("Libraries", labels)
     if pick < 0:
         return
-    media = actions[pick]
-    mapped = {"movies": "movie", "movie": "movie", "series": "series", "shows": "series", "tv": "series", "mixed": "movie", "audiobooks": "audiobook", "audiobook": "audiobook", "music": "audiobook", "podcasts": "audiobook"}.get(str(media).lower(), "movie")
-    xbmc.executebuiltin("ActivateWindow(Videos,plugin://skin.lumen/?mode=browse&type=%s,return)" % mapped)
+    library_id, media, name = actions[pick]
+    import urllib.parse
+    xbmc.executebuiltin("ActivateWindow(Videos,plugin://skin.lumen/?mode=browse&type=%s&library=%s&name=%s,return)" % (
+        urllib.parse.quote(str(media)),
+        urllib.parse.quote(str(library_id)),
+        urllib.parse.quote(str(name)),
+    ))
 
 
 def calendar():

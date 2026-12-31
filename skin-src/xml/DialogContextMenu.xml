@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol>996</defaultcontrol>
+  <controls>
+    <control type="button">
+      <left>0</left><top>0</top><width>1920</width><height>1080</height>
+      <texturefocus /><texturenofocus />
+      <onclick>Action(Close)</onclick>
+    </control>
+    <control type="group">
+      <left>640</left><top>180</top><width>640</width><height>720</height>
+      <control type="image" id="999">
+        <left>0</left><top>0</top><width>640</width><height>720</height>
+        <texture colordiffuse="FF121212">white.png</texture>
+      </control>
+      <control type="grouplist" id="996">
+        <left>24</left><top>24</top><width>592</width><height>672</height>
+        <orientation>vertical</orientation>
+        <itemgap>8</itemgap>
+      </control>
+    </control>
+    <control type="button" id="1000">
+      <left>-2000</left><top>-2000</top>
+      <width>592</width><height>64</height>
+      <font>font24</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+    </control>
+  </controls>
+</window>

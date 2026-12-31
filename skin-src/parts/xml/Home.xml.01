@@ -1,4 +1,14 @@
-t>546</left><top>64</top><width>58</width><height>58</height>
+NumItems,0)</visible>
+    </control>
+
+    <control type="label">
+      <left>88</left><top>68</top><width>180</width><height>48</height>
+      <font>font32</font><textcolor>FFEDEDED</textcolor>
+      <label>Silo</label>
+    </control>
+
+    <control type="button" id="8002">
+      <left>546</left><top>64</top><width>58</width><height>58</height>
       <texturefocus colordiffuse="FF111111">search.png</texturefocus>
       <texturenofocus colordiffuse="99EDEDED">search.png</texturenofocus>
       <onclick>RunScript(skin.lumen,search)</onclick>

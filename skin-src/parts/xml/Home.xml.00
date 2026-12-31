@@ -32,22 +32,26 @@
       <font>font40</font><textcolor>FFEDEDED</textcolor>
       <label>$VAR[HeroTitle]</label>
       <wrapmultiline>true</wrapmultiline>
+      <visible>Integer.IsGreater(Container(9001).NumItems,0)</visible>
     </control>
     <control type="label">
       <left>88</left><top>348</top><width>680</width><height>56</height>
       <font>font20</font><textcolor>99EDEDED</textcolor>
       <label>$VAR[HeroMeta]</label>
       <wrapmultiline>true</wrapmultiline>
+      <visible>Integer.IsGreater(Container(9001).NumItems,0)</visible>
     </control>
     <control type="textbox">
       <left>88</left><top>412</top><width>660</width><height>72</height>
       <font>font22</font><textcolor>99EDEDED</textcolor>
       <label>$VAR[HeroPlot]</label>
+      <visible>Integer.IsGreater(Container(9001).NumItems,0)</visible>
     </control>
     <control type="label">
       <left>88</left><top>492</top><width>680</width><height>28</height>
       <font>font20</font><textcolor>EBEDEDED</textcolor>
       <label>$VAR[HeroBadges]</label>
+      <visible>Integer.IsGreater(Container(9001).NumItems,0)</visible>
     </control>
 
     <control type="grouplist" id="6000">
@@ -76,14 +80,4 @@
       <font>font32</font><textcolor>99EDEDED</textcolor>
       <wrapmultiline>true</wrapmultiline>
       <label>$INFO[Window(Home).Property(Silo.Message)]</label>
-      <visible>!Integer.IsGreater(Container(9001).NumItems,0)</visible>
-    </control>
-
-    <control type="label">
-      <left>88</left><top>68</top><width>180</width><height>48</height>
-      <font>font32</font><textcolor>FFEDEDED</textcolor>
-      <label>Silo</label>
-    </control>
-
-    <control type="button" id="8002">
-      <lef
+      <visible>!Integer.IsGreater(Container(9001).

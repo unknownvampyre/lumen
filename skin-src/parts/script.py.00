@@ -157,4 +157,4 @@ def _episode_label(ep):
         mark = "  ·  Watched"
     elif (ep.get("position") or 0) > 20:
         mark = "  ·  Resume %s" % _clock(ep.get("position"))
-    return "E%s   %s%s" % (number, ep.get("title") or
+    return "E%s   %s%s" % (number, ep.get("title

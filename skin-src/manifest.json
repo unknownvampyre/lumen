@@ -1,8 +1,50 @@
 [
   {
+    "path": "addon.xml",
+    "text": [
+      "addon.xml"
+    ]
+  },
+  {
     "path": "plugin.py",
     "text": [
       "plugin.py"
+    ]
+  },
+  {
+    "path": "resources/__init__.py",
+    "text": [
+      "resources/__init__.py"
+    ]
+  },
+  {
+    "path": "resources/keymaps/keymap.xml",
+    "text": [
+      "resources/keymaps/keymap.xml"
+    ]
+  },
+  {
+    "path": "resources/lib/__init__.py",
+    "text": [
+      "resources/lib/__init__.py"
+    ]
+  },
+  {
+    "path": "resources/lib/silo.py",
+    "text": [
+      "parts/resources/lib/silo.py.00",
+      "parts/resources/lib/silo.py.01",
+      "parts/resources/lib/silo.py.02",
+      "parts/resources/lib/silo.py.03",
+      "parts/resources/lib/silo.py.04",
+      "parts/resources/lib/silo.py.05",
+      "parts/resources/lib/silo.py.06"
+    ]
+  },
+  {
+    "path": "resources/settings.xml",
+    "text": [
+      "resources/settings.xml"
     ]
   },
   {
@@ -16,18 +58,6 @@
     ]
   },
   {
-    "path": "icon.png",
-    "b64": [
-      "parts/icon.png.b64.00"
-    ]
-  },
-  {
-    "path": "addon.xml",
-    "text": [
-      "addon.xml"
-    ]
-  },
-  {
     "path": "service.py",
     "text": [
       "parts/service.py.00",
@@ -35,12 +65,83 @@
     ]
   },
   {
-    "path": "xml/Includes.xml",
+    "path": "xml/DialogBusy.xml",
     "text": [
-      "parts/xml/Includes.xml.00",
-      "parts/xml/Includes.xml.01",
-      "parts/xml/Includes.xml.02",
-      "parts/xml/Includes.xml.03"
+      "xml/DialogBusy.xml"
+    ]
+  },
+  {
+    "path": "xml/DialogButtonMenu.xml",
+    "text": [
+      "xml/DialogButtonMenu.xml"
+    ]
+  },
+  {
+    "path": "xml/DialogConfirm.xml",
+    "text": [
+      "xml/DialogConfirm.xml"
+    ]
+  },
+  {
+    "path": "xml/DialogContextMenu.xml",
+    "text": [
+      "xml/DialogContextMenu.xml"
+    ]
+  },
+  {
+    "path": "xml/DialogExtendedProgressBar.xml",
+    "text": [
+      "xml/DialogExtendedProgressBar.xml"
+    ]
+  },
+  {
+    "path": "xml/DialogKeyboard.xml",
+    "text": [
+      "parts/xml/DialogKeyboard.xml.00",
+      "parts/xml/DialogKeyboard.xml.01",
+      "parts/xml/DialogKeyboard.xml.02",
+      "parts/xml/DialogKeyboard.xml.03",
+      "parts/xml/DialogKeyboard.xml.04",
+      "parts/xml/DialogKeyboard.xml.05",
+      "parts/xml/DialogKeyboard.xml.06",
+      "parts/xml/DialogKeyboard.xml.07"
+    ]
+  },
+  {
+    "path": "xml/DialogNotification.xml",
+    "text": [
+      "xml/DialogNotification.xml"
+    ]
+  },
+  {
+    "path": "xml/DialogNumeric.xml",
+    "text": [
+      "parts/xml/DialogNumeric.xml.00",
+      "parts/xml/DialogNumeric.xml.01"
+    ]
+  },
+  {
+    "path": "xml/DialogSeekBar.xml",
+    "text": [
+      "xml/DialogSeekBar.xml"
+    ]
+  },
+  {
+    "path": "xml/DialogSelect.xml",
+    "text": [
+      "xml/DialogSelect.xml"
+    ]
+  },
+  {
+    "path": "xml/DialogVolumeBar.xml",
+    "text": [
+      "xml/DialogVolumeBar.xml"
+    ]
+  },
+  {
+    "path": "xml/Font.xml",
+    "text": [
+      "xml/Font.xml"
     ]
   },
   {
@@ -51,16 +152,12 @@
     ]
   },
   {
-    "path": "xml/VideoOSD.xml",
+    "path": "xml/Includes.xml",
     "text": [
-      "parts/xml/VideoOSD.xml.00",
-      "parts/xml/VideoOSD.xml.01"
-    ]
-  },
-  {
-    "path": "xml/Font.xml",
-    "text": [
-      "xml/Font.xml"
+      "parts/xml/Includes.xml.00",
+      "parts/xml/Includes.xml.01",
+      "parts/xml/Includes.xml.02",
+      "parts/xml/Includes.xml.03"
     ]
   },
   {
@@ -80,6 +177,31 @@
     "text": [
       "parts/xml/MyVideoNav.xml.00",
       "parts/xml/MyVideoNav.xml.01"
+    ]
+  },
+  {
+    "path": "xml/Startup.xml",
+    "text": [
+      "xml/Startup.xml"
+    ]
+  },
+  {
+    "path": "xml/VideoFullScreen.xml",
+    "text": [
+      "xml/VideoFullScreen.xml"
+    ]
+  },
+  {
+    "path": "xml/VideoOSD.xml",
+    "text": [
+      "parts/xml/VideoOSD.xml.00",
+      "parts/xml/VideoOSD.xml.01"
+    ]
+  },
+  {
+    "path": "icon.png",
+    "b64": [
+      "parts/icon.png.b64.00"
     ]
   },
   {
@@ -266,42 +388,6 @@
     "path": "media/logos/dolby-truehd.png",
     "b64": [
       "parts/media/logos/dolby-truehd.png.b64.00"
-    ]
-  },
-  {
-    "path": "resources/settings.xml",
-    "text": [
-      "resources/settings.xml"
-    ]
-  },
-  {
-    "path": "resources/__init__.py",
-    "text": [
-      "resources/__init__.py"
-    ]
-  },
-  {
-    "path": "resources/lib/__init__.py",
-    "text": [
-      "resources/lib/__init__.py"
-    ]
-  },
-  {
-    "path": "resources/lib/silo.py",
-    "text": [
-      "parts/resources/lib/silo.py.00",
-      "parts/resources/lib/silo.py.01",
-      "parts/resources/lib/silo.py.02",
-      "parts/resources/lib/silo.py.03",
-      "parts/resources/lib/silo.py.04",
-      "parts/resources/lib/silo.py.05",
-      "parts/resources/lib/silo.py.06"
-    ]
-  },
-  {
-    "path": "resources/keymaps/keymap.xml",
-    "text": [
-      "resources/keymaps/keymap.xml"
     ]
   }
 ]

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <zorder>4</zorder>
+  <controls>
+    <control type="group">
+      <left>1320</left><top>36</top><width>440</width><height>80</height>
+      <visible>!Window.IsActive(startup)</visible>
+      <animation effect="fade" start="0" end="100" time="120">WindowOpen</animation>
+      <animation effect="fade" start="100" end="0" time="160">WindowClose</animation>
+      <control type="image">
+        <left>0</left><top>0</top><width>440</width><height>80</height>
+        <texture border="20" colordiffuse="F0121212">pill.png</texture>
+      </control>
+      <control type="label">
+        <left>24</left><top>8</top><width>392</width><height>28</height>
+        <font>font20</font><textcolor>FFEDEDED</textcolor><align>center</align>
+        <label>Volume  $INFO[Player.Volume]</label>
+      </control>
+      <control type="progress" id="29999">
+        <left>24</left><top>44</top><width>392</width><height>10</height>
+        <info>Player.Volume</info>
+        <texturebg colordiffuse="24FFFFFF">white.png</texturebg>
+        <lefttexture></lefttexture>
+        <midtexture colordiffuse="FFEDEDED">white.png</midtexture>
+        <righttexture></righttexture>
+      </control>
+    </control>
+  </controls>
+</window>

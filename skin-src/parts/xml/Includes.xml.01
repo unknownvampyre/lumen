@@ -1,4 +1,6 @@
-em.Property(hero)]</value>
+ue>
+    <value condition="Control.HasFocus(9011)">$INFO[Container(9011).ListItem.Property(hero)]</value>
+    <value condition="Control.HasFocus(9012)">$INFO[Container(9012).ListItem.Property(hero)]</value>
     <value>$INFO[Container(9001).ListItem.Property(hero)]</value>
   </variable>
   <variable name="HeroPlot">
@@ -106,7 +108,4 @@ em.Property(hero)]</value>
             <font>font20</font><textcolor>73EDEDED</textcolor><align>center</align>
             <scroll>false</scroll>
             <label>$INFO[ListItem.Label]</label>
-          </control>
-          <control type="label">
-            <left>0</left><top>304</top><width>176</width><height>22</height>
-            <font>font13</font><textcolor>52EDEDED</textcolor>
+          </con
