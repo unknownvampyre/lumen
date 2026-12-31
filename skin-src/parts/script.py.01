@@ -1,0 +1,169 @@
+alog, files, entry, force=False):
+    chosen = files[0]
+    wanted = str(entry.get("last_file_id") or "")
+    if wanted:
+        for version in files:
+            if str(version.get("file_id")) == wanted:
+                chosen = version
+                break
+    if not force and (len(files) == 1 or wanted):
+        return chosen
+    names = [silo.version_label(version, i) for i, version in enumerate(files)]
+    current = files.index(chosen) if chosen in files else 0
+    pick = dialog.select("Version", names, 0, current)
+    if pick < 0:
+        return None
+    return files[pick]
+
+
+def _launch(entry, dialog, start_at=None, ask_resume=True, audio_index=None, subtitle_index=None, force_version=False, chosen=None):
+    files = silo.versions(entry.get("play_id") or entry.get("id"))
+    if not files:
+        dialog.ok("Lumen", "Nothing playable is on the server for this title.")
+        return
+    if chosen is None:
+        chosen = _pick_version(dialog, files, entry, force=force_version)
+    if not chosen:
+        return
+    position = float(entry.get("position") or 0)
+    if start_at is None:
+        start_at = 0
+        if position > 20 and not entry.get("played"):
+            if ask_resume:
+                resume = dialog.yesno(
+                    entry.get("title") or "Lumen",
+                    "Resume from %s?" % _clock(position),
+                    "Start over",
+                    "Resume",
+                )
+                if resume:
+                    start_at = position
+            else:
+                start_at = position
+    _play(entry, chosen.get("file_id"), start_at, audio_index, subtitle_index, chosen)
+
+
+def _pick_episode(heading, series_id, season, series_title=""):
+    dialog = xbmcgui.Dialog()
+    try:
+        eps = silo.episodes(series_id, season)
+    except silo.SiloError as err:
+        dialog.ok("Lumen", str(err))
+        return
+    for ep in eps:
+        if series_title:
+            ep["series"] = series_title
+        ep["series_id"] = series_id
+    if not eps:
+        dialog.ok("Lumen", "This season has no episodes on the server.")
+        return
+    labels = [_episode_label(ep) for ep in eps]
+    pick = dialog.select(heading, labels, 0, _focus_episode(eps))
+    if pick < 0:
+        return
+    try:
+        _launch(eps[pick], dialog, ask_resume=True)
+    except silo.SiloError as err:
+        dialog.ok("Lumen", str(err))
+
+
+def _open_series(item):
+    dialog = xbmcgui.Dialog()
+    series_id = item.get("id") or item.get("content_id")
+    title = item.get("title") or "Series"
+    try:
+        listed = silo.seasons(series_id)
+    except silo.SiloError as err:
+        dialog.ok("Lumen", str(err))
+        return
+    playable = [row for row in listed if (row.get("episode_count") or 0) > 0 and not row.get("is_specials")]
+    if not playable:
+        playable = [row for row in listed if (row.get("episode_count") or 0) > 0] or listed
+    if not playable:
+        dialog.ok("Lumen", "This series has no episodes on the server.")
+        return
+    chosen = playable[0]
+    pre = 0
+    if len(playable) > 1:
+        labels = []
+        for index, row in enumerate(playable):
+            name = row.get("title") or ("Season %s" % row.get("season_number"))
+            count = row.get("episode_count") or 0
+            user = row.get("user_data") or {}
+            extra = ""
+            if user.get("is_in_progress") or (user.get("in_progress_count") or 0) > 0:
+                extra = "  ·  In progress"
+                pre = index
+            labels.append(("%s  ·  %s episodes" % (name, count) if count else name) + extra)
+        pick = dialog.select(title, labels, 0, pre)
+        if pick < 0:
+            return
+        chosen = playable[pick]
+    _pick_episode(title, series_id, chosen.get("season_number") or 1, title)
+
+
+def _open_box(token):
+    dialog = xbmcgui.Dialog()
+    parts = token.split(":")
+    if len(parts) != 3:
+        return
+    try:
+        title, items = silo.box_items(parts[1], parts[2])
+    except silo.SiloError as err:
+        dialog.ok("Lumen", str(err))
+        return
+    if not items:
+        dialog.ok("Lumen", "This box set has no movies on the server.")
+        return
+    labels = []
+    for item in items:
+        bits = [item.get("title") or "Movie"]
+        if item.get("year"):
+            bits.append(str(item["year"]))
+        if item.get("score"):
+            bits.append("%.1f" % float(item["score"]))
+        labels.append("  ·  ".join(bits))
+    pick = dialog.select(title, labels)
+    if pick < 0:
+        return
+    open_item(items[pick]["id"])
+
+
+def _track_label(track, kind):
+    codec = str(track.get("codec") or "").upper() or kind
+    lang = track.get("language") or track.get("title") or "und"
+    extra = track.get("channels") or track.get("title") or ""
+    return "%s  ·  %s  ·  %s" % (lang, codec, extra)
+
+
+def open_item(content_id):
+    dialog = xbmcgui.Dialog()
+    if not content_id:
+        if silo.ensure_session():
+            publish()
+        return
+    if str(content_id).startswith("box:"):
+        _open_box(content_id)
+        return
+    try:
+        item = silo.detail(content_id)
+        files = silo.versions(content_id)
+    except silo.SiloError as err:
+        dialog.ok("Lumen", str(err))
+        return
+    kind = item.get("type")
+    if kind == "series":
+        _open_series(item)
+        return
+    if kind == "season":
+        series_id = item.get("series_id") or ""
+        number = item.get("season_number")
+        if series_id and number is not None:
+            _pick_episode(item.get("title") or "Season", series_id, number, item.get("series_title") or "")
+            return
+    entry = silo.card(item) or {"id": content_id, "play_id": content_id, "title": item.get("title") or "Title", "position": 0}
+    if not entry.get("series_id"):
+        entry["series_id"] = item.get("series_id") or ""
+    if entry.get("season") is None and item.get("season_number") is not None:
+        entry["season"] = item.get("season_number")
+    if entry.get("epis
