@@ -1,0 +1,4 @@
+<?xml version="1.0" ?>
+<settings>
+  <setting id="server" type="text" label="Silo server" default="https://silo.ompremium.cc"/>
+</settings>
