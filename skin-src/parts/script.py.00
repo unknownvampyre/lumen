@@ -1,0 +1,166 @@
+import sys
+
+import xbmc
+import xbmcgui
+import xbmcvfs
+
+sys.path.insert(0, xbmcvfs.translatePath("special://home/addons/skin.lumen/resources/lib"))
+import silo
+
+
+def _home_window():
+    return xbmcgui.Window(10000)
+
+
+def publish():
+    window = _home_window()
+    if not silo.signed_in():
+        window.setProperty("Silo.Ready", "")
+        window.setProperty("Silo.Message", "Sign in to your Silo server. Your Kodi player settings stay as they are.")
+        window.setProperty("Silo.Profile", "")
+        window.setProperty("Silo.Initial", "")
+        return
+    try:
+        rows = silo.home()
+    except silo.SiloError as err:
+        window.setProperty("Silo.Message", str(err))
+        return
+    window.setProperty("Silo.Ready", "1")
+    name = silo.session().get("profile_name") or ""
+    window.setProperty("Silo.Profile", name)
+    window.setProperty("Silo.Initial", (name[:1] or "S").upper())
+    window.setProperty("Silo.Message", "" if rows else "This profile's home is empty right now.")
+    for index in range(12):
+        title = rows[index]["title"] if index < len(rows) else ""
+        window.setProperty("Row.%s.Title" % (index + 1), title)
+    xbmc.executebuiltin("Container.Refresh")
+
+
+def _paint(logos, line):
+    window = _home_window()
+    logos = logos or []
+    for index in range(5):
+        window.setProperty("Play.Logo%s" % (index + 1), logos[index] if index < len(logos) else "")
+    window.setProperty("Play.Line", line or "")
+
+
+def _apply_tracks(player, audio_index, subtitle_index):
+    if audio_index is None and subtitle_index is None:
+        return
+    for _ in range(50):
+        if player.isPlaying():
+            break
+        xbmc.sleep(100)
+    if not player.isPlaying():
+        return
+    if audio_index is not None:
+        xbmc.executeJSONRPC(
+            '{"jsonrpc":"2.0","id":1,"method":"Player.SetAudioStream","params":{"playerid":1,"stream":%d}}' % int(audio_index)
+        )
+    if subtitle_index is None:
+        return
+    if int(subtitle_index) < 0:
+        xbmc.executeJSONRPC('{"jsonrpc":"2.0","id":1,"method":"Player.SetSubtitle","params":{"playerid":1,"subtitle":"off"}}')
+        return
+    xbmc.executeJSONRPC(
+        '{"jsonrpc":"2.0","id":1,"method":"Player.SetSubtitle","params":{"playerid":1,"subtitle":%d}}' % int(subtitle_index)
+    )
+
+
+def _play(entry, file_id, start_at, audio_index=None, subtitle_index=None, version=None):
+    plan = silo.start_playback(file_id, start_at, audio_index=audio_index, subtitle_index=subtitle_index)
+    marks = silo.markers(entry.get("play_id") or entry.get("id"))
+    nxt = None
+    if entry.get("type") == "episode" or entry.get("series_id"):
+        try:
+            nxt = silo.next_episode(entry)
+        except silo.SiloError:
+            nxt = None
+    logos, line = ([], "")
+    if version:
+        logos, line = silo.presentation(version, audio_index)
+    elif plan.get("recipe"):
+        recipe = plan["recipe"]
+        line = "   ·   ".join(part for part in (recipe.get("range"), recipe.get("video"), recipe.get("audio"), recipe.get("layout")) if part)
+    silo.save_json("playback.json", {
+        "session_id": plan.get("session_id"),
+        "installation_id": plan.get("installation_id"),
+        "file_id": str(file_id),
+        "item_id": entry.get("id"),
+        "title": entry.get("title"),
+        "series_id": entry.get("series_id") or "",
+        "season": entry.get("season"),
+        "episode": entry.get("episode"),
+        "markers": marks,
+        "sequence": 1,
+        "next_id": (nxt or {}).get("id") or "",
+        "next_title": (nxt or {}).get("title") or "",
+        "next_label": ("S%s E%s" % (nxt.get("season"), nxt.get("episode"))) if nxt else "",
+        "logos": logos,
+        "line": line,
+    })
+    _paint(logos, line)
+    li = xbmcgui.ListItem(label=entry.get("title") or "Silo", path=plan["url"])
+    li.setMimeType(plan.get("mime") or "video/x-matroska")
+    li.setContentLookup(False)
+    li.setProperty("IsPlayable", "true")
+    tag = li.getVideoInfoTag()
+    tag.setTitle(entry.get("title") or "")
+    tag.setPlot(entry.get("plot") or "")
+    if entry.get("series"):
+        tag.setTvShowTitle(entry["series"])
+    tag.setMediaType("episode" if entry.get("type") == "episode" or entry.get("series") else "movie")
+    if entry.get("season") is not None:
+        tag.setSeason(int(entry["season"]))
+    if entry.get("episode") is not None:
+        tag.setEpisode(int(entry["episode"]))
+    if entry.get("duration"):
+        tag.setDuration(int(float(entry["duration"])))
+    art = {}
+    if entry.get("fanart"):
+        art["fanart"] = entry["fanart"]
+    if entry.get("poster"]):
+        art["poster"] = entry["poster"]
+    if art:
+        li.setArt(art)
+    player = xbmc.Player()
+    player.play(plan["url"], li)
+    # original_http is the whole file. The server remembers the resume point,
+    # but Kodi has to seek there itself or playback starts at zero.
+    if start_at and start_at > 5:
+        for _ in range(40):
+            if player.isPlaying():
+                player.seekTime(float(start_at))
+                break
+            xbmc.sleep(100)
+    _apply_tracks(player, audio_index, subtitle_index)
+
+
+def _clock(seconds):
+    seconds = max(0, int(float(seconds or 0)))
+    return "%d:%02d" % (seconds // 60, seconds % 60)
+
+
+def _episode_label(ep):
+    number = ep.get("episode") if ep.get("episode") is not None else "?"
+    if ep.get("episode_end"):
+        number = "%s–%s" % (number, ep.get("episode_end"))
+    mark = ""
+    if ep.get("played"):
+        mark = "  ·  Watched"
+    elif (ep.get("position") or 0) > 20:
+        mark = "  ·  Resume %s" % _clock(ep.get("position"))
+    return "E%s   %s%s" % (number, ep.get("title") or "Episode", mark)
+
+
+def _focus_episode(eps):
+    for index, ep in enumerate(eps):
+        if (ep.get("position") or 0) > 20 and not ep.get("played"):
+            return index
+    for index, ep in enumerate(eps):
+        if not ep.get("played"):
+            return index
+    return 0
+
+
+def _pick_version(di
