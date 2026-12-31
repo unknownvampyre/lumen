@@ -1,0 +1,40 @@
+abel">
+              <left>0</left><top>210</top><width>360</width><height>26</height>
+              <font>font24b</font><textcolor>FFEDEDED</textcolor>
+              <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+              <left>0</left><top>236</top><width>360</width><height>22</height>
+              <font>font13</font><textcolor>EBEDEDED</textcolor>
+              <label>$VAR[SecondLine]</label>
+            </control>
+          </control>
+        </focusedlayout>
+        <content target="$PARAM[target]" limit="20">$PARAM[path]</content>
+        <onclick>RunScript(skin.lumen,open,$INFO[ListItem.Property(silo_id)])</onclick>
+      </control>
+    </control>
+  </include>
+
+  <include name="NavButton">
+    <control type="button" id="$PARAM[id]">
+      <left>$PARAM[left]</left>
+      <top>62</top>
+      <width>$PARAM[width]</width>
+      <height>52</height>
+      <font>font26</font>
+      <label>$PARAM[label]</label>
+      <textcolor>99EDEDED</textcolor>
+      <focusedcolor>FF111111</focusedcolor>
+      <selectedcolor>FFEDEDED</selectedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus></texturenofocus>
+      <onclick>$PARAM[click]</onclick>
+      <onleft>$PARAM[leftid]</onleft>
+      <onright>$PARAM[rightid]</onright>
+      <ondown>6000</ondown>
+    </control>
+  </include>
+</includes>
