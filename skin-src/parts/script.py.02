@@ -1,0 +1,150 @@
+ode") is None and item.get("episode_number") is not None:
+        entry["episode"] = item.get("episode_number")
+    try:
+        saved = silo.item_progress(content_id)
+    except silo.SiloError:
+        saved = {}
+    if saved:
+        entry["position"] = saved.get("position_seconds") or 0
+        entry["played"] = bool(saved.get("completed"))
+        entry["progress_at"] = saved.get("updated_at") or entry.get("progress_at") or ""
+        if saved.get("duration_seconds"):
+            entry["duration"] = saved.get("duration_seconds")
+    state = item.get("user_state") if isinstance(item.get("user_state"), dict) else {}
+    position = float(entry.get("position") or 0)
+    resumable = position > 20 and not entry.get("played")
+    try:
+        on_list = silo.member("watchlist", content_id)
+    except silo.SiloError:
+        on_list = bool(state.get("in_watchlist") or entry.get("watchlist"))
+    try:
+        loved = silo.member("favorites", content_id)
+    except silo.SiloError:
+        loved = bool(state.get("is_favorite") or entry.get("favorite"))
+    labels = []
+    actions = []
+    if resumable:
+        labels.append("Resume from %s" % _clock(position))
+        actions.append("resume")
+        labels.append("Play from start")
+        actions.append("restart")
+    else:
+        labels.append("Play")
+        actions.append("play")
+    if len(files) > 1:
+        labels.append("Choose version")
+        actions.append("version")
+    if files and len((files[0].get("audio_tracks") or [])) > 1:
+        labels.append("Choose audio")
+        actions.append("audio")
+    if files and (files[0].get("subtitle_tracks") or []):
+        labels.append("Choose subtitles")
+        actions.append("subs")
+    labels.append("Remove from watchlist" if on_list else "Add to watchlist")
+    actions.append("watch")
+    labels.append("Remove from favorites" if loved else "Add to favorites")
+    actions.append("favorite")
+    if resumable or entry.get("progress_at"):
+        labels.append("Remove from Continue Watching")
+        actions.append("hide")
+    score = entry.get("score") or item.get("rating_tmdb") or 0
+    heading = item.get("title") or "Title"
+    if entry.get("series"):
+        heading = "%s  ·  %s" % (entry["series"], heading)
+    facts = []
+    if score:
+        try:
+            facts.append("%.1f" % float(score))
+        except (TypeError, ValueError):
+            pass
+    if entry.get("rating"):
+        facts.append(entry["rating"])
+    if facts:
+        heading = "%s  ·  %s" % (heading, "  ".join(facts))
+    index = dialog.select(heading, labels)
+    if index < 0:
+        return
+    action = actions[index]
+    if action in ("watch", "favorite", "hide"):
+        try:
+            if action == "watch":
+                silo.set_member("watchlist", content_id, not on_list)
+                silo.notify("Removed from watchlist" if on_list else "Added to watchlist")
+            elif action == "favorite":
+                silo.set_member("favorites", content_id, not loved)
+                silo.notify("Removed from favorites" if loved else "Added to favorites")
+            else:
+                if entry.get("type") == "episode":
+                    ok = dialog.yesno(
+                        "Continue Watching",
+                        "This hides the whole show from Continue Watching until an episode is played again. The resume point stays.",
+                        "Cancel",
+                        "Remove",
+                    )
+                    if not ok:
+                        return
+                silo.hide_continue(content_id, entry.get("progress_at") or "")
+                silo.notify("Removed from Continue Watching")
+            publish()
+        except silo.SiloError as err:
+            dialog.ok("Lumen", str(err))
+        return
+    if not files:
+        dialog.ok("Lumen", "Nothing playable is on the server for this title.")
+        return
+    chosen = None
+    audio_index = None
+    subtitle_index = None
+    if action == "version" or (action in ("audio", "subs") and len(files) > 1):
+        chosen = _pick_version(dialog, files, entry, force=True)
+        if not chosen:
+            return
+    elif files:
+        chosen = _pick_version(dialog, files, entry, force=False)
+        if not chosen:
+            return
+    if action == "audio":
+        tracks = (chosen or {}).get("audio_tracks") or []
+        labels = [_track_label(track, "Audio") for track in tracks]
+        pick = dialog.select("Audio", labels) if labels else -1
+        if pick >= 0:
+            audio_index = pick
+    if action == "subs":
+        tracks = (chosen or {}).get("subtitle_tracks") or []
+        labels = ["Off"] + [_track_label(track, "Subtitles") for track in tracks]
+        pick = dialog.select("Subtitles", labels)
+        if pick == 0:
+            subtitle_index = -1
+        elif pick > 0:
+            subtitle_index = pick - 1
+    start_at = position if action == "resume" else 0
+    try:
+        _play(entry, chosen.get("file_id"), start_at, audio_index, subtitle_index, chosen)
+    except silo.SiloError as err:
+        dialog.ok("Lumen", str(err))
+
+
+def play_next():
+    state = silo.load_json("playback.json", {})
+    nid = state.get("next_id")
+    if not nid:
+        silo.notify("This is the last episode")
+        return
+    dialog = xbmcgui.Dialog()
+    try:
+        item = silo.detail(nid)
+        files = silo.versions(nid)
+    except silo.SiloError as err:
+        dialog.ok("Lumen", str(err))
+        return
+    if not files:
+        dialog.ok("Lumen", "The next episode has no file.")
+        return
+    entry = silo.card(item) or {"id": nid, "title": item.get("title") or "Next", "type": "episode"}
+    entry["series_id"] = entry.get("series_id") or item.get("series_id") or state.get("series_id") or ""
+    if entry.get("season") is None:
+        entry["season"] = item.get("season_number")
+    if entry.get("episode") is None:
+        entry["episode"] = item.get("episode_number")
+    try:
+        saved = silo.item_progress(nid)
