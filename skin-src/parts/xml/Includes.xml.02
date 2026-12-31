@@ -1,0 +1,114 @@
+label>$VAR[SecondLine]</label>
+          </control>
+        </itemlayout>
+        <focusedlayout width="216" height="330">
+          <control type="group">
+            <animation effect="zoom" start="100" end="105" time="160" center="88,132" tween="quadratic" easing="out" reversible="false">Focus</animation>
+            <animation effect="zoom" start="105" end="100" time="120" center="88,132" tween="quadratic" easing="out" reversible="false">UnFocus</animation>
+            <control type="image">
+              <left>-4</left><top>-4</top><width>184</width><height>272</height>
+              <texture diffuse="mask-poster.png" colordiffuse="B3FFFFFF">white.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left><top>0</top><width>176</width><height>264</height>
+              <aspectratio>scale</aspectratio>
+              <texture diffuse="mask-poster.png" background="true">$VAR[ItemArt]</texture>
+            </control>
+            <control type="progress">
+              <left>10</left><top>248</top><width>156</width><height>4</height>
+              <info>ListItem.PercentPlayed</info>
+              <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+              <texturebg colordiffuse="8C000000">white.png</texturebg>
+              <lefttexture></lefttexture>
+              <midtexture colordiffuse="FFEDEDED">white.png</midtexture>
+              <righttexture></righttexture>
+            </control>
+            <control type="image">
+              <left>144</left><top>8</top><width>24</width><height>24</height>
+              <texture>check.png</texture>
+              <visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
+            </control>
+            <control type="label">
+              <left>0</left><top>274</top><width>176</width><height>26</height>
+              <font>font24b</font><textcolor>FFEDEDED</textcolor><align>center</align>
+              <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+              <left>0</left><top>300</top><width>176</width><height>22</height>
+              <font>font13</font><textcolor>EBEDEDED</textcolor><align>center</align>
+              <label>$VAR[SecondLine]</label>
+            </control>
+          </control>
+        </focusedlayout>
+        <content target="$PARAM[target]" limit="20">$PARAM[path]</content>
+        <onclick>RunScript(skin.lumen,open,$INFO[ListItem.Property(silo_id)])</onclick>
+      </control>
+    </control>
+  </include>
+
+  <include name="RowLand">
+    <control type="group">
+      <width>1920</width>
+      <height>330</height>
+      <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0)</visible>
+      <control type="label">
+        <left>80</left><top>0</top><width>1600</width><height>44</height>
+        <font>font36</font><textcolor>FFEDEDED</textcolor>
+        <label>$PARAM[title]</label>
+      </control>
+      <control type="fixedlist" id="$PARAM[id]">
+        <left>80</left><top>52</top><width>1840</width><height>270</height>
+        <orientation>horizontal</orientation>
+        <focusposition>0</focusposition>
+        <movement>1</movement>
+        <scrolltime tween="quadratic" easing="out">280</scrolltime>
+        <preloaditems>2</preloaditems>
+        <itemlayout width="400" height="270">
+          <control type="image">
+            <left>0</left><top>0</top><width>360</width><height>200</height>
+            <aspectratio>scale</aspectratio>
+            <texture diffuse="mask-land.png" background="true">$VAR[ItemArtLand]</texture>
+          </control>
+          <control type="progress">
+            <left>12</left><top>184</top><width>336</width><height>4</height>
+            <info>ListItem.PercentPlayed</info>
+            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+            <texturebg colordiffuse="8C000000">white.png</texturebg>
+            <lefttexture></lefttexture>
+            <midtexture colordiffuse="FFEDEDED">white.png</midtexture>
+            <righttexture></righttexture>
+          </control>
+          <control type="label">
+            <left>0</left><top>210</top><width>360</width><height>26</height>
+            <font>font20</font><textcolor>73EDEDED</textcolor>
+            <label>$INFO[ListItem.Label]</label>
+          </control>
+          <control type="label">
+            <left>0</left><top>236</top><width>360</width><height>22</height>
+            <font>font13</font><textcolor>52EDEDED</textcolor>
+            <label>$VAR[SecondLine]</label>
+          </control>
+        </itemlayout>
+        <focusedlayout width="400" height="270">
+          <control type="group">
+            <animation effect="zoom" start="100" end="105" time="160" center="180,100" tween="quadratic" easing="out" reversible="false">Focus</animation>
+            <animation effect="zoom" start="105" end="100" time="120" center="180,100" tween="quadratic" easing="out" reversible="false">UnFocus</animation>
+            <control type="image">
+              <left>-4</left><top>-4</top><width>368</width><height>208</height>
+              <texture diffuse="mask-land.png" colordiffuse="B3FFFFFF">white.png</texture>
+            </control>
+            <control type="image">
+              <left>0</left><top>0</top><width>360</width><height>200</height>
+              <aspectratio>scale</aspectratio>
+              <texture diffuse="mask-land.png" background="true">$VAR[ItemArtLand]</texture>
+            </control>
+            <control type="progress">
+              <left>12</left><top>184</top><width>336</width><height>4</height>
+              <info>ListItem.PercentPlayed</info>
+              <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+              <texturebg colordiffuse="8C000000">white.png</texturebg>
+              <lefttexture></lefttexture>
+              <midtexture colordiffuse="FFEDEDED">white.png</midtexture>
+              <righttexture></righttexture>
+            </control>
+            <control type="l
