@@ -1,0 +1,162 @@
+(raw["first_year"], raw["last_year"])
+        elif raw.get("first_year"):
+            years = str(raw["first_year"])
+        count = raw.get("movie_count") or 0
+        found.append({
+            "id": "box:%s:%s" % (raw.get("library_id"), raw.get("id")),
+            "play_id": "",
+            "type": "boxset",
+            "title": raw.get("title") or "Box set",
+            "series": "",
+            "series_id": "",
+            "season": None,
+            "episode": None,
+            "year": raw.get("first_year") or 0,
+            "plot": raw.get("overview") or "",
+            "poster": raw.get("poster_url") or "",
+            "still": "",
+            "fanart": raw.get("backdrop_url") or raw.get("poster_url") or "",
+            "logo": "",
+            "position": 0,
+            "duration": 0,
+            "played": False,
+            "favorite": False,
+            "watchlist": False,
+            "progress_at": "",
+            "badges": ("%s movies" % count) if count else "Box set",
+            "meta": "  ·  ".join(part for part in (years, ("%s movies" % count) if count else "") if part),
+            "genres": [],
+            "rating": "",
+            "score": 0,
+        })
+    return found
+
+
+def box_items(library_id, box_id):
+    data = request(
+        "GET",
+        "/api/v2/catalog/box-sets/%s?library_id=%s&poster_width=480&backdrop_width=1280" % (
+            urllib.parse.quote(str(box_id)),
+            urllib.parse.quote(str(library_id)),
+        ),
+    )
+    items = [item for item in (card(row) for row in (data.get("items") or [])) if item]
+    return data.get("title") or "Box set", items
+
+
+def presentation(version, audio_index=None):
+    video = (version.get("video_tracks") or [{}])[0]
+    tracks = version.get("audio_tracks") or []
+    audio = {}
+    if tracks:
+        if audio_index is not None and 0 <= int(audio_index) < len(tracks):
+            audio = tracks[int(audio_index)]
+        else:
+            audio = tracks[0]
+    logos = []
+    bits = []
+    res = str(version.get("resolution") or "")
+    if "2160" in res or "4320" in res or "4K" in res.upper():
+        logos.append("logos/res-4k.png")
+    elif "720" in res or "1080" in res:
+        logos.append("logos/res-hd.png")
+    elif res:
+        logos.append("logos/res-sd.png")
+    dv = video.get("dv_profile")
+    hdr = str(version.get("hdr") or "")
+    if dv:
+        logos.append("logos/dolby-vision.png")
+        label = "Dolby Vision Profile %s" % dv
+        if video.get("dv_el_present"):
+            label += " EL"
+        bits.append(label)
+    elif video.get("hdr10_plus") or "hdr10+" in hdr.lower() or "hdr10plus" in hdr.lower():
+        logos.append("logos/hdr10plus.png")
+        bits.append("HDR10+")
+    elif "hlg" in hdr.lower():
+        logos.append("logos/hlg.png")
+        bits.append("HLG")
+    elif hdr and hdr.lower() not in ("sdr", "none"):
+        logos.append("logos/hdr10.png")
+        bits.append("HDR10")
+    edition = (str(version.get("edition_raw") or "") + " " + str(version.get("file_name") or "")).lower()
+    if "imax" in edition:
+        logos.append("logos/imax.png")
+        bits.append("IMAX")
+    codec = str(audio.get("codec") or version.get("codec_audio") or "").lower()
+    layout = str(audio.get("layout") or "")
+    try:
+        channels = int(audio.get("channels") or 0)
+    except (TypeError, ValueError):
+        channels = 0
+    atmos = "atmos" in layout.lower() or "atmos" in codec or "joc" in codec
+    if atmos:
+        logos.append("logos/dolby-atmos.png")
+        bits.append("TrueHD Atmos" if "truehd" in codec else "Dolby Atmos")
+    elif "truehd" in codec:
+        logos.append("logos/dolby-truehd.png")
+        bits.append("Dolby TrueHD")
+    elif "eac3" in codec:
+        logos.append("logos/dolby-digital-plus.png")
+        bits.append("Dolby Digital Plus")
+    elif "ac3" in codec or codec == "ac-3":
+        logos.append("logos/dolby-digital.png")
+        bits.append("Dolby Digital")
+    elif "dts" in codec:
+        if "x" in codec or "dts:x" in layout.lower() or "dts-x" in layout.lower():
+            logos.append("logos/dts-x.png")
+            bits.append("DTS:X")
+        elif any(token in codec for token in ("hd", "ma", "xll")) or channels >= 7:
+            logos.append("logos/dts-hd.png")
+            bits.append("DTS-HD MA" if "ma" in codec or channels >= 7 else "DTS-HD")
+        else:
+            logos.append("logos/dts.png")
+            bits.append("DTS")
+    elif "flac" in codec:
+        logos.append("logos/flac.png")
+        bits.append("FLAC")
+    elif "aac" in codec:
+        logos.append("logos/aac.png")
+        bits.append("AAC")
+    elif "opus" in codec:
+        logos.append("logos/opus.png")
+        bits.append("Opus")
+    elif "mp3" in codec or "mp2" in codec:
+        logos.append("logos/mp3.png")
+        bits.append("MP3")
+    elif "pcm" in codec:
+        logos.append("logos/pcm.png")
+        bits.append("PCM")
+    if channels:
+        bits.append("%s.%s" % (channels - 1, 1) if channels > 2 else "%s ch" % channels)
+    if res:
+        bits.append(res)
+    return logos[:5], "   ·   ".join(bits)
+
+
+def version_label(version, index):
+    video = (version.get("video_tracks") or [{}])[0]
+    audio = (version.get("audio_tracks") or [{}])[0]
+    bits = []
+    if version.get("resolution"):
+        bits.append(version["resolution"])
+    if video.get("dv_profile"):
+        bits.append("DV P%s" % video["dv_profile"])
+    elif version.get("hdr"):
+        bits.append("HDR")
+    if video.get("codec"):
+        bits.append(str(video["codec"]).upper())
+    codec = audio.get("codec") or version.get("codec_audio") or ""
+    channels = audio.get("channels")
+    layout = audio.get("layout") or ""
+    if codec:
+        label = str(codec).upper()
+        if channels:
+            label += " %s" % channels
+        if layout:
+            label += " " + layout
+        bits.append(label)
+    edition = version.get("edition_raw") or version.get("edition_key")
+    if edition:
+        bits.append(str(edition))
+    siz
