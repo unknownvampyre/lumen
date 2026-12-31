@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Picture only: the pad seeks or brings up the bar. Bar open: the pad moves
+     between the buttons, except Left and Right on the timeline, which keep seeking. -->
+<keymap>
+  <FullscreenVideo>
+    <keyboard>
+      <return>RunScript(skin.lumen,remote,ok)</return>
+      <enter>RunScript(skin.lumen,remote,ok)</enter>
+      <left>RunScript(skin.lumen,remote,left)</left>
+      <right>RunScript(skin.lumen,remote,right)</right>
+      <up>RunScript(skin.lumen,remote,up)</up>
+      <down>RunScript(skin.lumen,remote,down)</down>
+      <menu>RunScript(skin.lumen,remote,menu)</menu>
+      <info>RunScript(skin.lumen,remote,menu)</info>
+      <rewind>RunScript(skin.lumen,remote,left)</rewind>
+      <fastforward>RunScript(skin.lumen,remote,right)</fastforward>
+      <escape>RunScript(skin.lumen,remote,back)</escape>
+      <backspace>RunScript(skin.lumen,remote,back)</backspace>
+    </keyboard>
+    <remote>
+      <select>RunScript(skin.lumen,remote,ok)</select>
+      <left>RunScript(skin.lumen,remote,left)</left>
+      <right>RunScript(skin.lumen,remote,right)</right>
+      <up>RunScript(skin.lumen,remote,up)</up>
+      <down>RunScript(skin.lumen,remote,down)</down>
+      <menu>RunScript(skin.lumen,remote,menu)</menu>
+      <info>RunScript(skin.lumen,remote,menu)</info>
+      <rewind>RunScript(skin.lumen,remote,left)</rewind>
+      <fastforward>RunScript(skin.lumen,remote,right)</fastforward>
+      <back>RunScript(skin.lumen,remote,back)</back>
+    </remote>
+  </FullscreenVideo>
+  <VideoOSD>
+    <keyboard>
+      <return>RunScript(skin.lumen,remote,ok)</return>
+      <enter>RunScript(skin.lumen,remote,ok)</enter>
+      <left>RunScript(skin.lumen,remote,left)</left>
+      <right>RunScript(skin.lumen,remote,right)</right>
+      <up>RunScript(skin.lumen,remote,up)</up>
+      <down>RunScript(skin.lumen,remote,down)</down>
+      <escape>RunScript(skin.lumen,remote,back)</escape>
+      <backspace>RunScript(skin.lumen,remote,back)</backspace>
+    </keyboard>
+    <remote>
+      <select>RunScript(skin.lumen,remote,ok)</select>
+      <left>RunScript(skin.lumen,remote,left)</left>
+      <right>RunScript(skin.lumen,remote,right)</right>
+      <up>RunScript(skin.lumen,remote,up)</up>
+      <down>RunScript(skin.lumen,remote,down)</down>
+      <back>RunScript(skin.lumen,remote,back)</back>
+    </remote>
+  </VideoOSD>
+</keymap>
