@@ -125,9 +125,9 @@ def interactive_profile(found=None):
     for profile in found:
         label = profile.get("name") or "Profile"
         if profile.get("has_pin"):
-            label += "  \u00b7  PIN"
+            label += "  ·  PIN"
         if profile.get("is_child"):
-            label += "  \u00b7  Kids"
+            label += "  ·  Kids"
         labels.append(label)
     index = dialog.select("Who's watching?", labels)
     if index < 0:
