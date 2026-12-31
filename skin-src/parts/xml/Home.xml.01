@@ -1,0 +1,28 @@
+h><height>58</height>
+      <texturefocus colordiffuse="FF111111">search.png</texturefocus>
+      <texturenofocus colordiffuse="99EDEDED">search.png</texturenofocus>
+      <onclick>RunScript(skin.lumen,search)</onclick>
+      <onleft>8005</onleft>
+      <onright>8001</onright>
+      <ondown>6000</ondown>
+    </control>
+    <include content="NavButton"><param name="id" value="8001"/><param name="left" value="612"/><param name="width" value="120"/><param name="label" value="Home"/><param name="click" value="ActivateWindow(Home)"/><param name="leftid" value="8002"/><param name="rightid" value="8008"/></include>
+    <include content="NavButton"><param name="id" value="8008"/><param name="left" value="748"/><param name="width" value="160"/><param name="label" value="For You"/><param name="click" value="ActivateWindow(Videos,plugin://skin.lumen/?mode=foryou,return)"/><param name="leftid" value="8001"/><param name="rightid" value="8009"/></include>
+    <include content="NavButton"><param name="id" value="8009"/><param name="left" value="924"/><param name="width" value="180"/><param name="label" value="Calendar"/><param name="click" value="RunScript(skin.lumen,calendar)"/><param name="leftid" value="8008"/><param name="rightid" value="8005"/></include>
+    <control type="button" id="8005">
+      <left>1774</left><top>64</top><width>58</width><height>58</height>
+      <font>font26</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <label>$INFO[Window(Home).Property(Silo.Initial)]</label>
+      <textcolor>FFEDEDED</textcolor>
+      <focusedcolor>FF111111</focusedcolor>
+      <texturefocus colordiffuse="FFEDEDED">circle.png</texturefocus>
+      <texturenofocus colordiffuse="24FFFFFF">circle.png</texturenofocus>
+      <onclick>RunScript(skin.lumen,account)</onclick>
+      <onleft>8009</onleft>
+      <onright>8002</onright>
+      <ondown>6000</ondown>
+    </control>
+  </controls>
+</window>
