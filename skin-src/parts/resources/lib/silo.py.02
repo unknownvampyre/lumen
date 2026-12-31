@@ -1,4 +1,30 @@
-items") or []:
+"items") or [])) if item]
+
+
+def libraries():
+    data = request("GET", "/api/v2/libraries")
+    return data.get("items") or []
+
+
+def detail(content_id):
+    return request("GET", "/api/v2/catalog/items/%s?%s" % (urllib.parse.quote(content_id), artwork_query()))
+
+
+def seasons(series_id):
+    data = request("GET", "/api/v2/catalog/series/%s/seasons?poster_width=480" % urllib.parse.quote(series_id))
+    return data.get("items") or []
+
+
+def episodes(series_id, number):
+    data = request(
+        "GET",
+        "/api/v2/catalog/series/%s/seasons/%s/episodes?still_width=640&poster_width=480" % (
+            urllib.parse.quote(str(series_id)),
+            int(number),
+        ),
+    )
+    found = []
+    for raw in data.get("items") or []:
         raw = dict(raw)
         raw["type"] = "episode"
         raw["series_id"] = series_id
@@ -163,22 +189,4 @@ def item_progress(content_id):
 
 
 def hide_continue(content_id, updated_at=""):
-    quoted = urllib.parse.quote(str(content_id))
-    if updated_at:
-        request("PUT", "/api/v2/home/dismissals/continue_watching/" + quoted, {"progress_updated_at": updated_at})
-        return
-    request("DELETE", "/api/v2/progress/%s/position" % quoted)
-
-
-def box_sets(query):
-    text = (query or "").strip()
-    if not text:
-        return []
-    data = request("GET", "/api/v2/catalog/box-sets?limit=20&q=" + urllib.parse.quote(text))
-    found = []
-    for raw in data.get("items") or []:
-        if raw.get("id") is None or not raw.get("library_id"):
-            continue
-        years = ""
-        if raw.get("first_year") and raw.get("last_year") and raw.get("first_year") != raw.get("last_year"):
-            years = "%s–%s" % 
+    quoted = u

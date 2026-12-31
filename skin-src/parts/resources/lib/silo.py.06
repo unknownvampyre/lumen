@@ -1,0 +1,24 @@
+se
+    try:
+        choose_profile(profile, pin)
+    except SiloError as err:
+        dialog.ok("Lumen", str(err))
+        return False
+    return True
+
+
+def logout():
+    if not session().get("access"):
+        return
+    try:
+        request("POST", "/api/v2/auth/logout")
+    except SiloError:
+        pass
+
+
+def ensure_session():
+    if signed_in():
+        return True
+    if session().get("access"):
+        return interactive_profile()
+    return interactive_login()

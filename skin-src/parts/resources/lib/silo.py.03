@@ -1,4 +1,22 @@
-(raw["first_year"], raw["last_year"])
+rllib.parse.quote(str(content_id))
+    if updated_at:
+        request("PUT", "/api/v2/home/dismissals/continue_watching/" + quoted, {"progress_updated_at": updated_at})
+        return
+    request("DELETE", "/api/v2/progress/%s/position" % quoted)
+
+
+def box_sets(query):
+    text = (query or "").strip()
+    if not text:
+        return []
+    data = request("GET", "/api/v2/catalog/box-sets?limit=20&q=" + urllib.parse.quote(text))
+    found = []
+    for raw in data.get("items") or []:
+        if raw.get("id") is None or not raw.get("library_id"):
+            continue
+        years = ""
+        if raw.get("first_year") and raw.get("last_year") and raw.get("first_year") != raw.get("last_year"):
+            years = "%s–%s" % (raw["first_year"], raw["last_year"])
         elif raw.get("first_year"):
             years = str(raw["first_year"])
         count = raw.get("movie_count") or 0
@@ -24,7 +42,7 @@
             "watchlist": False,
             "progress_at": "",
             "badges": ("%s movies" % count) if count else "Box set",
-            "meta": "  ·  ".join(part for part in (years, ("%s movies" % count) if count else "") if part),
+            "meta": " · ".join(part for part in (years, ("%s movies" % count) if count else "") if part),
             "genres": [],
             "rating": "",
             "score": 0,
@@ -139,26 +157,4 @@ def presentation(version, audio_index=None):
         bits.append("%s.%s" % (channels - 1, 1) if channels > 2 else "%s ch" % channels)
     if res:
         bits.append(res)
-    return logos[:5], "   ·   ".join(bits)
-
-
-def version_label(version, index):
-    video = (version.get("video_tracks") or [{}])[0]
-    audio = (version.get("audio_tracks") or [{}])[0]
-    bits = []
-    if version.get("resolution"):
-        bits.append(version["resolution"])
-    if video.get("dv_profile"):
-        bits.append("DV P%s" % video["dv_profile"])
-    elif version.get("hdr"):
-        bits.append("HDR")
-    if video.get("codec"):
-        bits.append(str(video["codec"]).upper())
-    codec = audio.get("codec") or version.get("codec_audio") or ""
-    channels = audio.get("channels")
-    layout = audio.get("layout") or ""
-    if codec:
-        label = str(codec).upper()
-        if channels:
-            label += " %s" % channels
-      
+    return logos[:5], " 

@@ -55,6 +55,7 @@ def _item(entry, playable=False):
         tag.setEpisode(int(entry["episode"]))
     li.setProperty("silo_id", entry.get("id") or "")
     li.setProperty("meta", entry.get("meta") or "")
+    li.setProperty("hero", entry.get("hero") or entry.get("meta") or "")
     li.setProperty("badge", entry.get("badges") or "")
     li.setProperty("IsPlayable", "true" if playable else "false")
     return li

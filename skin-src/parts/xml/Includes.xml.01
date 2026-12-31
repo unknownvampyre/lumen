@@ -1,5 +1,5 @@
-em.Property(meta)]</value>
-    <value>$INFO[Container(9001).ListItem.Property(meta)]</value>
+em.Property(hero)]</value>
+    <value>$INFO[Container(9001).ListItem.Property(hero)]</value>
   </variable>
   <variable name="HeroPlot">
     <value condition="Control.HasFocus(9001)">$INFO[Container(9001).ListItem.Plot]</value>
@@ -102,11 +102,11 @@ em.Property(meta)]</value>
             <visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
           </control>
           <control type="label">
-            <left>0</left><top>274</top><width>176</width><height>26</height>
+            <left>0</left><top>274</top><width>176</width><height>24</height>
             <font>font20</font><textcolor>73EDEDED</textcolor><align>center</align>
+            <scroll>false</scroll>
             <label>$INFO[ListItem.Label]</label>
           </control>
           <control type="label">
             <left>0</left><top>300</top><width>176</width><height>22</height>
-            <font>font13</font><textcolor>52EDEDED</textcolor><align>center</align>
-            <
+            <font>font13</font><textcolor>52EDEDED</textcolor>

@@ -7,6 +7,22 @@ def artwork_query():
     return "poster_width=480&backdrop_width=1280&logo_width=640&still_width=640"
 
 
+def _hidden_text(value):
+    text = str(value or "").lower()
+    return any(word in text for word in ("music", "album", "audiobook", "podcast", "song"))
+
+
+def _join(*parts):
+    found = []
+    for part in parts:
+        if part in (None, "", 0, "0"):
+            continue
+        text = str(part).strip()
+        if text and text not in ("0", "None"):
+            found.append(text)
+    return " · ".join(found)
+
+
 def home():
     layout = request("GET", "/api/v2/home/layout?include_items=4&item_limit=18&" + artwork_query())
     sections = layout.get("sections") or []
@@ -21,10 +37,12 @@ def home():
             except SiloError:
                 full = {"items": []}
         items = [card(item) for item in (full.get("items") or [])]
-        items = [item for item in items if item]
+        items = [item for item in items if item and not _hidden_text(item.get("type"))]
         if not items:
             continue
         kind = (section.get("section_type") or "") + " " + (section.get("title") or "")
+        if _hidden_text(kind):
+            continue
         episodes = sum(1 for item in items if item.get("type") == "episode")
         rows.append({
             "id": sid,
@@ -68,31 +86,35 @@ def card(item):
         # The TV app uses the episode still, not the series poster, on continue and episode rows.
         poster = still or poster
         fanart = still or fanart
-    meta_bits = []
-    if score:
-        meta_bits.append("%.1f" % score)
-    if item.get("series_title") and kind == "episode":
-        meta_bits.append(item["series_title"])
-    if item.get("season_number") is not None and item.get("episode_number") is not None:
-        meta_bits.append("S%s E%s" % (item["season_number"], item["episode_number"]))
-    if item.get("year"):
-        meta_bits.append(str(item["year"]))
-    if item.get("content_rating"):
-        meta_bits.append(item["content_rating"])
     genres = item.get("genres") or []
-    if genres:
-        meta_bits.append(genres[0])
+    score_text = "%.1f" % score if score else ""
+    genre = genres[0] if genres else ""
+    year = item.get("year") or 0
+    rating = item.get("content_rating") or ""
+    show = item.get("series_title") or ""
+    episode_title = item.get("title") or "Untitled"
+    code = ""
+    if item.get("season_number") is not None and item.get("episode_number") is not None:
+        code = "S%s E%s" % (item["season_number"], item["episode_number"])
+    if kind == "episode" and show:
+        label = show
+        short = _join(code, episode_title)
+        hero = _join(code, episode_title, year, rating, score_text)
+    else:
+        label = episode_title
+        short = _join(year, score_text) if kind != "episode" else _join(code)
+        hero = _join(rating, year, genre, code, score_text)
     return {
         "id": content_id,
         "play_id": item.get("play_content_id") or content_id,
         "type": kind,
-        "title": item.get("title") or "Untitled",
-        "series": item.get("series_title") or "",
+        "title": label,
+        "series": show,
         "series_id": item.get("series_id") or "",
         "season": item.get("season_number"),
         "episode": item.get("episode_number"),
         "episode_end": item.get("episode_number_end"),
-        "year": item.get("year") or 0,
+        "year": year,
         "plot": item.get("overview") or "",
         "poster": poster,
         "still": still,
@@ -106,20 +128,23 @@ def card(item):
         "progress_at": item.get("progress_updated_at") or "",
         "last_file_id": user.get("last_file_id") or "",
         "badges": badges,
-        "meta": "  ·  ".join(meta_bits),
+        "meta": short,
+        "hero": hero,
         "genres": genres,
-        "rating": item.get("content_rating") or "",
+        "rating": rating,
         "score": score,
     }
 
 
 def search(query):
     data = request("POST", "/api/v2/catalog/query", {"q": query, "limit": 40, "skip_total": True})
-    return [item for item in (card(row) for row in (data.get("items") or [])) if item]
+    return [item for item in (card(row) for row in (data.get("items") or [])) if item and not _hidden_text(item.get("type"))]
 
 
 def browse(kind):
     kind = {"movies": "movie", "shows": "series", "audiobooks": "audiobook", "music": "audiobook"}.get(kind, kind)
+    if _hidden_text(kind):
+        return []
     data = request("POST", "/api/v2/catalog/query", {
         "type": kind,
         "limit": 80,
@@ -127,30 +152,4 @@ def browse(kind):
         "order": "asc",
         "skip_total": True,
     })
-    return [item for item in (card(row) for row in (data.get("items") or [])) if item]
-
-
-def libraries():
-    data = request("GET", "/api/v2/libraries")
-    return data.get("items") or []
-
-
-def detail(content_id):
-    return request("GET", "/api/v2/catalog/items/%s?%s" % (urllib.parse.quote(content_id), artwork_query()))
-
-
-def seasons(series_id):
-    data = request("GET", "/api/v2/catalog/series/%s/seasons?poster_width=480" % urllib.parse.quote(series_id))
-    return data.get("items") or []
-
-
-def episodes(series_id, number):
-    data = request(
-        "GET",
-        "/api/v2/catalog/series/%s/seasons/%s/episodes?still_width=640&poster_width=480" % (
-            urllib.parse.quote(str(series_id)),
-            int(number),
-        ),
-    )
-    found = []
-    for raw in data.get("
+    return [item for item in (card(row) for row in (data.get(

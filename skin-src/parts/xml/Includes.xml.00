@@ -62,15 +62,15 @@
     <value>$INFO[Container(9001).ListItem.Label]</value>
   </variable>
   <variable name="HeroMeta">
-    <value condition="Control.HasFocus(9001)">$INFO[Container(9001).ListItem.Property(meta)]</value>
-    <value condition="Control.HasFocus(9002)">$INFO[Container(9002).ListItem.Property(meta)]</value>
-    <value condition="Control.HasFocus(9003)">$INFO[Container(9003).ListItem.Property(meta)]</value>
-    <value condition="Control.HasFocus(9004)">$INFO[Container(9004).ListItem.Property(meta)]</value>
-    <value condition="Control.HasFocus(9005)">$INFO[Container(9005).ListItem.Property(meta)]</value>
-    <value condition="Control.HasFocus(9006)">$INFO[Container(9006).ListItem.Property(meta)]</value>
-    <value condition="Control.HasFocus(9007)">$INFO[Container(9007).ListItem.Property(meta)]</value>
-    <value condition="Control.HasFocus(9008)">$INFO[Container(9008).ListItem.Property(meta)]</value>
-    <value condition="Control.HasFocus(9009)">$INFO[Container(9009).ListItem.Property(meta)]</value>
-    <value condition="Control.HasFocus(9010)">$INFO[Container(9010).ListItem.Property(meta)]</value>
-    <value condition="Control.HasFocus(9011)">$INFO[Container(9011).ListItem.Property(meta)]</value>
+    <value condition="Control.HasFocus(9001)">$INFO[Container(9001).ListItem.Property(hero)]</value>
+    <value condition="Control.HasFocus(9002)">$INFO[Container(9002).ListItem.Property(hero)]</value>
+    <value condition="Control.HasFocus(9003)">$INFO[Container(9003).ListItem.Property(hero)]</value>
+    <value condition="Control.HasFocus(9004)">$INFO[Container(9004).ListItem.Property(hero)]</value>
+    <value condition="Control.HasFocus(9005)">$INFO[Container(9005).ListItem.Property(hero)]</value>
+    <value condition="Control.HasFocus(9006)">$INFO[Container(9006).ListItem.Property(hero)]</value>
+    <value condition="Control.HasFocus(9007)">$INFO[Container(9007).ListItem.Property(hero)]</value>
+    <value condition="Control.HasFocus(9008)">$INFO[Container(9008).ListItem.Property(hero)]</value>
+    <value condition="Control.HasFocus(9009)">$INFO[Container(9009).ListItem.Property(hero)]</value>
+    <value condition="Control.HasFocus(9010)">$INFO[Container(9010).ListItem.Property(hero)]</value>
+    <value condition="Control.HasFocus(9011)">$INFO[Container(9011).ListItem.Property(hero)]</value>
     <value condition="Control.HasFocus(9012)">$INFO[Container(9012).ListIt

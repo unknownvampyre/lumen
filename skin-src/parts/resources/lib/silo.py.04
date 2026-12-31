@@ -1,4 +1,26 @@
-  if layout:
+  ·   ".join(bits)
+
+
+def version_label(version, index):
+    video = (version.get("video_tracks") or [{}])[0]
+    audio = (version.get("audio_tracks") or [{}])[0]
+    bits = []
+    if version.get("resolution"):
+        bits.append(version["resolution"])
+    if video.get("dv_profile"):
+        bits.append("DV P%s" % video["dv_profile"])
+    elif version.get("hdr"):
+        bits.append("HDR")
+    if video.get("codec"):
+        bits.append(str(video["codec"]).upper())
+    codec = audio.get("codec") or version.get("codec_audio") or ""
+    channels = audio.get("channels")
+    layout = audio.get("layout") or ""
+    if codec:
+        label = str(codec).upper()
+        if channels:
+            label += " %s" % channels
+        if layout:
             label += " " + layout
         bits.append(label)
     edition = version.get("edition_raw") or version.get("edition_key")
@@ -154,25 +176,4 @@ def start_playback(file_id, start_position=0, audio_index=None, subtitle_index=N
     install = _installation()
     if not install:
         raise SiloError("The server did not accept this device for playback.")
-    off = _delivery(False)
-    body = {
-        "installation_id": install,
-        "protocol_version": 3,
-        "client_features": [
-            "playback_plan_v3",
-            "header_authenticated_media_v1",
-            "embedded_subtitles_v1",
-            "layout_aware_passthrough",
-            "client_video_transformations_v1",
-            "device_quirks_v1",
-        ],
-        "file_id": str(file_id),
-        "profile_id": session().get("profile"),
-        "playback_attempt_id": str(uuid.uuid4()),
-        "quality_preference": "auto",
-        "subtitle_fidelity_preference": "preserve",
-        "allow_alternate_versions": False,
-        "progress_persistence": "server",
-        "metered": False,
-        "client_capabilities": {
-      
+    off = _delivery(False

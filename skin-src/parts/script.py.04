@@ -54,6 +54,10 @@ def libraries():
     labels = []
     actions = []
     for lib in found:
+        media = str(lib.get("type") or "").lower()
+        name = str(lib.get("name") or "").lower()
+        if silo._hidden_text(media) or silo._hidden_text(name):
+            continue
         if lib.get("enabled") is False:
             continue
         labels.append(lib.get("name") or lib.get("type") or "Library")

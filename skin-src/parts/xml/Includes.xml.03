@@ -1,11 +1,18 @@
-abel">
-              <left>0</left><top>210</top><width>360</width><height>26</height>
+bg>
+              <lefttexture></lefttexture>
+              <midtexture colordiffuse="FFEDEDED">white.png</midtexture>
+              <righttexture></righttexture>
+            </control>
+            <control type="label">
+              <left>0</left><top>204</top><width>360</width><height>30</height>
               <font>font24b</font><textcolor>FFEDEDED</textcolor>
+              <scroll>false</scroll>
               <label>$INFO[ListItem.Label]</label>
             </control>
             <control type="label">
-              <left>0</left><top>236</top><width>360</width><height>22</height>
+              <left>0</left><top>236</top><width>360</width><height>24</height>
               <font>font13</font><textcolor>EBEDEDED</textcolor>
+              <scroll>false</scroll>
               <label>$VAR[SecondLine]</label>
             </control>
           </control>

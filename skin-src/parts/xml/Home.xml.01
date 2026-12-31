@@ -1,4 +1,4 @@
-h><height>58</height>
+eft>546</left><top>64</top><width>58</width><height>58</height>
       <texturefocus colordiffuse="FF111111">search.png</texturefocus>
       <texturenofocus colordiffuse="99EDEDED">search.png</texturenofocus>
       <onclick>RunScript(skin.lumen,search)</onclick>
