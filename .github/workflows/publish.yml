@@ -1,11 +1,10 @@
 name: Publish Kodi packages
 on:
+  workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore:
-      - "repo/**"
-      - "install-pack.zip"
-  workflow_dispatch:
+    paths:
+      - skin-src/READY
 permissions:
   contents: write
 jobs:
