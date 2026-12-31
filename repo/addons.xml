@@ -1,6 +1,6 @@
 <addons>
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="1.5.3" name="Lumen" provider-name="Lumen">
+<addon id="skin.lumen" version="1.5.4" name="Lumen" provider-name="Lumen">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
     <import addon="xbmc.python" version="3.0.0"/>
