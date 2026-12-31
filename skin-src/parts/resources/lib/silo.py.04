@@ -1,4 +1,10 @@
-e = version.get("file_size") or 0
+  if layout:
+            label += " " + layout
+        bits.append(label)
+    edition = version.get("edition_raw") or version.get("edition_key")
+    if edition:
+        bits.append(str(edition))
+    size = version.get("file_size") or 0
     if size:
         bits.append("%.1f GB" % (size / 1e9))
     return "Version %s · %s" % (index + 1, " · ".join(bits) or version.get("file_name") or "File")
@@ -169,7 +175,4 @@ def start_playback(file_id, start_position=0, audio_index=None, subtitle_index=N
         "progress_persistence": "server",
         "metered": False,
         "client_capabilities": {
-            "video_evidence": "declared",
-            "audio_evidence": "exact",
-            "codecs_video": ["hevc", "h264", "av1", "vp9", "mpeg2video", "mpeg4", "vc1"],
-            "codecs_video_hardware": 
+      

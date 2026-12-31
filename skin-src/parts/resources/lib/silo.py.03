@@ -84,15 +84,23 @@ def presentation(version, audio_index=None):
         logos.append("logos/imax.png")
         bits.append("IMAX")
     codec = str(audio.get("codec") or version.get("codec_audio") or "").lower()
-    layout = str(audio.get("layout") or "")
+    described = " ".join(
+        str(audio.get(key) or "")
+        for key in ("codec", "layout", "profile", "title")
+    ).lower()
     try:
         channels = int(audio.get("channels") or 0)
     except (TypeError, ValueError):
         channels = 0
-    atmos = "atmos" in layout.lower() or "atmos" in codec or "joc" in codec
+    atmos = "atmos" in described or "joc" in described
     if atmos:
         logos.append("logos/dolby-atmos.png")
-        bits.append("TrueHD Atmos" if "truehd" in codec else "Dolby Atmos")
+        if "truehd" in codec:
+            bits.append("TrueHD Atmos")
+        elif "eac3" in codec:
+            bits.append("Dolby Digital Plus Atmos")
+        else:
+            bits.append("Dolby Atmos")
     elif "truehd" in codec:
         logos.append("logos/dolby-truehd.png")
         bits.append("Dolby TrueHD")
@@ -102,13 +110,13 @@ def presentation(version, audio_index=None):
     elif "ac3" in codec or codec == "ac-3":
         logos.append("logos/dolby-digital.png")
         bits.append("Dolby Digital")
-    elif "dts" in codec:
-        if "x" in codec or "dts:x" in layout.lower() or "dts-x" in layout.lower():
+    elif "dts" in codec or "dts" in described:
+        if any(token in described for token in ("dts:x", "dts-x", "dts x")):
             logos.append("logos/dts-x.png")
             bits.append("DTS:X")
-        elif any(token in codec for token in ("hd", "ma", "xll")) or channels >= 7:
+        elif any(token in described for token in ("dts-hd", "dtshd", "dts hd", "master audio", "xll")) or channels >= 7:
             logos.append("logos/dts-hd.png")
-            bits.append("DTS-HD MA" if "ma" in codec or channels >= 7 else "DTS-HD")
+            bits.append("DTS-HD MA")
         else:
             logos.append("logos/dts.png")
             bits.append("DTS")
@@ -153,10 +161,4 @@ def version_label(version, index):
         label = str(codec).upper()
         if channels:
             label += " %s" % channels
-        if layout:
-            label += " " + layout
-        bits.append(label)
-    edition = version.get("edition_raw") or version.get("edition_key")
-    if edition:
-        bits.append(str(edition))
-    siz
+      

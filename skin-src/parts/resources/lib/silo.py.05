@@ -1,4 +1,7 @@
-["hevc", "h264", "av1", "vp9", "mpeg2video"],
+      "video_evidence": "declared",
+            "audio_evidence": "exact",
+            "codecs_video": ["hevc", "h264", "av1", "vp9", "mpeg2video", "mpeg4", "vc1"],
+            "codecs_video_hardware": ["hevc", "h264", "av1", "vp9", "mpeg2video"],
             "codecs_audio": list(_AUDIO),
             "containers": list(_CONTAINERS),
             "hdr": True,
@@ -9,7 +12,7 @@
         "client_playback_context": {
             "protocol_version": 3,
             "form_factor": "tv",
-            "app_version": "1.4.0",
+            "app_version": "1.5.2",
             "device": {"manufacturer": "Ugoos", "model": "AM6B+", "platform": "coreelec", "os_version": "21"},
             "output": {
                 "sink_type": "hdmi",
