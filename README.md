@@ -6,19 +6,18 @@ Repo: https://github.com/unknownvampyre/lumen
 
 ## Install on the box
 
-The file Kodi can browse is:
+Do not add `install-pack.zip` as a source. It is a zip packed inside another zip, so Kodi opens it and then installs nothing. No error.
 
-`https://unknownvampyre.github.io/lumen/`
+Download these two files and put them on a USB stick, or in the box Downloads folder:
 
-Do not add `install-pack.zip` as a source. That file is a zip inside a zip, and Kodi opens it and then installs nothing.
+- https://github.com/unknownvampyre/lumen/raw/main/docs/repository.lumen-1.0.0.zip
+- https://github.com/unknownvampyre/lumen/raw/main/docs/skin.lumen-1.5.7.zip
 
 1. Settings → System → Add-ons → turn **Unknown sources** on.
-2. Settings → File manager → Add source.
-3. Paste `https://unknownvampyre.github.io/lumen/` and name it Lumen. Keep the slash at the end.
-4. Settings → Add-ons → **Install from zip file** → Lumen → `repository.lumen-1.0.0.zip`. Wait for the "installed" note.
-5. Install from zip file again → Lumen → `skin.lumen-1.5.7.zip`.
-6. Settings → Interface → Skin → Lumen.
-7. Sign in on the TV and choose Fam. Do not change player or passthrough settings.
+2. Settings → Add-ons → **Install from zip file** → `repository.lumen-1.0.0.zip`. Wait for the installed note.
+3. Install from zip file again → `skin.lumen-1.5.7.zip`.
+4. Settings → Interface → Skin → Lumen.
+5. Sign in on the TV and choose Fam. Do not change player or passthrough settings.
 
 Use Install from zip file. Pressing OK on a zip in File manager does not install it.
 
