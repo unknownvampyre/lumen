@@ -1,4 +1,40 @@
-intro"), ("recap", "Skip recap"), ("credits", "Skip credits")):
+ame. The server drops a silent session after 45 seconds,
+        # so keep telling it this play is still opening.
+        if not self.session_id:
+            if not pending:
+                self.report_ticks = 0
+                return
+            self.report_ticks = getattr(self, "report_ticks", 0) + 1
+            if self.report_ticks > 240:
+                silo.stop(pending, 0, False, max(1, self.sequence))
+                if silo.load_json("playback.json", {}).get("session_id") == pending:
+                    silo.save_json("playback.json", {})
+                self.report_ticks = 0
+                return
+            if self.report_ticks % 10 == 1:
+                try:
+                    silo.progress(pending, 0, True, max(1, self.sequence))
+                    self.sequence += 1
+                except silo.SiloError:
+                    pass
+            return
+        if not self.isPlaying():
+            return
+        paused = xbmc.getCondVisibility("Player.Paused")
+        if paused:
+            return
+        try:
+            self.last_time = self.getTime()
+        except Exception:
+            pass
+        self.report_ticks = getattr(self, "report_ticks", 0) + 1
+        if self.report_ticks == 1 or self.report_ticks % 10 == 0:
+            self._report(bool(paused))
+        now = self.last_time
+        window = xbmcgui.Window(10000)
+        label = ""
+        target = ""
+        for name, ends in (("intro", "Skip intro"), ("recap", "Skip recap"), ("credits", "Skip credits")):
             span = self.marks.get(name)
             if not span:
                 continue

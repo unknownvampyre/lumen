@@ -36,7 +36,7 @@ abel>Subtitles</label>
       <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
       <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
       <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
-      <onclick>PlayerControl(Stop)</onclick>
+      <onclick>RunScript(skin.lumen,stop)</onclick>
       <onleft condition="!String.IsEmpty(Window(Home).Property(UpNext.Label))">703</onleft>
       <onleft>702</onleft>
       <onright>700</onright><onup>401</onup>

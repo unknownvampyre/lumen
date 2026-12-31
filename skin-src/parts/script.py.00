@@ -104,6 +104,7 @@ def _play(entry, file_id, start_at, audio_index=None, subtitle_index=None, versi
         "next_label": ("S%s E%s" % (nxt.get("season"), nxt.get("episode"))) if nxt else "",
         "logos": logos,
         "line": line,
+        "resume": float(start_at or 0),
     })
     _paint(logos, line)
     li = xbmcgui.ListItem(label=entry.get("title") or "Silo", path=plan["url"])
@@ -156,7 +157,4 @@ def _episode_label(ep):
         mark = "  ·  Watched"
     elif (ep.get("position") or 0) > 20:
         mark = "  ·  Resume %s" % _clock(ep.get("position"))
-    return "E%s   %s%s" % (number, ep.get("title") or "Episode", mark)
-
-
-def _focus_episode(e
+    return "E%s   %s%s" % (number, ep.get("title") or

@@ -10,7 +10,7 @@ bg>
               <label>$INFO[ListItem.Label]</label>
             </control>
             <control type="label">
-              <left>0</left><top>236</top><width>360</width><height>24</height>
+              <left>0</left><top>238</top><width>360</width><height>24</height>
               <font>font13</font><textcolor>EBEDEDED</textcolor>
               <scroll>false</scroll>
               <label>$VAR[SecondLine]</label>

@@ -8,17 +8,17 @@
       <texture>fade-up.png</texture>
     </control>
     <control type="label">
-      <left>160</left><top>700</top><width>1400</width><height>28</height>
+      <left>160</left><top>676</top><width>1400</width><height>26</height>
       <font>font20</font><textcolor>A6EDEDED</textcolor>
       <label>$INFO[VideoPlayer.TVShowTitle]$INFO[VideoPlayer.Season,  ·  S,]$INFO[VideoPlayer.Episode, E,]</label>
     </control>
     <control type="label">
-      <left>160</left><top>732</top><width>1500</width><height>48</height>
+      <left>160</left><top>706</top><width>1500</width><height>44</height>
       <font>font36</font><textcolor>FFEDEDED</textcolor>
       <label>$INFO[Player.Title]</label>
     </control>
     <control type="group">
-      <left>160</left><top>786</top><width>1200</width><height>36</height>
+      <left>160</left><top>756</top><width>1600</width><height>32</height>
       <control type="image">
         <left>0</left><top>2</top><width>96</width><height>28</height>
         <aspectratio>keep</aspectratio>
@@ -51,12 +51,12 @@
       </control>
     </control>
     <control type="label">
-      <left>720</left><top>786</top><width>1040</width><height>32</height>
+      <left>160</left><top>792</top><width>1540</width><height>28</height>
       <font>font20</font><textcolor>C8EDEDED</textcolor>
       <label>$INFO[Window(Home).Property(Play.Line)]</label>
     </control>
     <control type="button" id="705">
-      <left>160</left><top>640</top><width>320</width><height>66</height>
+      <left>160</left><top>600</top><width>320</width><height>64</height>
       <font>font24b</font><align>center</align><aligny>center</aligny>
       <label>$INFO[Window(Home).Property(Skip.Label)]</label>
       <visible>!String.IsEmpty(Window(Home).Property(Skip.Label))</visible>
@@ -67,7 +67,7 @@
       <onleft>700</onleft><onright>706</onright><ondown>401</ondown>
     </control>
     <control type="button" id="706">
-      <left>500</left><top>640</top><width>280</width><height>66</height>
+      <left>500</left><top>600</top><width>280</width><height>64</height>
       <font>font24</font><align>center</align><aligny>center</aligny>
       <label>Keep watching</label>
       <visible>!String.IsEmpty(Window(Home).Property(UpNext.Label)) + String.IsEmpty(Window(Home).Property(UpNext.Hold))</visible>
@@ -78,7 +78,7 @@
       <onleft>705</onleft><onright>703</onright><ondown>401</ondown>
     </control>
     <control type="slider" id="401">
-      <left>160</left><top>830</top><width>1600</width><height>16</height>
+      <left>160</left><top>832</top><width>1600</width><height>16</height>
       <info>Player.Progress</info>
       <action>seek</action>
       <texturesliderbar colordiffuse="3DFFFFFF">white.png</texturesliderbar>
@@ -90,12 +90,12 @@
       <ondown>700</ondown>
     </control>
     <control type="label">
-      <left>160</left><top>854</top><width>300</width><height>32</height>
+      <left>160</left><top>856</top><width>300</width><height>30</height>
       <font>font24b</font><textcolor>FFEDEDED</textcolor>
       <label>$INFO[Player.Time]</label>
     </control>
     <control type="label">
-      <left>1460</left><top>854</top><width>300</width><height>32</height>
+      <left>1460</left><top>856</top><width>300</width><height>30</height>
       <font>font24b</font><textcolor>FFEDEDED</textcolor><align>right</align>
       <label>$INFO[Player.Duration]</label>
     </control>

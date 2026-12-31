@@ -77,7 +77,7 @@ def _headers(sess, extra=None):
         "X-Silo-Device-Platform": "coreelec",
         "X-Silo-Client": "lumen",
         "X-Silo-Client-Family": "tv",
-        "X-Silo-Client-Version": "1.5.5",
+        "X-Silo-Client-Version": "1.5.6",
     }
     token = sess.get("access")
     if token:

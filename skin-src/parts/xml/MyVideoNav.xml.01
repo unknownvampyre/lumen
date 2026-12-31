@@ -1,3 +1,7 @@
-trol>
+t</align>
+          <label>$VAR[SecondLine]</label>
+        </control>
+      </focusedlayout>
+    </control>
   </controls>
 </window>

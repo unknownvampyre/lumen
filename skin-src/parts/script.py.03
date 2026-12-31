@@ -1,4 +1,4 @@
-_id") or state.get("series_id") or ""
+try.get("series_id") or item.get("series_id") or state.get("series_id") or ""
     if entry.get("season") is None:
         entry["season"] = item.get("season_number")
     if entry.get("episode") is None:
@@ -65,6 +65,11 @@ def _seek_by(player, seconds):
     _show_transport("401")
 
 
+def stop_playback():
+    _home_window().setProperty("Lumen.Stop", "1")
+    xbmc.executebuiltin("PlayerControl(Stop)")
+
+
 def remote(cmd):
     player = xbmc.Player()
     window = _home_window()
@@ -104,7 +109,7 @@ def remote(cmd):
     if cmd == "back":
         # One Back reveals the controls. The next Back, while they are up, leaves the file.
         if osd:
-            xbmc.executebuiltin("PlayerControl(Stop)")
+            stop_playback()
         else:
             _show_transport(_transport_focus())
 
@@ -164,7 +169,4 @@ def hold():
 
 
 def sets():
-    query = xbmcgui.Dialog().input("Box sets", type=xbmcgui.INPUT_ALPHANUM)
-    if not query:
-        return
-    if not silo.ensure_session():
+    query

@@ -108,5 +108,5 @@ em.Property(hero)]</value>
             <label>$INFO[ListItem.Label]</label>
           </control>
           <control type="label">
-            <left>0</left><top>300</top><width>176</width><height>22</height>
+            <left>0</left><top>304</top><width>176</width><height>22</height>
             <font>font13</font><textcolor>52EDEDED</textcolor>

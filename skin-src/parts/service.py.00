@@ -1,4 +1,5 @@
 import sys
+import time
 
 import xbmc
 import xbmcgui
@@ -30,7 +31,7 @@ class Playback(xbmc.Player):
         self.up_armed = ""
         self.up_ticks = 0
         self.report_ticks = 0
-        self.last_time = 0
+        self.last_time = float(state.get("resume") or 0)
         state = silo.load_json("playback.json", {})
         window = xbmcgui.Window(10000)
         window.setProperty("UpNext.Hold", "")
@@ -41,7 +42,43 @@ class Playback(xbmc.Player):
         self._report(False)
 
     def onPlayBackPaused(self):
+        # One paused report, then silence. Checking in the whole time makes
+        # the server apply its short pause limit, about 15 minutes. Silence
+        # keeps the same file for about 30. Resume opens it again after that.
         self._report(True)
+
+    def onPlayBackResumed(self):
+        self._resume()
+
+    def onPlayBackSeek(self, time, seekOffset):
+        try:
+            self.last_time = float(time)
+        except (TypeError, ValueError):
+            pass
+
+    def onPlayBackError(self):
+        window = xbmcgui.Window(10000)
+        if window.getProperty("Lumen.Stop") == "1":
+            return
+        self._reopen()
+
+    def _resume(self):
+        if not self.session_id:
+            self._reopen()
+            return
+        position = self.last_time
+        if self.isPlaying():
+            try:
+                position = self.getTime()
+                self.last_time = position
+            except Exception:
+                position = self.last_time
+        try:
+            silo.progress(self.session_id, position, False, self.sequence)
+            self.sequence += 1
+        except silo.SiloError as err:
+            if getattr(err, "code", 0) in (404, 410):
+                self._reopen()
 
     def onPlayBackStopped(self):
         self._finish()
@@ -84,6 +121,7 @@ class Playback(xbmc.Player):
         window.setProperty("UpNext.Hold", "")
         window.setProperty("UpNext.Seconds", "")
         window.setProperty("Play.Line", "")
+        window.setProperty("Lumen.Stop", "")
         for index in range(5):
             window.setProperty("Play.Logo%s" % (index + 1), "")
         silo.stop(sid, position, False, sequence)
@@ -95,6 +133,8 @@ class Playback(xbmc.Player):
 
     def _reopen(self):
         if getattr(self, "_reopening", False):
+            return
+        if time.time() - getattr(self, "_reopened_at", 0) < 8:
             return
         self._reopening = True
         try:
@@ -116,6 +156,7 @@ class Playback(xbmc.Player):
                 "poster": state.get("poster") or "",
             }
             script._play(entry, file_id, self.last_time or 0)
+            self._reopened_at = time.time()
         except Exception:
             pass
         finally:
@@ -125,38 +166,4 @@ class Playback(xbmc.Player):
         state = silo.load_json("playback.json", {})
         pending = state.get("session_id") or ""
         # Kodi can spend minutes opening a Dolby Vision / TrueHD file before
-        # the first frame. The server drops a silent session after 45 seconds,
-        # so keep telling it this play is still opening.
-        if not self.session_id:
-            if not pending:
-                self.report_ticks = 0
-                return
-            self.report_ticks = getattr(self, "report_ticks", 0) + 1
-            if self.report_ticks > 240:
-                silo.stop(pending, 0, False, max(1, self.sequence))
-                if silo.load_json("playback.json", {}).get("session_id") == pending:
-                    silo.save_json("playback.json", {})
-                self.report_ticks = 0
-                return
-            if self.report_ticks % 10 == 1:
-                try:
-                    silo.progress(pending, 0, True, max(1, self.sequence))
-                    self.sequence += 1
-                except silo.SiloError:
-                    pass
-            return
-        if not self.isPlaying():
-            return
-        paused = xbmc.getCondVisibility("Player.Paused")
-        try:
-            self.last_time = self.getTime()
-        except Exception:
-            pass
-        self.report_ticks = getattr(self, "report_ticks", 0) + 1
-        if self.report_ticks == 1 or self.report_ticks % 10 == 0:
-            self._report(bool(paused))
-        now = self.last_time
-        window = xbmcgui.Window(10000)
-        label = ""
-        target = ""
-        for name, ends in (("intro", "Skip 
+        # the first fr

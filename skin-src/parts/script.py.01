@@ -1,4 +1,7 @@
-ps):
+ "Episode", mark)
+
+
+def _focus_episode(eps):
     for index, ep in enumerate(eps):
         if (ep.get("position") or 0) > 20 and not ep.get("played"):
             return index
@@ -171,4 +174,4 @@ def open_item(content_id):
         if series_id and number is not None:
             _pick_episode(item.get("title") or "Season", series_id, number, item.get("series_title") or "")
             return
-    entry = silo.card(item) or {"id": content_id, "play_id": content_id, "title": item.get("title") or "Ti
+    entry = silo.card(item) or {"id": content_id, "play_id": conte
