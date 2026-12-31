@@ -1,0 +1,45 @@
+abel>Subtitles</label>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onclick>RunScript(skin.lumen,subs)</onclick>
+      <onleft>700</onleft><onright>702</onright><onup>401</onup>
+    </control>
+    <control type="button" id="702">
+      <left>572</left><top>910</top><width>160</width><height>66</height>
+      <font>font24</font><align>center</align><aligny>center</aligny>
+      <label>Audio</label>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onclick>RunScript(skin.lumen,audio)</onclick>
+      <onleft>701</onleft>
+      <onright condition="!String.IsEmpty(Window(Home).Property(UpNext.Label))">703</onright>
+      <onright>704</onright>
+      <onup>401</onup>
+    </control>
+    <control type="button" id="703">
+      <left>748</left><top>910</top><width>420</width><height>66</height>
+      <font>font24</font><align>center</align><aligny>center</aligny>
+      <label>$INFO[Window(Home).Property(UpNext.Label)]</label>
+      <visible>!String.IsEmpty(Window(Home).Property(UpNext.Label))</visible>
+      <textcolor>FF111111</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="FFEDEDED">pill.png</texturenofocus>
+      <onclick>RunScript(skin.lumen,next)</onclick>
+      <onleft>702</onleft><onright>704</onright><onup>401</onup>
+    </control>
+    <control type="button" id="704">
+      <left>1184</left><top>910</top><width>140</width><height>66</height>
+      <font>font24</font><align>center</align><aligny>center</aligny>
+      <label>Stop</label>
+      <textcolor>FFEDEDED</textcolor><focusedcolor>FF111111</focusedcolor>
+      <texturefocus border="20" colordiffuse="FFEDEDED">pill.png</texturefocus>
+      <texturenofocus border="20" colordiffuse="12FFFFFF">pill.png</texturenofocus>
+      <onclick>PlayerControl(Stop)</onclick>
+      <onleft condition="!String.IsEmpty(Window(Home).Property(UpNext.Label))">703</onleft>
+      <onleft>702</onleft>
+      <onright>700</onright><onup>401</onup>
+    </control>
+  </controls>
+</window>
