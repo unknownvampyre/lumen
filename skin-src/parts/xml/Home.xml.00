@@ -56,18 +56,18 @@
       <scrolltime tween="quadratic" easing="out">280</scrolltime>
       <usecontrolcoords>true</usecontrolcoords>
       <onup>8001</onup>
-      <include content="RowLand"><param name="id" value="9001"/><param name="title" value="$INFO[Window(Home).Property(Row.1.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&n=0"/></include>
-      <include content="RowPoster"><param name="id" value="9002"/><param name="title" value="$INFO[Window(Home).Property(Row.2.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&n=1"/></include>
-      <include content="RowPoster"><param name="id" value="9003"/><param name="title" value="$INFO[Window(Home).Property(Row.3.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&n=2"/></include>
-      <include content="RowPoster"><param name="id" value="9004"/><param name="title" value="$INFO[Window(Home).Property(Row.4.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&n=3"/></include>
-      <include content="RowPoster"><param name="id" value="9005"/><param name="title" value="$INFO[Window(Home).Property(Row.5.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&n=4"/></include>
-      <include content="RowPoster"><param name="id" value="9006"/><param name="title" value="$INFO[Window(Home).Property(Row.6.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&n=5"/></include>
-      <include content="RowPoster"><param name="id" value="9007"/><param name="title" value="$INFO[Window(Home).Property(Row.7.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&n=6"/></include>
-      <include content="RowPoster"><param name="id" value="9008"/><param name="title" value="$INFO[Window(Home).Property(Row.8.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&n=7"/></include>
-      <include content="RowPoster"><param name="id" value="9009"/><param name="title" value="$INFO[Window(Home).Property(Row.9.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&n=8"/></include>
-      <include content="RowPoster"><param name="id" value="9010"/><param name="title" value="$INFO[Window(Home).Property(Row.10.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&n=9"/></include>
-      <include content="RowPoster"><param name="id" value="9011"/><param name="title" value="$INFO[Window(Home).Property(Row.11.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&n=10"/></include>
-      <include content="RowPoster"><param name="id" value="9012"/><param name="title" value="$INFO[Window(Home).Property(Row.12.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&n=11"/></include>
+      <include content="RowLand"><param name="id" value="9001"/><param name="title" value="$INFO[Window(Home).Property(Row.1.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=0"/></include>
+      <include content="RowPoster"><param name="id" value="9002"/><param name="title" value="$INFO[Window(Home).Property(Row.2.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=1"/></include>
+      <include content="RowPoster"><param name="id" value="9003"/><param name="title" value="$INFO[Window(Home).Property(Row.3.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=2"/></include>
+      <include content="RowPoster"><param name="id" value="9004"/><param name="title" value="$INFO[Window(Home).Property(Row.4.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=3"/></include>
+      <include content="RowPoster"><param name="id" value="9005"/><param name="title" value="$INFO[Window(Home).Property(Row.5.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=4"/></include>
+      <include content="RowPoster"><param name="id" value="9006"/><param name="title" value="$INFO[Window(Home).Property(Row.6.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=5"/></include>
+      <include content="RowPoster"><param name="id" value="9007"/><param name="title" value="$INFO[Window(Home).Property(Row.7.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=6"/></include>
+      <include content="RowPoster"><param name="id" value="9008"/><param name="title" value="$INFO[Window(Home).Property(Row.8.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=7"/></include>
+      <include content="RowPoster"><param name="id" value="9009"/><param name="title" value="$INFO[Window(Home).Property(Row.9.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=8"/></include>
+      <include content="RowPoster"><param name="id" value="9010"/><param name="title" value="$INFO[Window(Home).Property(Row.10.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=9"/></include>
+      <include content="RowPoster"><param name="id" value="9011"/><param name="title" value="$INFO[Window(Home).Property(Row.11.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=10"/></include>
+      <include content="RowPoster"><param name="id" value="9012"/><param name="title" value="$INFO[Window(Home).Property(Row.12.Title)]"/><param name="target" value="video"/><param name="path" value="plugin://skin.lumen/?mode=row&amp;n=11"/></include>
     </control>
 
     <control type="label">
