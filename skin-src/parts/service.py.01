@@ -1,0 +1,21 @@
+    while not monitor.abortRequested():
+        delay = 1 if player.session_id else 8
+        if monitor.waitForAbort(delay):
+            break
+        player.tick()
+        if player.session_id:
+            continue
+        waited += delay
+        if waited < 180 or not silo.signed_in():
+            continue
+        if not xbmc.getCondVisibility("Window.IsActive(home)"):
+            continue
+        waited = 0
+        try:
+            script.publish()
+        except Exception:
+            pass
+
+
+if __name__ == "__main__":
+    run()
