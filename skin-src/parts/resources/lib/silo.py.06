@@ -61,26 +61,30 @@ def logout():
         pass
 
 
-def _fam_profile(found):
-    for profile in found or []:
-        if str(profile.get("name") or "").strip().lower() == "fam" and not profile.get("has_pin"):
-            return profile
-    return None
+def _prompt_lock(win):
+    if win.getProperty("Silo.Login") != "1":
+        return False
+    for _ in range(80):
+        if win.getProperty("Silo.Login") != "1":
+            break
+        if signed_in() and win.getProperty("Silo.ProfileChosen") == "1":
+            break
+        xbmc.sleep(250)
+    return signed_in()
 
 
 def baked_login():
-    # Signs this box in and opens Fam. Fam has no PIN, so none is sent.
+    # Signs in with the account on this box, then asks who is watching.
+    # A profile is never chosen here. A PIN is only sent if someone types one.
     win = xbmcgui.Window(10000)
+    if _prompt_lock(win):
+        return True
     if win.getProperty("Silo.Login") == "1":
-        for _ in range(40):
-            if _on_fam() or win.getProperty("Silo.Login") != "1":
-                break
-            xbmc.sleep(250)
-        return _on_fam()
+        return signed_in()
     win.setProperty("Silo.Login", "1")
     win.setProperty("Silo.LoginError", "")
     try:
-        if _on_fam():
+        if signed_in() and win.getProperty("Silo.ProfileChosen") == "1":
             return True
         try:
             found = None
@@ -96,26 +100,21 @@ def baked_login():
         except SiloError as err:
             win.setProperty("Silo.LoginError", str(err))
             return False
-        fam = _fam_profile(found)
-        if not fam:
-            win.setProperty("Silo.LoginError", "The Fam profile is not on this account.")
+        had_profile = bool(session().get("profile"))
+        if not interactive_profile(found):
+            if had_profile and signed_in():
+                win.setProperty("Silo.ProfileChosen", "1")
+                return True
+            win.setProperty("Silo.LoginError", "Pick a profile to start.")
             return False
-        try:
-            choose_profile(fam, "")
-        except SiloError as err:
-            win.setProperty("Silo.LoginError", str(err))
-            return False
-        return _on_fam()
+        win.setProperty("Silo.ProfileChosen", "1")
+        return signed_in()
     finally:
         win.setProperty("Silo.Login", "")
 
 
-def _on_fam():
-    sess = session()
-    return bool(sess.get("access") and str(sess.get("profile_name") or "").strip().lower() == "fam")
-
-
 def ensure_session():
-    if _on_fam():
+    win = xbmcgui.Window(10000)
+    if signed_in() and win.getProperty("Silo.ProfileChosen") == "1":
         return True
     return baked_login()

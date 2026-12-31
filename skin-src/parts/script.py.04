@@ -30,11 +30,14 @@ def skip():
 
 
 def profiles():
-    if silo.session().get("access"):
-        ok = silo.interactive_profile()
-    else:
-        ok = silo.interactive_login()
-    if ok:
+    if not silo.session().get("access"):
+        if not silo.ensure_session():
+            publish()
+        else:
+            publish()
+        return
+    if silo.interactive_profile():
+        xbmcgui.Window(10000).setProperty("Silo.ProfileChosen", "1")
         publish()
 
 
@@ -147,6 +150,10 @@ def sign_out():
         pass
     silo.save_session({})
     silo.save_json("home.json", {})
+    window = _home_window()
+    window.setProperty("Silo.ProfileChosen", "")
+    window.setProperty("Silo.Profile", "")
+    window.setProperty("Silo.Initial", "")
     publish()
     silo.notify("Signed out of Silo")
 
@@ -184,14 +191,4 @@ def main():
         skip()
     elif action == "hold":
         hold()
-    elif action == "sets":
-        sets()
-    elif action == "next":
-        play_next()
-    elif action == "stop":
-        stop_playback()
-    elif action == "remote":
-        remote(sys.argv[2] if len(sys.argv) > 2 else "")
-    elif action == "signout":
-        sign_out()
-    elif action == 
+    elif ac

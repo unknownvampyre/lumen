@@ -97,10 +97,7 @@ def run():
     player = Playback()
     if monitor.waitForAbort(3):
         return
-    if not silo.ensure_session():
-        pass
-    elif silo.signed_in():
-        script.publish()
+    # Home asks who is watching. A dialog from this thread can stall Kodi.
     waited = 0
     while not monitor.abortRequested():
         pending = bool(silo.load_json("playback.json", {}).get("session_id"))
