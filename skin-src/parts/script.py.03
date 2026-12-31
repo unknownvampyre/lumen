@@ -1,0 +1,173 @@
+
+    except silo.SiloError:
+        saved = {}
+    if saved:
+        entry["position"] = saved.get("position_seconds") or 0
+        entry["played"] = bool(saved.get("completed"))
+    position = float(entry.get("position") or 0)
+    chosen = files[0]
+    wanted = str(entry.get("last_file_id") or "")
+    if wanted:
+        for version in files:
+            if str(version.get("file_id")) == wanted:
+                chosen = version
+                break
+    try:
+        _play(entry, chosen.get("file_id"), position if position > 20 and not entry.get("played") else 0, version=chosen)
+    except silo.SiloError as err:
+        dialog.ok("Lumen", str(err))
+
+
+def _show_transport(focus=None):
+    xbmc.executebuiltin("ActivateWindow(videoosd)")
+    if focus:
+        xbmc.executebuiltin("SetFocus(%s)" % focus)
+
+
+def _focused_id():
+    return str(xbmc.getInfoLabel("System.CurrentControlID") or "").strip()
+
+
+def _transport_focus():
+    window = _home_window()
+    if window.getProperty("Skip.Label"):
+        return "705"
+    if window.getProperty("UpNext.Label") and window.getProperty("UpNext.Hold") != "1":
+        return "706"
+    if window.getProperty("UpNext.Label"):
+        return "703"
+    return "700"
+
+
+def _seek_by(player, seconds):
+    window = _home_window()
+    try:
+        now = player.getTime()
+    except Exception:
+        now = 0
+    dest = max(0.0, float(now) + float(seconds))
+    player.seekTime(dest)
+    target = window.getProperty("Skip.Target")
+    if target:
+        try:
+            end = float(target)
+        except ValueError:
+            end = None
+        if end is not None and dest >= end - 1:
+            window.setProperty("Skip.Label", "")
+            window.setProperty("Skip.Target", "")
+    _show_transport("401")
+
+
+def remote(cmd):
+    player = xbmc.Player()
+    window = _home_window()
+    playing = bool(player.isPlayingVideo())
+    osd = bool(xbmc.getCondVisibility("Window.IsActive(videoosd)"))
+    # Browsing keeps Kodi's own focus. This only runs while a file is on screen.
+    if not playing:
+        return
+    if osd and cmd in ("left", "right", "up", "down", "ok"):
+        # The timeline keeps seeking in the same 10 second steps. Anywhere else
+        # the pad moves between the buttons, and OK presses the focused one.
+        if cmd in ("left", "right") and _focused_id() == "401":
+            _seek_by(player, -10 if cmd == "left" else 10)
+            return
+        xbmc.executebuiltin("Action(%s)" % {"left": "Left", "right": "Right", "up": "Up", "down": "Down", "ok": "Select"}[cmd])
+        return
+    if cmd == "ok":
+        label = (window.getProperty("Skip.Label") or "").lower()
+        if label.startswith("skip intro") or label.startswith("skip recap"):
+            skip()
+            return
+        if window.getProperty("UpNext.Label"):
+            play_next()
+            return
+        if window.getProperty("Skip.Label"):
+            skip()
+            return
+        xbmc.executebuiltin("PlayerControl(Play)")
+        _show_transport("700")
+        return
+    if cmd in ("left", "right"):
+        _seek_by(player, -10 if cmd == "left" else 10)
+        return
+    if cmd in ("up", "down", "menu"):
+        _show_transport(_transport_focus())
+        return
+    if cmd == "back":
+        # One Back reveals the controls. The next Back, while they are up, leaves the file.
+        if osd:
+            xbmc.executebuiltin("PlayerControl(Stop)")
+        else:
+            _show_transport(_transport_focus())
+
+
+def search():
+    query = xbmcgui.Dialog().input("Search Silo", type=xbmcgui.INPUT_ALPHANUM)
+    if not query:
+        return
+    if not silo.ensure_session():
+        return
+    import urllib.parse
+    xbmc.executebuiltin("ActivateWindow(Videos,plugin://skin.lumen/?mode=search&q=%s,return)" % urllib.parse.quote(query))
+
+
+def audio_menu():
+    _stream_menu("Player.GetAudioStreams", "Player.SetAudioStream", "name", "Audio")
+
+
+def subtitle_menu():
+    raw = xbmc.executeJSONRPC('{"jsonrpc":"2.0","id":1,"method":"Player.GetProperties","params":{"playerid":1,"properties":["subtitles","currentsubtitle","subtitleenabled"]}}')
+    import json
+    data = json.loads(raw)
+    subs = ((data.get("result") or {}).get("subtitles")) or []
+    labels = ["Off"]
+    for sub in subs:
+        labels.append(sub.get("name") or sub.get("language") or "Subtitle")
+    index = xbmcgui.Dialog().select("Subtitles", labels)
+    if index < 0:
+        return
+    if index == 0:
+        xbmc.executeJSONRPC('{"jsonrpc":"2.0","id":1,"method":"Player.SetSubtitle","params":{"playerid":1,"subtitle":"off"}}')
+        return
+    xbmc.executeJSONRPC('{"jsonrpc":"2.0","id":1,"method":"Player.SetSubtitle","params":{"playerid":1,"subtitle":%d}}' % (index - 1))
+
+
+def _stream_menu(getter, setter, field, title):
+    import json
+    raw = xbmc.executeJSONRPC('{"jsonrpc":"2.0","id":1,"method":"%s","params":{"playerid":1}}' % getter)
+    data = json.loads(raw)
+    streams = data.get("result", {}).get("streams") or data.get("result") or []
+    if isinstance(streams, dict):
+        streams = streams.get("streams") or []
+    if not streams:
+        silo.notify("No alternate tracks in this file")
+        return
+    labels = []
+    for stream in streams:
+        labels.append(stream.get(field) or stream.get("language") or stream.get("codec") or "Track")
+    index = xbmcgui.Dialog().select(title, labels)
+    if index < 0:
+        return
+    xbmc.executeJSONRPC('{"jsonrpc":"2.0","id":1,"method":"%s","params":{"playerid":1,"stream":%d}}' % (setter, index))
+
+
+def hold():
+    _home_window().setProperty("UpNext.Hold", "1")
+
+
+def sets():
+    query = xbmcgui.Dialog().input("Box sets", type=xbmcgui.INPUT_ALPHANUM)
+    if not query:
+        return
+    if not silo.ensure_session():
+        return
+    import urllib.parse
+    xbmc.executebuiltin("ActivateWindow(Videos,plugin://skin.lumen/?mode=sets&q=%s,return)" % urllib.parse.quote(query))
+
+
+def skip():
+    window = _home_window()
+    target = window.getProperty("Skip.Target")
+    if not targ
