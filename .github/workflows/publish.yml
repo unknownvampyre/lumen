@@ -7,11 +7,16 @@ on:
       - skin-src/READY
 permissions:
   contents: write
+concurrency:
+  group: publish-kodi
+  cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Build the Kodi repository
         run: python3 scripts/publish_kodi.py
       - name: Commit packages
@@ -21,7 +26,31 @@ jobs:
           git add repo install-pack.zip
           if git diff --cached --quiet; then
             echo "packages already current"
-          else
-            git commit -m "Publish Kodi packages"
-            git push
+            exit 0
           fi
+          git commit -m "Publish Kodi packages"
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "push rejected, rebasing ($attempt)"
+            git fetch origin main
+            if git rebase origin/main; then
+              if git diff --quiet origin/main; then
+                echo "packages already on main"
+                exit 0
+              fi
+              continue
+            fi
+            git rebase --abort || true
+            git fetch origin main
+            if git diff --quiet origin/main -- repo install-pack.zip; then
+              echo "packages already on main"
+              exit 0
+            fi
+            echo "could not rebase onto main"
+            exit 1
+          done
+          echo "could not push packages"
+          exit 1
