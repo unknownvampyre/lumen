@@ -8,14 +8,14 @@ Repo: https://github.com/unknownvampyre/lumen
 
 Do not add `install-pack.zip` as a source. It is a zip packed inside another zip, so Kodi opens it and then installs nothing. No error.
 
-Download these two files and put them on a USB stick, or in the box Downloads folder. Paste the address into Install from zip file. Do not use a github.com link. That address bounces, and the box reports it as a failed connection.
+Download these two files and put them on a USB stick, or in the box Downloads folder:
 
-- https://raw.githubusercontent.com/unknownvampyre/lumen/main/docs/repository.lumen.zip
-- https://raw.githubusercontent.com/unknownvampyre/lumen/main/docs/skin.lumen.zip
+- https://github.com/unknownvampyre/lumen/raw/main/docs/repository.lumen-1.0.0.zip
+- https://github.com/unknownvampyre/lumen/raw/main/docs/skin.lumen-1.5.9.zip
 
 1. Settings → System → Add-ons → turn **Unknown sources** on.
-2. Settings → Add-ons → **Install from zip file** → `repository.lumen.zip`. Wait for the installed note.
-3. Install from zip file again → `skin.lumen.zip`.
+2. Settings → Add-ons → **Install from zip file** → `repository.lumen-1.0.0.zip`. Wait for the installed note.
+3. Install from zip file again → `skin.lumen-1.5.9.zip`.
 4. Settings → Interface → Skin → Lumen.
 5. The account signs in by itself. Choose a profile when Who's watching? opens. Do not change player or passthrough settings.
 
