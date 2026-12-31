@@ -82,7 +82,32 @@ def main():
     with zipfile.ZipFile(pack, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         zf.write(repo_zip, "repository.lumen-1.0.0.zip")
         zf.write(skin_dir / f"skin.lumen-{version}.zip", f"skin.lumen-{version}.zip")
+    write_install_page(version, repo_zip, skin_dir / f"skin.lumen-{version}.zip")
     print("published", version, pack.stat().st_size)
+
+
+def write_install_page(version, repo_zip, skin_zip):
+    """HTML index Kodi can browse. Link text must match the href or Kodi hides the file."""
+    docs = ROOT / "docs"
+    docs.mkdir(parents=True, exist_ok=True)
+    (docs / ".nojekyll").write_text("")
+    for old in docs.glob("*.zip"):
+        old.unlink()
+    repo_name = "repository.lumen-1.0.0.zip"
+    skin_name = f"skin.lumen-{version}.zip"
+    (docs / repo_name).write_bytes(Path(repo_zip).read_bytes())
+    (docs / skin_name).write_bytes(Path(skin_zip).read_bytes())
+    lines = []
+    for name in (repo_name, skin_name):
+        size = (docs / name).stat().st_size
+        lines.append(f'<a href="{name}">{name}</a>  {size}')
+    page = (
+        "<html>\n<head><title>Index of /lumen/</title></head>\n<body>\n"
+        "<h1>Index of /lumen/</h1>\n<pre>\n"
+        + "\n".join(lines)
+        + "\n</pre>\n</body>\n</html>\n"
+    )
+    (docs / "index.html").write_text(page)
 
 
 if __name__ == "__main__":
